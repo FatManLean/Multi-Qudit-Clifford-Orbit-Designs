@@ -21,7 +21,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
 | p ≡ 1 (mod 3) | n = 1 | [Certified up to 997](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 1009 |
 
-One system of composite dimension: **yes for 18 dimensions from 6 to 57**, by [exact certificates](#composite-dimensions). Other composite cases are open below n = 28.
+One system of composite dimension: **yes for all 18 squarefree composite dimensions from 6 through 57**, by [exact certificates](#composite-dimensions). Other composite cases are open below n = 28.
 
 For prime local dimension this improves the [four-orbit bound](https://github.com/FatManLean/four-clifford-orbits) to one orbit for n ≥ 2, and the threshold n ≥ 28 in [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) to n ≥ 2. Theorem 1 itself covers prime local dimension only.
 
@@ -50,16 +50,25 @@ This needs Python 3.10+ and NumPy, and takes about 15 seconds. The last line sho
 
 ## Addendum 2: an exact 3-design made of measurement bases
 
-[Addendum-2.pdf](Addendum-2.pdf) gives a weighted exact 3-design for every D = pⁿ with p ≥ 5 and every n ≥ 1. It has fewer than D⁴ + D² states and consists of explicit orthonormal bases, so it can be used directly as a random measurement. Check it with `python3 -B verify_bases.py` (about 1 second, log in [bases-log.txt](bases-log.txt)). It is close to arXiv:2606.20003, which the note cites and compares with.
+[Addendum-2.pdf](Addendum-2.pdf) gives a weighted exact 3-design for every D = pⁿ with p ≥ 5 and every n ≥ 1. It uses at most D³ + 1 bases and D⁴ + D states and consists of explicit orthonormal bases, so it can be used directly as a random measurement. Check it with `python3 -B verify_bases.py` (about 1 second, log in [bases-log.txt](bases-log.txt)). Yang, Chen and Zhu [study shadow estimation](https://arxiv.org/abs/2606.20003). Here the positive weights give the exact Haar third moment. This mixture leaves the single-orbit question above open.
+
+**Sampling and scope.** Choose the MUB branch with probability (D − 4)/(D² − 4). Conditional on the branch, choose a uniform index from D + 1 mutually unbiased bases or D³ − D cubic settings. Exact rejection sampling takes O(n) base-p digits on average. A fixed budget of 3n digits cannot generate those uniform indices. The cubic average 2/D applies to s outside {0, −1}. At the two excluded values it equals 1. The strict variance comparison assumes a nonzero traceless Hermitian observable.
 
 ## Composite dimensions
 
-[composite/Composite.pdf](composite/Composite.pdf) proves, with exact computer-checked certificates, that one Clifford orbit is enough for a single system of every squarefree composite dimension from 6 to 57 (18 dimensions, including 35). From the `composite` folder:
+[Composite.pdf](Composite.pdf) proves, with exact computer-checked certificates, that one Clifford orbit is enough for a single system of every squarefree composite dimension from 6 to 57 (18 dimensions, including 35). Run these commands from the repository root. The exact verifier uses the Python standard library. The optional brute-force comparison through dimension 42 requires NumPy.
 
-    python3 -B verify_composite.py witnesses.json       (the proof: exact integers, standard library, several minutes)
-    python3 brute_composite.py witnesses.json 42        (independent brute force over the whole group, needs NumPy)
+    python3 -B verify_composite.py witnesses.json
+    python3 -B check_span.py
+    python3 brute_composite.py witnesses.json 42
 
 `check_span.py` checks exactly, for every odd prime that occurs, that the equations used are sufficient (a few seconds). For odd squarefree d an equivalent criterion was already in [mixed-tests.md](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Dense_Check/mixed-tests.md), which left existence open. `find.py` shows how the solutions were found. It is not needed to verify them.
+
+## File integrity
+
+Run the following command from the repository root to check the other 27 files.
+
+    sha256sum -c SHA256SUMS
 
 ## License
 

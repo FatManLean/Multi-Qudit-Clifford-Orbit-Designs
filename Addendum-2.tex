@@ -4,10 +4,10 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\FF}{\mathbb F}\newcommand{\Tr}{\operatorname{Tr}}
-\title{\bfseries Addendum 2: an exact 3-design made of orthonormal bases,\\ with fewer than $D^4+D^2$ states}
+\title{\bfseries Addendum 2: an exact 3-design from\\ $D^3+1$ orthonormal basis settings}
 \author{FatManLean project}\date{Research draft, 21 December 2026}
 \begin{document}\maketitle
-\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Independent review is pending. No priority is claimed.\\ Supplements \emph{One Clifford orbit suffices for two or more qudits} [1] and its first addendum [2].\end{center}
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Sampling correction and exposition by ChatGPT (OpenAI). Independent review is pending. No priority is claimed.\\ Supplements \emph{One Clifford orbit suffices for two or more qudits} [1] and its first addendum [2].\end{center}
 
 \section{Result}
 Let $D=p^n$ with $p\ge5$ prime and $n\ge1$. Put $\chi(t)=e^{2\pi i\Tr(t)/p}$ on $\FF_D$. For $a,b\in\FF_D$ let $B_{a,b}$ be the orthonormal basis of vectors $D^{-1/2}\sum_x\chi(ax^3+bx^2+cx)|x\rangle$, $c\in\FF_D$. Let $U_\infty=I$ and $U_t=\operatorname{diag}(\chi(tx^2))F$ for $t\in\FF_D$, where $F$ is the Fourier transform over $\FF_D$.
@@ -26,28 +26,28 @@ Use the group $G=G_{1,D}$ of [2] (one qudit over $\FF_D$) and the criterion of [
 The $G$-orbit of $|0\rangle$ is the set of vectors in the $D+1$ mutually unbiased bases, and $R_s(|0\rangle)=1$.
 
 For $a\ne0$ let $c_a=D^{-1/2}\sum_x\chi(ax^3)|x\rangle$. By [1, Lemma 4], $R_s(c_a)=D^{-2}\sum_{u,v}\chi(a\kappa_s(u^3-36uv^2))$ with $\kappa_s\ne0$. The form $u(u-6v)(u+6v)$ has $3D-2$ zeros in $\FF_D^2$. So the average over $a\ne0$ is
-\[ \frac{1}{D^2}\cdot\frac{D(3D-2)-D^2}{D-1}=\frac2D \qquad\text{for every } s. \]
-Diagonal phases $\chi(bx^2+cx)$, the dilations $x\mapsto\mu x$ and the displacements generate the subgroup of $G$ preserving the computational basis. That subgroup maps the family $\{\chi(ax^3+bx^2+cx):a\ne0\}$ to itself up to global phases, and it acts so that $c_a$ averaged uniformly over $a$ becomes the uniform average over $(a,b,c)$. The $U_t$ represent its $D+1$ cosets in $G$. So the second item is the average of the $G$-orbits of $c_a$ over $a\ne0$.
+\[ \frac{1}{D^2}\cdot\frac{D(3D-2)-D^2}{D-1}=\frac2D \qquad\text{for every } s\notin\{0,-1\}. \]
+At $s=0,-1$, purity gives $R_s=1$ instead. Diagonal phases $\chi(bx^2+cx)$, the dilations $x\mapsto\mu x$ and the displacements generate the subgroup of $G$ preserving the computational basis. Call this subgroup $H$. Translations preserve the cubic coefficient and dilations multiply it by a cube. For fixed $a$, uniform averaging over $H$ makes the leading coefficient uniform on $a(\FF_D^*)^3$. The diagonal phases act transitively on the two lower coefficients, making them conditionally uniform. Averaging also over $a\ne0$ gives the uniform law on triples $(a,b,c)$. The $U_t$ send the computational basis to the $D+1$ distinct unbiased bases, so $G$ is the disjoint union of $U_tH$. Thus the second branch, with a uniform choice of vector in the basis, averages the uniform $G$-orbits of $c_a$ with their sampling multiplicities.
 
 Finally $w\cdot1+(1-w)\cdot\frac2D=\frac3{D+2}$ for the stated $w$, and $0<w<1$ since $D>4$.
 \end{proof}
 
 \begin{corollary}[Randomized measurements]
-One shot of this measurement needs one biased coin and at most three uniform elements of $\FF_D$, that is $3n$ base-$p$ digits. The circuit has a diagonal cubic phase with $O(n^3)$ elementary terms and Clifford parts of $O(n^2)$ gates. For classical shadows, a traceless observable $O$ has single-shot variance at most
+After the branch draw, sample a uniform index among $D+1$ or $D^3-D$ settings, respectively. Use $2n$ or $3n$ independent base-$p$ digits per attempt. For a range of size $M$ and $k$ digits, accept integers below $M\lfloor p^k/M\rfloor$ and reduce modulo $M$, retrying otherwise. Acceptance exceeds $1/2$, so the expected cost is $O(n)$ digits. The rational branch probability can be sampled the same way. The circuit has a diagonal cubic phase with $O(n^3)$ elementary terms and Clifford parts of $O(n^2)$ gates. For classical shadows, a nonzero traceless Hermitian observable $O$ has single-shot variance at most
 \[ \frac{D+1}{D+2}\bigl(\Tr O^2+2\max_\rho\Tr\rho O^2\bigr)<3\Tr O^2, \]
 the same as for Haar-random measurements.
 \end{corollary}
 A uniformly random $n$-qudit Clifford needs about $2n^2$ digits.
 
 \section{How close to optimal}
-Any weighted projective 3-design in dimension $D$ has at least $D^2(D+1)/2$ states. The design above is within a factor of about $2D$ of that. It has one explicit weight and holds for every $D=p^n$ with $p\ge5$. In particular it settles, for weighted designs, the case left open in [2] ($p\equiv1\pmod3$, $n$ coprime to $6$).
+Any weighted projective 3-design in dimension $D$ has at least $D^2(D+1)/2$ distinct rays [3, Eq.~(S6)]. Indeed, evaluating polynomials of bidegree $(2,1)$ at one unit representative per ray is injective. If $f$ vanishes there, exactness gives zero Haar integral for $|f|^2$, so $f$ vanishes on the sphere and hence everywhere by homogeneity. The polynomial space has dimension $D\binom{D+1}{2}$. The design above is within a factor of about $2D$ of that. It has one explicit weight and holds for every $D=p^n$ with $p\ge5$. This mixture also covers the parameters left open for the single-orbit construction in [2] ($p\equiv1\pmod3$, $n$ coprime to $6$). The single-orbit question remains separate.
 
 \section{Relation to other work}
 Yang, Chen and Zhu [3] combine phase 3-designs over mutually unbiased bases. With all $D+1$ bases they also use $\Theta(D^3)$ bases, and their aim is a small shadow norm, for which they show that $\Theta(D^2)$ bases suffice. They state that they do not need an exact 3-design, and they leave open whether $O(D^3)$ states always suffice for one. Averaging uniform random phases over a complete set gives
 \[ \Bigl(1-\frac4{D^2}\Bigr)\mathrm{Haar}+\frac4{D^2}\,\mathrm{MUB}, \]
-which is not exact. Making it exact would need a negative weight on the unbiased bases. The cubic phases over $\FF_D$ contain a $1/D$ fraction of stabilizer states (the terms with $a=0$). Removing those and reweighting makes every weight positive. For shadow estimation alone the gain over [3] is small. The point here is exactness. The weight $w$ and the average $2/D$ also appear, for the full Clifford group, in the four-orbit constructions [4,5]. What is added is the restriction to $G_{1,D}$, which gives the explicit bases and the size.
+where the symbols denote third moments. To see this, let $P$ be the symmetric projector on three copies. For one reference basis let $Q_{ij}$ project onto equal labels in positions $i,j$ and $Q_{123}$ onto three equal labels. Matching label multiplicities under phase averaging gives $D^{-3}P(6I-3\sum_{i<j}Q_{ij}+4Q_{123})$. The coefficients on triples of distinct, double and triple labels are respectively $6,3,1$ before division by $D^3$. Averaging over the complete set of unbiased bases replaces $PQ_{ij}$ by $2P/(D+1)$ by the 2-design identity, and $Q_{123}$ by $D$ times the unbiased-basis third moment. This yields the displayed formula. Correcting this full phase average by mixing it with the unbiased bases alone would require a negative weight. The cubic phases over $\FF_D$ contain a $1/D$ fraction of stabilizer states (the terms with $a=0$). Removing those and reweighting makes every weight positive. For shadow estimation alone the gain over [3] is small. The point here is exactness. The weight $w$ and the average $2/D$ also appear, for the full Clifford group, in the four-orbit constructions [4,5]. What is added is the restriction to $G_{1,D}$, which gives the explicit bases and the size.
 
-\section{Checks}
+\newpage\section{Checks}
 \texttt{verify\_bases.py} builds the bases explicitly and evaluates the third frame potential, which equals $6/(D(D+1)(D+2))$ only for an exact design. It uses every pair of states for $D=5,7$, and one row per symmetry class plus random rows for $D=11,13,17,19,25,31$. All agree to relative error below $10^{-11}$ (observed: below $10^{-14}$).
 
 \section*{References}
