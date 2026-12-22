@@ -1,0 +1,40 @@
+Part 1. Exact character sums
+  PASS x1^2 x2, p=5, n=2: all 3 ratios, 64 zero patterns, isotropic ratios 0, E=5, Q=25, D=25
+  PASS x1^2 x2, p=7, n=2: all 5 ratios, 64 zero patterns, isotropic ratios 2, E=7, Q=49, D=49
+  PASS x1^2 x2, p=11, n=2: all 9 ratios, 64 zero patterns, isotropic ratios 0, E=11, Q=121, D=121
+  PASS x1^2 x2, p=13, n=2: all 11 ratios, 64 zero patterns, isotropic ratios 2, E=13, Q=169, D=169
+  PASS x1^3 + x2^2 x3, p=5, n=3: all 3 ratios, 64 zero patterns, isotropic ratios 0, E=0, Q=250, D=125
+  PASS trace cubic, class 0, p=7, n=3: all 5 ratios, 64 zero patterns, isotropic ratios 2, E=7, Q=49, D=343
+Part 2. Trace cubics over the cubic extension, exact
+  PASS p=7: S = [7, 28, -35], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.1429
+  PASS p=13: S = [-65, -26, 91], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.3077
+  PASS p=19: S = [133, -152, 19], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.0526
+  PASS p=31: S = [124, 217, -341], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.5161
+  PASS p=37: S = [-407, 370, 37], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.0270
+  PASS p=43: S = [-344, 559, -215], sum 0, sum of squares 6p^3, smallest square / p^3 = 0.5814
+Part 3. The state at its root, all line tests
+  PASS x1^2 x2, p=5, n=2, D=25: u=0.645548676041, max relative error over 3 tests 8.9e-16
+  PASS x1^2 x2, p=7, n=2, D=49: u=0.713219609931, max relative error over 5 tests 6.0e-16
+  PASS x1^2 x2, p=11, n=2, D=121: u=0.783035383915, max relative error over 9 tests 2.9e-16
+  PASS x1^2 x2, p=13, n=2, D=169: u=0.804083025198, max relative error over 11 tests 6.0e-16
+  PASS x1^2 x2, p=17, n=2, D=289: u=0.833620124911, max relative error over 15 tests 1.0e-15
+  PASS x1^2 x2, p=19, n=2, D=361: u=0.844517981866, max relative error over 17 tests 8.6e-16
+  PASS x1^2 x2, p=23, n=2, D=529: u=0.861620215811, max relative error over 21 tests 1.6e-15
+  PASS x1^2 x2, p=29, n=2, D=841: u=0.879923659012, max relative error over 27 tests 1.3e-15
+  PASS x1^2 x2, p=31, n=2, D=961: u=0.884741500830, max relative error over 29 tests 5.7e-16
+  PASS x1^2 x2, p=37, n=2, D=1369: u=0.896641401153, max relative error over 35 tests 1.4e-15
+  PASS x1^3 + x2^2 x3, p=5, n=3, D=125: u=0.823977937471, max relative error over 3 tests 2.7e-16
+  PASS x1^3 + x2^2 x3, p=11, n=3, D=1331: u=0.915473827803, max relative error over 9 tests 2.9e-16
+  PASS trace cubic, class 0, p=7, n=3, D=343: u=0.826965318064, max relative error over 5 tests 8.0e-16
+  PASS trace cubic, class 1, p=13, n=3, D=2197: u=0.902666351686, max relative error over 11 tests 1.6e-15
+  PASS x1^2 x2 + x3^2 x4, p=5, n=4, D=625: u=0.868495292987, max relative error over 3 tests 3.7e-16
+  PASS x1^2 x2 + x3^2 x4, p=7, n=4, D=2401: u=0.913156718780, max relative error over 5 tests 7.0e-16
+  PASS x1^3 + x2^2 x3 + x4^2 x5, p=5, n=5, D=3125: u=0.935441364215, max relative error over 3 tests 1.2e-15
+Part 4. Every stochastic Lagrangian test
+  PASS p=5, n=2: 12 subspaces, 6 permutations equal 1, other 6 match, max relative error 1.0e-15
+  PASS p=7, n=2: 16 subspaces, 6 permutations equal 1, other 10 match, max relative error 2.4e-16
+  PASS p=11, n=2: 24 subspaces, 6 permutations equal 1, other 18 match, max relative error 2.9e-16
+Part 5. Controls
+  control x1^3 + x2^3, p=7: tests differ between ratios, as they must
+  control wrong u at p=7: tests agree with each other but miss the target, as they must
+All checks passed

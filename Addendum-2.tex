@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}\newcommand{\Tr}{\operatorname{Tr}}
+\title{\bfseries Addendum 2: an exact 3-design made of orthonormal bases,\\ with fewer than $D^4+D^2$ states}
+\author{FatManLean project}\date{Research draft, 21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Independent review is pending. No priority is claimed.\\ Supplements \emph{One Clifford orbit suffices for two or more qudits} [1] and its first addendum [2].\end{center}
+
+\section{Result}
+Let $D=p^n$ with $p\ge5$ prime and $n\ge1$. Put $\chi(t)=e^{2\pi i\Tr(t)/p}$ on $\FF_D$. For $a,b\in\FF_D$ let $B_{a,b}$ be the orthonormal basis of vectors $D^{-1/2}\sum_x\chi(ax^3+bx^2+cx)|x\rangle$, $c\in\FF_D$. Let $U_\infty=I$ and $U_t=\operatorname{diag}(\chi(tx^2))F$ for $t\in\FF_D$, where $F$ is the Fourier transform over $\FF_D$.
+
+\begin{theorem}\label{t}
+Consider the following random measurement basis.
+\begin{itemize}\itemsep0pt
+\item With probability $w=(D-4)/(D^2-4)$, a uniformly random one of the $D+1$ mutually unbiased bases: the computational basis and the $B_{0,b}$.
+\item Otherwise $U_tB_{a,b}$, with $t\in\FF_D\cup\{\infty\}$, $a\in\FF_D^*$ and $b\in\FF_D$ uniform.
+\end{itemize}
+Its vectors, with these weights, form an exact complex projective 3-design. There are at most $D(D^2-1)+D+1$ bases and $D^2(D^2-1)+D(D+1)$ states.
+\end{theorem}
+\begin{proof}
+Use the group $G=G_{1,D}$ of [2] (one qudit over $\FF_D$) and the criterion of [1, Lemma 3] over $\FF_D$. The numbers $R_s$, $s\in\FF_D\setminus\{0,-1\}$, are linear in the third moment. So a mixture of $G$-orbits is an exact design if and only if its average of each $R_s$ is $3/(D+2)$.
+
+The $G$-orbit of $|0\rangle$ is the set of vectors in the $D+1$ mutually unbiased bases, and $R_s(|0\rangle)=1$.
+
+For $a\ne0$ let $c_a=D^{-1/2}\sum_x\chi(ax^3)|x\rangle$. By [1, Lemma 4], $R_s(c_a)=D^{-2}\sum_{u,v}\chi(a\kappa_s(u^3-36uv^2))$ with $\kappa_s\ne0$. The form $u(u-6v)(u+6v)$ has $3D-2$ zeros in $\FF_D^2$. So the average over $a\ne0$ is
+\[ \frac{1}{D^2}\cdot\frac{D(3D-2)-D^2}{D-1}=\frac2D \qquad\text{for every } s. \]
+Diagonal phases $\chi(bx^2+cx)$, the dilations $x\mapsto\mu x$ and the displacements generate the subgroup of $G$ preserving the computational basis. That subgroup maps the family $\{\chi(ax^3+bx^2+cx):a\ne0\}$ to itself up to global phases, and it acts so that $c_a$ averaged uniformly over $a$ becomes the uniform average over $(a,b,c)$. The $U_t$ represent its $D+1$ cosets in $G$. So the second item is the average of the $G$-orbits of $c_a$ over $a\ne0$.
+
+Finally $w\cdot1+(1-w)\cdot\frac2D=\frac3{D+2}$ for the stated $w$, and $0<w<1$ since $D>4$.
+\end{proof}
+
+\begin{corollary}[Randomized measurements]
+One shot of this measurement needs one biased coin and at most three uniform elements of $\FF_D$, that is $3n$ base-$p$ digits. The circuit has a diagonal cubic phase with $O(n^3)$ elementary terms and Clifford parts of $O(n^2)$ gates. For classical shadows, a traceless observable $O$ has single-shot variance at most
+\[ \frac{D+1}{D+2}\bigl(\Tr O^2+2\max_\rho\Tr\rho O^2\bigr)<3\Tr O^2, \]
+the same as for Haar-random measurements.
+\end{corollary}
+A uniformly random $n$-qudit Clifford needs about $2n^2$ digits.
+
+\section{How close to optimal}
+Any weighted projective 3-design in dimension $D$ has at least $D^2(D+1)/2$ states. The design above is within a factor of about $2D$ of that. It has one explicit weight and holds for every $D=p^n$ with $p\ge5$. In particular it settles, for weighted designs, the case left open in [2] ($p\equiv1\pmod3$, $n$ coprime to $6$).
+
+\section{Relation to other work}
+Yang, Chen and Zhu [3] combine phase 3-designs over mutually unbiased bases. With all $D+1$ bases they also use $\Theta(D^3)$ bases, and their aim is a small shadow norm, for which they show that $\Theta(D^2)$ bases suffice. They state that they do not need an exact 3-design, and they leave open whether $O(D^3)$ states always suffice for one. Averaging uniform random phases over a complete set gives
+\[ \Bigl(1-\frac4{D^2}\Bigr)\mathrm{Haar}+\frac4{D^2}\,\mathrm{MUB}, \]
+which is not exact. Making it exact would need a negative weight on the unbiased bases. The cubic phases over $\FF_D$ contain a $1/D$ fraction of stabilizer states (the terms with $a=0$). Removing those and reweighting makes every weight positive. For shadow estimation alone the gain over [3] is small. The point here is exactness. The weight $w$ and the average $2/D$ also appear, for the full Clifford group, in the four-orbit constructions [4,5]. What is added is the restriction to $G_{1,D}$, which gives the explicit bases and the size.
+
+\section{Checks}
+\texttt{verify\_bases.py} builds the bases explicitly and evaluates the third frame potential, which equals $6/(D(D+1)(D+2))$ only for an exact design. It uses every pair of states for $D=5,7$, and one row per symmetry class plus random rows for $D=11,13,17,19,25,31$. All agree to relative error below $10^{-11}$ (observed: below $10^{-14}$).
+
+\section*{References}
+\begin{itemize}\small\itemsep0pt
+\item[{[1]}] FatManLean project, \emph{One Clifford orbit suffices for two or more qudits}, December 2026.
+\item[{[2]}] FatManLean project, \emph{Addendum: exact 3-designs from a much smaller Clifford subgroup}, December 2026.
+\item[{[3]}] Z. Yang, D. Chen and H. Zhu, \emph{Optimal shadow estimation with minimal measurement settings}, arXiv:2606.20003.
+\item[{[4]}] \emph{Exact projective three-designs from at most four Clifford orbits in prime local dimension}, Zenodo record 24959106, 8 December 2026.
+\item[{[5]}] FatManLean project, \emph{Four Clifford orbits suffice for exact projective 3-designs}, 14 December 2026.
+\end{itemize}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{\mathbb F}\newcommand{\norm}[1]{\lVert #1\rVert_\infty}\newcommand{\Tr}{\operatorname{Tr}}
+\title{\bfseries One Clifford orbit in composite dimensions}
+\author{FatManLean project}\date{Research draft, 21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted. Independent review is pending. No priority is claimed.\\ Companion to \emph{One Clifford orbit suffices for two or more qudits}, cited as [1].\end{center}
+
+\begin{theorem}\label{t}
+Let $d$ be one of the 18 squarefree composite numbers from $6$ to 57, that is $6,\allowbreak 10,\allowbreak 14,\allowbreak 15,\allowbreak 21,\allowbreak 22,\allowbreak 26,\allowbreak 30,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 38,\allowbreak 39,\allowbreak 42,\allowbreak 46,\allowbreak 51,\allowbreak 55,\allowbreak 57$. There is a real unit vector $z\in\mathbb R^d$ whose orbit under the full Clifford group of $\mathbb Z_d$, with equal weights, is an exact complex projective 3-design.
+\end{theorem}
+This concerns a single system of dimension $d$. It includes $d=35=5\cdot7$, and $d=30$ and $42$ with three prime factors. For composite $d$ the Clifford group is not a unitary 2-design, so even the second moment is a real condition here [4]. For odd squarefree $d$ a criterion equivalent to \eqref{e} was already given in [5], which left the existence of a solution as a separate problem. Theorem~\ref{t} settles existence for the dimensions listed and also treats even $d$.
+
+\section{The equations}
+Let $d=p_1\cdots p_k$. By the Chinese remainder theorem $\mathbb C^d=\bigotimes_i\mathbb C^{p_i}$, basis vectors correspond by $x\mapsto(x\bmod p_i)_i$, the Weyl group is the tensor product of the prime Weyl groups, and $SL_2(\mathbb Z_d)=\prod_iSL_2(p_i)$. So, modulo phases, the Clifford group is the product of the prime Clifford groups acting on separate factors.
+
+For an odd prime $p$ and a nonzero $v\in\FF_p^3$ with $v_1+v_2+v_3=0$, up to scaling, let
+\[ T_v=\{(A,B)\in\FF_p^3\times\FF_p^3:\ B-A=av\text{ for some }a,\ \ v\cdot(A+B)=0\} \]
+and let $T_v'$ be $T_v$ with $B_1,B_2$ exchanged. For $p=2$ take instead the six graphs $B=\pi A$ of permutations. For a relation $T$ let $R_T=\sum_{(A,B)\in T}|B\rangle\langle A|$ on three copies.
+\begin{lemma}
+For each prime $p$ these $R_T$ span the operators commuting with $U^{\otimes3}$ for every one-qudit Clifford $U$.
+\end{lemma}
+\begin{proof}
+For $p=2$ this is the unitary 3-design property of the qubit Clifford group. Let $p$ be odd. The invariant operators are spanned by $\sum_{u,v}\phi(u,v)W_u\otimes W_v\otimes W_{-u-v}$, where $\phi$ is constant on $SL_2(p)$-orbits of pairs of labels. The orbits are the zero pair, the nonzero pairs along each of the $p+1$ directions $[\alpha:\beta:\gamma]$ with $\alpha+\beta+\gamma=0$, and the pairs with $[u,v]=t$ for each $t\ne0$. So the $2p+1$ functions given by the $p+1$ direction indicators (each including the zero pair) and the $p$ characters $\chi(c[u,v])$ span the space of all $\phi$: Fourier inversion in $c$ gives the indicator of $[u,v]=0$, which is the sum of the direction indicators minus $p$ times that of the zero pair. A direction indicator gives $p\,R_{T_v}$ with $v=(\alpha,\beta,\gamma)$. By the identity for $K_c$ in [1, Lemma 3], in operator form, $\chi(c[u,v])$ gives $p^2$ times $R_{T_v}$ with the first two outputs exchanged, for $v=(\tfrac12+c,\tfrac12-c,-1)$.
+\end{proof}
+Independently of this proof, \texttt{check\_span.py} verifies in exact arithmetic that these relations have rank $2p+1$, the full dimension, for every odd prime that divides one of the 18 dimensions.
+
+
+The commutant for a product group is the tensor product of the commutants. The orbit average of $(|z\rangle\langle z|)^{\otimes3}$ lies in it, so $z$ generates a 3-design if and only if, for every choice of one relation $T_i$ at each prime,
+\begin{equation}\label{e}
+ \sum_{(A,B)\in T_1\times\cdots\times T_k}z_{A_1}z_{A_2}z_{A_3}z_{B_1}z_{B_2}z_{B_3}
+ =\frac{\sum_{\pi\in S_3}\prod_i|T_i\cap\operatorname{graph}\pi|}{d(d+1)(d+2)}
+\end{equation}
+for real $z$. The right side is the Haar value. The left side does not change if the copies are permuted on either side or if $A$ and $B$ are exchanged, simultaneously at all primes. This leaves few equations: at $d=35$ there are $15$ and the norm, against $35$ real unknowns. Some are linear combinations of the others as polynomials. The verifier finds these relations and checks each one exactly, including the right sides. At $d=35$ this leaves $12$ independent equations including the norm.
+
+\section{The certificates}
+Let $F=0$ be the $m$ remaining equations, with the norm. Each certificate gives a center $z_0$ with coordinates in $10^{-40}\mathbb Z$, a set of $m$ active coordinates, and a rational $m\times m$ matrix $C$. The other coordinates stay fixed. Let $J$ be the Jacobian in the active coordinates at $z_0$, and $\rho=10^{-20}$. Every equation is a sum of $d^3$ monomials of degree six with coefficient one, so for each row the sum of the absolute second derivatives on the box of radius $\rho$ is at most $H=30\,d^3(\max|z_0|+\rho)^4$. This also covers the norm equation, for which that sum is $2m\le2d$, because $H\ge30d$. In exact rational arithmetic the verifier proves
+\[ \norm{C\,F(z_0)}\le\tfrac\rho4,\qquad \norm{I-CJ}+\norm C H\rho<\tfrac12 . \]
+So $y\mapsto y-CF(y)$ maps the box into itself and is a contraction. Its fixed point satisfies $CF=0$, and $C$ is invertible because $\norm{I-CJ}<1$. Hence $F$ has an exact zero in the box, which proves Theorem~\ref{t}. The Jacobian is invertible there as well, so each solution lies in a family of dimension $d-m$. \qed
+
+\section{Independent check}
+\texttt{brute\_composite.py} uses none of the above. It averages $|\langle z|U|z\rangle|^6$ over every element of the projective Clifford group of $\mathbb Z_d$, $d^2|SL_2(\mathbb Z_d)|$ in all, for each composite squarefree $d\le42$. At $d=35$ that is $49{,}392{,}000$ elements. The rounded centers give the Haar value $6/(d(d+1)(d+2))$ to relative error below $10^{-14}$. Random real vectors miss it by between $4\cdot10^{-4}$ and $0.5$.
+
+\section{What this does not show}
+It is not a proof for all composite $d$, and gives no formula for $z$. Dimensions divisible by a square ($4,8,9,12,\dots$) need more relations and are not covered. Several particles of composite dimension with $2\le n\le27$ remain open. For fixed $d$ the relations are the same for every $n$, so the number of equations stays bounded while the number of unknowns grows as $d^n$. That makes those cases promising, but nothing is proved about them here.
+
+\section*{References}
+{\small [1] FatManLean project, \emph{One Clifford orbit suffices for two or more qudits}, December 2026.\par
+[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. 407, 242 (2026).\par
+[3] D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. 385, 1325--1393 (2021).\par
+[4] M. A. Graydon, J. Skanes-Norman and J. J. Wallman, \emph{Clifford groups are not always 2-designs}, arXiv:2108.04200.\par
+[5] FatManLean project, \emph{Mixed tests for odd squarefree dimensions}, in the repository Single-Clifford-Orbit-3-Designs, December 2026.\par}
+\end{document}

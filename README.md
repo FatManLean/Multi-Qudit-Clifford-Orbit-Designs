@@ -1,0 +1,66 @@
+# One Clifford orbit suffices for two or more qudits
+
+**Research draft, 21 December 2026.** [Read the proof (6 pages)](One-Orbit.pdf) · [LaTeX source](One-Orbit.tex) · [Verification log](verification.txt)
+
+Project directed by FatManLean. Claude (Anthropic) found and wrote the argument and the code. Independent mathematical review is pending. No priority is claimed.
+
+## Result
+
+For every prime p ≥ 5 and every n ≥ 2, one explicit pure state of n qudits has a Clifford orbit that is an exact complex projective 3-design with equal weights.
+
+For two qudits the state is
+
+    sqrt(1-u) |0,0>  +  i sqrt(u) p^(-1) Σ exp(2πi x²y/p) |x,y>
+
+with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 and u = 0.713219610 at p = 7.
+
+| Local prime p | Number of qudits n | One orbit is enough? |
+| --- | --- | --- |
+| 2, 3 | every n | Yes, already known |
+| p ≥ 5 | every n ≥ 2 | **Yes, Theorem 1** |
+| p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
+| p ≡ 1 (mod 3) | n = 1 | [Certified up to 997](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 1009 |
+
+One system of composite dimension: **yes for 18 dimensions from 6 to 57**, by [exact certificates](#composite-dimensions). Other composite cases are open below n = 28.
+
+For prime local dimension this improves the [four-orbit bound](https://github.com/FatManLean/four-clifford-orbits) to one orbit for n ≥ 2, and the threshold n ≥ 28 in [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) to n ≥ 2. Theorem 1 itself covers prime local dimension only.
+
+## The idea
+
+A state passes if p − 2 tests all equal 3/(D+2), where D = pⁿ. The tests see a cubic form f only up to multiplying f by a scalar. If every multiple of f can be undone by a linear change of variables, all the tests are equal, so one real parameter is enough. In one variable, x³ has this property only when p ≡ 2 (mod 3). In two variables, x²y has it at every prime: replace y by λy.
+
+## Where to challenge it
+
+1. **Lemma 3:** the criterion for n qudits, in particular the identity for K_c and the orbits with [u,v] = 0.
+2. **Lemma 5:** the zero patterns, especially (c) and (e).
+3. **Proposition 6:** the cancellation of the (3,0) and (0,3) terms when 1 + s + s² = 0. This is why the coefficient i is needed.
+4. **Block 3:** the change of variables from a³ − 36ab² to x³ − y³, and the average of S(c)².
+
+## Checks
+
+    python3 -B verify_one_orbit.py
+
+This needs Python 3.10+ and NumPy, and takes about 15 seconds. The last line should read `All checks passed`. It includes exact integer checks of the counts used in the proof, numerical checks in 17 cases, and two controls that must fail.
+
+[brute.c](brute.c) is optional. It averages over all 5.85 billion two-qudit Clifford elements at p = 5 without using any of the theory. See [brute.txt](brute.txt). These checks support the proof. They do not replace it.
+
+## Addendum: a much smaller design
+
+[Addendum.pdf](Addendum.pdf) proves that the same state works under a much smaller Clifford subgroup, the one built from the field with p^k elements. For even n the design then has at most (6/5)·D^6.5 states, a fixed power of D. It also shows why this construction cannot extend directly to composite local dimensions. Check it with `python3 -B verify_small_group.py` (about 3 minutes, log in [small-group-log.txt](small-group-log.txt)).
+
+## Addendum 2: an exact 3-design made of measurement bases
+
+[Addendum-2.pdf](Addendum-2.pdf) gives a weighted exact 3-design for every D = pⁿ with p ≥ 5 and every n ≥ 1. It has fewer than D⁴ + D² states and consists of explicit orthonormal bases, so it can be used directly as a random measurement. Check it with `python3 -B verify_bases.py` (about 1 second, log in [bases-log.txt](bases-log.txt)). It is close to arXiv:2606.20003, which the note cites and compares with.
+
+## Composite dimensions
+
+[composite/Composite.pdf](composite/Composite.pdf) proves, with exact computer-checked certificates, that one Clifford orbit is enough for a single system of every squarefree composite dimension from 6 to 57 (18 dimensions, including 35). From the `composite` folder:
+
+    python3 -B verify_composite.py witnesses.json       (the proof: exact integers, standard library, several minutes)
+    python3 brute_composite.py witnesses.json 42        (independent brute force over the whole group, needs NumPy)
+
+`check_span.py` checks exactly, for every odd prime that occurs, that the equations used are sufficient (a few seconds). For odd squarefree d an equivalent criterion was already in [mixed-tests.md](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Dense_Check/mixed-tests.md), which left existence open. `find.py` shows how the solutions were found. It is not needed to verify them.
+
+## License
+
+Code: [MIT](LICENSE-MIT). Certificates and logs: CC BY 4.0. See [LICENSE](LICENSE) for scope. The manuscripts are not covered by these licenses.

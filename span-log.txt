@@ -1,0 +1,9 @@
+PASS p=3: 8 relations, rank 7 = 2p+1
+PASS p=5: 12 relations, rank 11 = 2p+1
+PASS p=7: 16 relations, rank 15 = 2p+1
+PASS p=11: 24 relations, rank 23 = 2p+1
+PASS p=13: 28 relations, rank 27 = 2p+1
+PASS p=17: 36 relations, rank 35 = 2p+1
+PASS p=19: 40 relations, rank 39 = 2p+1
+PASS p=23: 48 relations, rank 47 = 2p+1
+PASS all odd primes dividing the 18 dimensions

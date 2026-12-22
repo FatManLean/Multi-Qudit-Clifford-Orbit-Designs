@@ -1,0 +1,9 @@
+PASS D=5^1=5: 126 bases, 630 states, lower bound 75, all pairs, relative error 7.3e-16
+PASS D=7^1=7: 344 bases, 2408 states, lower bound 196, all pairs, relative error 3.6e-15
+PASS D=11^1=11: 1332 bases, 14652 states, lower bound 726, class rows, relative error 0.0e+00
+PASS D=13^1=13: 2198 bases, 28574 states, lower bound 1183, class rows, relative error 9.9e-16
+PASS D=17^1=17: 4914 bases, 83538 states, lower bound 2601, class rows, relative error 8.4e-16
+PASS D=19^1=19: 6860 bases, 130340 states, lower bound 3610, class rows, relative error 2.2e-15
+PASS D=5^2=25: 15626 bases, 390650 states, lower bound 8125, class rows, relative error 1.3e-15
+PASS D=31^1=31: 29792 bases, 923552 states, lower bound 15376, class rows, relative error 1.0e-15
+All checks passed

@@ -1,0 +1,7 @@
+PASS x^2 y: q=5^1, m=2, D=25, u=0.6455486760, all 3 ratios, max relative error 6.4e-16
+PASS x^2 y: q=7^1, m=2, D=49, u=0.7132196099, all 5 ratios, max relative error 1.3e-15
+PASS x^3: q=5^3, m=1, D=125, u=0.8239779375, all 123 ratios, max relative error 3.8e-16
+PASS x^3: q=11^3, m=1, D=1331, u=0.9154738278, all 1329 ratios, max relative error 1.5e-14
+PASS x^2 y: q=5^2, m=2, D=625, u=0.8684952930, all 23 ratios, max relative error 8.6e-15
+PASS x^2 y: q=7^2, m=2, D=2401, u=0.9131567188, all 47 ratios, max relative error 5.4e-15
+All checks passed

@@ -1,0 +1,211 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={One Clifford orbit suffices for two or more qudits},pdfauthor={FatManLean project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\one}{\mathbf 1}
+\title{\bfseries One Clifford orbit suffices for two or more qudits}
+\author{FatManLean project}
+\date{Research draft, 21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Project directed by FatManLean. Claude (Anthropic) found and wrote the argument and the verification code.\\ Independent mathematical review is pending. No claim of historical priority is made.\end{center}
+
+\begin{abstract}
+\noindent Let $p\ge5$ be prime and $n\ge2$. We give an explicit pure state of $n$ qudits of dimension $p$ whose orbit under the full $n$-qudit Clifford group, with equal weights, is an exact complex projective 3-design. The state is a superposition of $\ket{0\cdots0}$ and a cubic phase state, with one real parameter fixed by a cubic equation. For $n=2$ the cubic phase is $x_1^2x_2$. The proof also covers $n=1$ when $p\equiv2\pmod3$. Together with known results for $p=2$ and an elementary argument for $p=3$, one orbit suffices for every prime local dimension and every number of qudits, with one possible exception: a single qudit with $p\equiv1\pmod3$.
+\end{abstract}
+
+\section{Result}
+Fix a prime $p\ge5$, put $V=\FF_p^n$, $D=p^n$ and $\chi(t)=e^{2\pi it/p}$. For a cubic form (homogeneous polynomial of degree three) $f:V\to\FF_p$ let
+\[
+ \ket{c_f}=D^{-1/2}\sum_{x\in V}\chi(f(x))\ket x,\qquad
+ \ket{z_u}=\sqrt{1-u}\,\ket0+i\sqrt u\,\ket{c_f},\qquad 0\le u\le1 .
+\]
+Since $\langle0|c_f\rangle=D^{-1/2}$ is real, $z_u$ is a unit vector.
+
+\begin{theorem}\label{main}
+Let $p\ge5$ be prime and $n\ge2$, or $n=1$ and $p\equiv2\pmod3$. Choose $f$ as follows.
+\begin{enumerate}
+\item[(i)] $n$ even: $f=x_1^2x_2+x_3^2x_4+\cdots+x_{n-1}^2x_n$.
+\item[(ii)] $n$ odd, $p\equiv2\pmod3$: $f=x_1^3+x_2^2x_3+\cdots+x_{n-1}^2x_n$.
+\item[(iii)] $n\ge3$ odd, $p\equiv1\pmod3$: $f=\Tr_{\FF_{p^3}/\FF_p}(c\,y^3)+x_4^2x_5+\cdots+x_{n-1}^2x_n$, where $y\in\FF_{p^3}$ has coordinates $x_1,x_2,x_3$ and $c\ne0$ is chosen so that $S(c)=\sum_{y\in\FF_{p^3}}\chi(\Tr(cy^3))$ satisfies $S(c)^2\le2p^3$. Such $c$ exists.
+\end{enumerate}
+Then there is $u\in(0,1)$ for which the orbit of $z_u$ under the full $n$-qudit Clifford group, with uniform weights, is an exact complex projective 3-design.
+\end{theorem}
+The parameter $u$ is a root of the cubic equation $R(u)=3/(D+2)$, where
+\begin{equation}\label{R}
+ R(u)=\frac{Q}{D^2}u^3+\frac{9}{D}u^2(1-u)-\frac{6E}{D^2}u^2(1-u)+\frac3D u(1-u)^2+(1-u)^3
+\end{equation}
+and $(E,Q)$ equals $(\sqrt D,D)$ in case (i), $(0,2D)$ in case (ii), and $(S(c)p^{(n-3)/2},\,S(c)^2p^{n-3})$ in case (iii). For two qudits, $u=0.645548676\ldots$ at $p=5$ and $u=0.713219609\ldots$ at $p=7$.
+
+\begin{corollary}
+The least number of Clifford orbits supporting an exact weighted projective 3-design on $(\CC^p)^{\otimes n}$ is one for every prime $p$ and every $n\ge1$, except possibly when $n=1$ and $p\equiv1\pmod3$.
+\end{corollary}
+\noindent For $p=2$ every orbit works \cite{Zhu,Webb,KG}. For $p=3$ see the end of Section~\ref{sec2}. In the exceptional family, integer certificates in \cite{Single} give one orbit for every prime up to $997$, so the first open case is $p=1009$.
+
+\paragraph{Relation to earlier work.} Zhu, Mao and Yi \cite{ZMY} asked whether the number of orbits can be bounded independently of the local dimension. Two proposed answers give at most four orbits \cite{Zen,Four}. The draft \cite{Cyclic} proposes one orbit for all cyclic local dimensions when $n\ge28$, by a nonconstructive argument. For prime $p$, Theorem~\ref{main} replaces four by one and $28$ by $2$, with explicit states. The case $n=1$, $p\equiv2\pmod 3$ is in \cite{Single}. The new point is hypothesis (H) below. It holds for suitable cubic forms in two or more variables at every prime, whereas for $n=1$ it forces $p\equiv2\pmod3$.
+
+\section{The criterion for \texorpdfstring{$n$}{n} qudits}\label{sec2}
+Here $p$ is any odd prime. For $u=(a,b)\in V\times V$ set $W_u\ket x=\chi(b\cdot x+\tfrac12a\cdot b)\ket{x+a}$ and $[u,v]=b\cdot a'-a\cdot b'$ for $v=(a',b')$. For a unit vector $z$ let $F(u)=\bra zW_u\ket z$, so $F(0)=1$, $F(-u)=\overline{F(u)}$ and $\sum_u|F(u)|^2=D$. For $s\in\FF_p\setminus\{0,-1\}$ define
+\[
+ R_s(z)=\frac1D\sum_{u}F(u)F(su)F(-(1+s)u).
+\]
+\begin{lemma}\label{crit}
+The Clifford orbit of $z$ is an exact projective 3-design if and only if $R_s(z)=3/(D+2)$ for every $s\in\FF_p\setminus\{0,-1\}$.
+\end{lemma}
+This is equivalent to \cite[Proposition 6]{ZMY}. A direct proof follows.
+\begin{proof}
+Write $\ket z\bra z=D^{-1}\sum_uF(-u)W_u$. Averaging $(U\ket z\bra zU^\dagger)^{\otimes3}$ over displacements leaves only the terms $W_u\otimes W_v\otimes W_{-u-v}$. Averaging over the symplectic part, which acts by $W_u\mapsto W_{Su}$, shows that the average depends on $z$ only through the sums $\sigma_O=\sum_{(u,v)\in O}F(u)F(v)F(-u-v)$ over orbits $O$ of $\mathrm{Sp}(2n,p)$ on pairs. By Witt's theorem the orbits are $\{(0,0)\}$; the nonzero pairs $(u,0)$, $(0,u)$, $(u,-u)$; the pairs $(u,su)$, $u\ne0$, for each $s\ne0,-1$; and, for each $t\in\FF_p$, the independent pairs with $[u,v]=t$ (for $t=0$ this needs $n\ge2$). The first sums are $1$ and $D-1$. The next are $DR_s-1$. For the last family put, for $c\in\FF_p$,
+\[
+ K_c=\sum_{u,v}\chi(c[u,v])F(u)F(v)F(-u-v),\qquad r=\tfrac12+c,\quad \ell=\tfrac12-c .
+\]
+We claim $K_c=D\sum_uF(ru)F(\ell u)F(-u)$. Expand in coordinates with $u=(a,b)$, $v=(a',b')$ and summation indices $i,j,k$ for the three factors. The sums over $b,b'$ give $D^2$ and force $i=k-a-ra'$, $j=k-a'-\ell a$. With $q=a+a'$ the conjugated indices are $i+a=j+\ell q$, $j+a'=i+rq$ and $k-q$. Hence
+\[
+ K_c=D^2\sum z_iz_jz_k\,\overline{z_{i+rq}\,z_{j+\ell q}\,z_{k-q}},
+\]
+and since $r+\ell=1$ one checks $ri+\ell j-k+\tfrac12(r^2+\ell^2+1)q=0$. Conversely $a=j-i+\ell q$, $a'=q-a$ recover the variables from any solution of this equation. The same expansion of $D\sum_uF(ru)F(\ell u)F(-u)$ gives the same sum. This proves the claim. If $r\ell=0$ the right side is $D^2$. Otherwise the substitution $u\mapsto u/r$ gives $K_c=D^2R_{\ell/r}$, and $\ell/r\ne0,-1$. Fourier inversion in $c$, and subtraction of the dependent pairs when $t=0$, expresses every $\sigma_O$ as a fixed affine function of the numbers $R_s$.
+
+The Haar moment is the Haar average of these orbit moments. So the orbit of $z$ is a design if and only if each $R_s(z)$ equals its Haar average. For $u\ne0$ the operators $W_u,W_{su},W_{-(1+s)u}$ are traceless with product $I$ in either order, so the Haar average of the product of their expectations is $2D/(D(D+1)(D+2))$. Hence the average of $R_s$ is $D^{-1}\bigl(1+2(D^2-1)/((D+1)(D+2))\bigr)=3/(D+2)$.
+\end{proof}
+\noindent\textbf{The case $p=3$.} Here $s=1$ is the only ratio. The real function $R_1$ is continuous on the connected unit sphere, so it attains its average $3/(D+2)$. One orbit suffices for every $n\ge1$. This is known \cite{GNW,ZMY}.
+
+\section{Zero patterns}\label{sec3}
+From now on $p\ge5$. Write $v=(v_1,v_2,v_3)=(1,s,-1-s)$. Expanding $F$ and summing over $b$,
+\begin{equation}\label{triples}
+ R_s(z)=\sum_{(A,B)}\ \prod_{i=1}^3z_{A_i}\overline{z_{B_i}},\qquad A,B\in V^3,\quad B-A=av\ (a\in V),\quad v\cdot(A+B)=0 .
+\end{equation}
+Let $\one=(1,1,1)$ and $w=(v_2-v_3,\,v_3-v_1,\,v_1-v_2)$. These are a basis of $v^\perp\subset\FF_p^3$: both are orthogonal to $v$, and $w=\lambda\one$ would give $3\lambda=0$, then $v\in\FF_p\one$, then $v=0$. So the pairs in \eqref{triples} are exactly
+\begin{equation}\label{param}
+ A_i=h+w_ib-\tfrac12v_ia,\qquad B_i=h+w_ib+\tfrac12v_ia,\qquad (h,a,b)\in V^3 .
+\end{equation}
+\begin{lemma}\label{G}
+Let $f$ be a cubic form with polarization $\Phi$, so $f(x)=\Phi(x,x,x)$. For the pair \eqref{param},
+\[
+ \sum_if(B_i)-\sum_if(A_i)=\tfrac34v_1v_2v_3\,G(a,b),\qquad G(a,b)=f(a)-36\,\Phi(a,b,b).
+\]
+In particular it does not involve $h$.
+\end{lemma}
+\begin{proof}
+With $m_i=h+w_ib$ the left side is $\sum_i\bigl(3v_i\Phi(m_i,m_i,a)+\tfrac14v_i^3f(a)\bigr)$. Use $\sum v_i=\sum v_iw_i=0$, $\sum v_i^3=3v_1v_2v_3$ and $\sum v_iw_i^2=9s(1+s)=-9v_1v_2v_3$.
+\end{proof}
+For $V=\FF_p$ let $T\subset\FF_p^6$ be the three-dimensional space \eqref{param}. For $I,J\subset\{1,2,3\}$ let $T_{I,J}$ be its subspace with $A_i=0$ for $i\in I$ and $B_j=0$ for $j\in J$. For general $V$ the corresponding set of pairs is $T_{I,J}\otimes V$.
+\begin{lemma}\label{zeros}
+\begin{enumerate}
+\item[(a)] If $|I|+|J|=1$, the constraint determines $h$ from $(a,b)$.
+\item[(b)] If $|I|=|J|=1$, then $\dim T_{I,J}=1$ and $\sum B_i^3=\sum A_i^3$ on $T_{I,J}$.
+\item[(c)] If $\{|I|,|J|\}=\{2,0\}$, then $\dim T_{I,J}=1$ and $\sum B_i^3\ne\sum A_i^3$ at its nonzero points.
+\item[(d)] If $\{|I|,|J|\}=\{3,0\}$, then $T_{I,J}=0$ unless $1+s+s^2=0$. In that case it is a line on which $\sum B_i^3\ne\sum A_i^3$ at nonzero points.
+\item[(e)] If $|I|,|J|\ge1$ and $|I|+|J|\ge3$, then $T_{I,J}=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear from \eqref{param}. On $T$ the triples $A,B$ have equal sums, since $\sum v_i=0$, and equal sums of squares, since $\sum B_i^2-\sum A_i^2=a\,v\cdot(A+B)=0$. So their first two elementary symmetric functions agree. If their sums of cubes also agree, they are equal as multisets, because $p\ge5$.
+
+(b) The two constraints differ by $(w_i-w_j)b-\tfrac12(v_i+v_j)a$. Its last coefficient is nonzero, since $v_i+v_j=-v_k$ for $i\ne j$ and $2v_i$ for $i=j$. So the dimension is one. Both products $A_1A_2A_3$ and $B_1B_2B_3$ vanish, so all elementary symmetric functions agree, hence so do the sums of cubes.
+
+(c) Take $I=\{i,j\}$; the other case is the same with $A,B$ exchanged. The constraints differ by $(w_i-w_j)b-\tfrac12(v_i-v_j)a$ and $w_i-w_j=\pm3v_k\ne0$, so the dimension is one. Suppose the sums of cubes agree at a point. Then $B$ is a permutation of $A$, so each of $A,B$ has at least two zeros, and some position $m$ has $A_m=B_m=0$. Then $av_m=0$, so $a=0$ and $A=B$. Now $v\cdot(A+B)=0$ gives $v_kA_k=0$, so the point is zero.
+
+(d) If $A=0$ then $B=av$ and $a\,v\cdot v=0$, where $v\cdot v=2(1+s+s^2)$. When this vanishes, $\sum B_i^3=3v_1v_2v_3a^3$. The case $B=0$ is the same.
+
+(e) The space lies in one of type (b), where the sums of cubes agree, and also in one of type (c), where that forces the point to be zero.
+\end{proof}
+
+\section{All tests are equal}
+\noindent\textbf{Hypothesis (H).} For every $\lambda\in\FF_p^*$ there is $g_\lambda\in\GL(V)$ with $f(g_\lambda x)=\lambda f(x)$ for all $x$.
+
+\smallskip
+Set $E=\sum_{x\in V}\chi(f(x))$ and $Q=\sum_{a,b\in V}\chi(G(a,b))$. Under (H), replacing $f$ by $\lambda f$ changes neither sum. For $Q$ apply $g_\lambda$ to both $a$ and $b$, using $\Phi(g_\lambda x,g_\lambda y,g_\lambda z)=\lambda\Phi(x,y,z)$. In particular $E,Q$ are real.
+\begin{proposition}\label{equal}
+Under (H), $R_s(z_u)=R(u)$ for every $s\in\FF_p\setminus\{0,-1\}$, with $R$ as in \eqref{R}.
+\end{proposition}
+\begin{proof}
+Put $\alpha=\sqrt{1-u}$ and $\beta=i\sqrt u$. The amplitude of $z_u$ at $x$ is $\alpha\delta_{x,0}+\beta D^{-1/2}\chi(f(x))$. Expand \eqref{triples} by the sets $I,J$ of positions where the first term is taken. Since $f(0)=0$ and by Lemma~\ref{G},
+\[
+ R_s(z_u)=\sum_{I,J}\alpha^{|I|+|J|}\,\beta^{3-|I|}\,\bar\beta^{\,3-|J|}\,D^{-(6-|I|-|J|)/2}\,N_{I,J},
+\]
+\[
+ N_{I,J}=\sum_{(A,B)\in T_{I,J}\otimes V}\chi\Bigl(\sum f(A_i)-\sum f(B_i)\Bigr).
+\]
+If $T_{I,J}$ is a line spanned by $(A^\circ,B^\circ)$, the points of $T_{I,J}\otimes V$ are $(A^\circ_i\xi,B^\circ_i\xi)$ with $\xi\in V$, and the exponent is $\kappa f(\xi)$ with $\kappa=\sum(A^\circ_i)^3-\sum(B^\circ_i)^3$. So $N_{I,J}=D$ if $\kappa=0$, and $N_{I,J}=E$ if $\kappa\ne0$ by (H). Lemma~\ref{zeros} gives:
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+$(|I|,|J|)$ & $N_{I,J}$ & total contribution\\
+\midrule
+$(0,0)$ & $DQ$ & $u^3Q/D^2$\\
+$(1,0),(0,1)$ & $Q$ & $0$\\
+$(1,1)$ & $D$ & $9u^2(1-u)/D$\\
+$(2,0),(0,2)$ & $E$ & $-6u^2(1-u)E/D^2$\\
+$(3,0),(0,3)$ & $1$ or $E$, equal for the two & $0$\\
+$(2,1),(1,2),(3,2),(2,3)$ & $1$ & $0$\\
+$(2,2)$ & $1$ & $9u(1-u)^2/D$\\
+$(3,1),(1,3)$ & $1$ & $-6u(1-u)^2/D$\\
+$(3,3)$ & $1$ & $(1-u)^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the rows with $|I|+|J|$ odd, the patterns $(I,J)$ and $(J,I)$ have equal real $N$, and their coefficients are complex conjugates. Each coefficient is a real multiple of an odd power of $i$, so the pair cancels. This includes the only place where $N$ depends on $s$, namely case (d) of Lemma~\ref{zeros} with $1+s+s^2=0$. For $(2,0)$ use $\beta\bar\beta^3=-u^2$, and for $(3,1)$ use $\bar\beta^2=-u$. The number of patterns is $9$, $3+3$, $9$ and $3+3$ in the four remaining mixed rows. The sum is \eqref{R}.
+\end{proof}
+\begin{corollary}\label{ivt}
+If (H) holds and $Q<3D^2/(D+2)$, some $u\in(0,1)$ makes the orbit of $z_u$ an exact 3-design.
+\end{corollary}
+\begin{proof}
+$R(0)=1>3/(D+2)$ and $R(1)=Q/D^2<3/(D+2)$. Use continuity, Proposition~\ref{equal} and Lemma~\ref{crit}.
+\end{proof}
+
+\section{Suitable cubic forms}
+If $f$ on $V$ and $f'$ on $V'$ satisfy (H), so does $f+f'$ on $V\oplus V'$, and $E$, $Q$ multiply. We need three blocks.
+
+\smallskip\noindent\textbf{Block 1: $x_1^2x_2$ on $\FF_p^2$, with $E=p$ and $Q=p^2$.} Take $g_\lambda(x_1,x_2)=(x_1,\lambda x_2)$. Summing over $x_2$ gives $E=p\,\#\{x_1:x_1^2=0\}=p$. Here $3\Phi(a,b,b)=2a_1b_1b_2+a_2b_1^2$, so $G=a_2(a_1^2-12b_1^2)-24a_1b_1b_2$. Summing over $a_2,b_2$ gives $Q=p^2\,\#\{(a_1,b_1):a_1^2=12b_1^2,\ 24a_1b_1=0\}=p^2$.
+
+\smallskip\noindent\textbf{Block 2: $x^3$ on $\FF_p$, $p\equiv2\pmod3$, with $E=0$ and $Q=2p$.} Every $\lambda$ is a cube, so (H) holds, and cubing is a bijection, so $E=0$. By (H), $Q$ is the average over $\lambda\ne0$ of $\sum_{a,b}\chi(\lambda(a^3-36ab^2))$. The form $a(a-6b)(a+6b)$ has $3p-2$ zeros, so $Q=(p(3p-2)-p^2)/(p-1)=2p$.
+
+\smallskip\noindent\textbf{Block 3: $\Tr(cy^3)$ on $K=\FF_{p^3}$, $p\equiv1\pmod3$, with $E=S(c)$ and $Q=S(c)^2$.} Since $3\mid p^2+p+1=|K^*|/(p-1)$, every $\lambda\in\FF_p^*$ is a cube $\mu^3$ in $K$, and $g_\lambda(y)=\mu y$ proves (H). Next, $G(a,b)=\Tr\bigl(c\,(a^3-36ab^2)\bigr)$. The binary cubics $a^3-36ab^2$ and $x^3-y^3$ over $\FF_p$ each have three distinct roots in $\mathbb P^1(\FF_p)$, the second because $p\equiv1\pmod3$. As $\GL_2(\FF_p)$ is transitive on triples of distinct points of $\mathbb P^1(\FF_p)$, an invertible $\FF_p$-linear change of $(a,b)$ turns the first into $\kappa(x^3-y^3)$ with $\kappa\in\FF_p^*$. It extends to $K^2$, and $\kappa$ is a cube in $K$, so $Q=\sum_{x,y\in K}\chi(\Tr(c(x^3-y^3)))=|S(c)|^2=S(c)^2$. The sum $S(c)$ is real by $y\mapsto-y$.
+
+A good $c$ exists: with $N=p^3$, orthogonality over all $c\in K$ gives $\sum_cS(c)^2=N\,\#\{x^3=y^3\}=N(3N-2)$. Removing $S(0)^2=N^2$ leaves $2N(N-1)$, so the average of $S(c)^2$ over $c\ne0$ is $2N$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In case (i), $Q=D$. In case (ii), $Q=2p\cdot p^{n-1}=2D$. In case (iii), $Q=S(c)^2p^{n-3}\le2D$. Always $D\ge5$, so $Q\le2D<3D^2/(D+2)$, because $2D+4<3D$. Corollary~\ref{ivt} applies.
+\end{proof}
+
+\section{What was checked, and what is open}
+\texttt{verify\_one\_orbit.py} checks the following. The proof does not depend on it.
+\begin{itemize}\itemsep1pt
+\item \emph{Exact.} The integer value of $N_{I,J}$ for all $64$ zero patterns and every ratio $s$, including $1+s+s^2=0$, for $x_1^2x_2$ at $p=5,7,11,13$, for case (ii) at $p=5$, $n=3$ and for case (iii) at $p=7$, $n=3$.
+\item \emph{Exact.} The sums $S(c)$ for $p=7,13,19,31,37,43$, their first two moments, and the bound $S(c)^2\le2p^3$.
+\item \emph{Numerical.} All $p-2$ tests of the state itself equal $3/(D+2)$ to relative error below $10^{-14}$ in $17$ cases with $n=2,3,4,5$ and dimensions up to $3125$.
+\item \emph{Numerical.} All $2(p+1)$ stochastic Lagrangian tests of \cite{GNW,ZMY}, non-graphs included, for two qudits at $p=5,7,11$, by direct summation over triples.
+\item \emph{Controls.} The form $x_1^3+x_2^3$ at $p=7$, which violates (H), gives unequal tests. A wrong $u$ misses the target.
+\end{itemize}
+Separately, \texttt{brute.c} averages $|\bra zU\ket z|^6$ over the whole two-qudit Clifford group at $p=5$. This uses all $9{,}360{,}000\times625=5.85\times10^9$ elements and none of the theory above. The result agrees with the Haar value $6/(D(D+1)(D+2))$ to $2\times10^{-8}$, the accuracy of single precision. Changing $u$ to $0.66$, or $f$ to $x_1^3+x_2^3$, raises the discrepancy to $2\times10^{-5}$ and $2\times10^{-3}$.
+
+\paragraph{Limits.} The statement concerns state designs, not unitary designs. It bounds the number of orbits, not the number of states or the cost of preparing one. The state $z_u$ can have a nontrivial Clifford stabilizer. For instance $(x_1,x_2)\mapsto(\mu x_1,\mu^{-2}x_2)$ fixes it when $n=2$. The equal weights are on the distinct rays of the orbit.
+
+\paragraph{Open.} (1) One qudit with $p\equiv1\pmod3$, $p\ge1009$. There (H) fails for every cubic form in one variable, since $\lambda x^3$ is equivalent to $x^3$ only for cubes $\lambda$. (2) Composite local dimension with $n\le27$, where mixed tests couple the prime factors. For $n=1$ the companion note \emph{One Clifford orbit in composite dimensions} settles the 18 squarefree composite dimensions from 6 to 57.
+
+\begin{thebibliography}{9}\small
+\bibitem{ZMY} H.~Zhu, C.~Mao and C.~Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, 242 (2026), \href{https://doi.org/10.1007/s00220-026-05583-8}{doi:10.1007/s00220-026-05583-8}; \href{https://arxiv.org/abs/2410.13575}{arXiv:2410.13575}, Prop.~6 and Sec.~X.C.
+\bibitem{GNW} D.~Gross, S.~Nezami and M.~Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021), \href{https://arxiv.org/abs/1712.08628}{arXiv:1712.08628}.
+\bibitem{Zhu} H.~Zhu, \emph{Multiqubit Clifford groups are unitary 3-designs}, \href{https://arxiv.org/abs/1510.02619}{arXiv:1510.02619}.
+\bibitem{Webb} Z.~Webb, \emph{The Clifford group forms a unitary 3-design}, \href{https://arxiv.org/abs/1510.02769}{arXiv:1510.02769}.
+\bibitem{KG} R.~Kueng and D.~Gross, \emph{Qubit stabilizer states are complex projective 3-designs}, \href{https://arxiv.org/abs/1510.02767}{arXiv:1510.02767}.
+\bibitem{Zen} \emph{Exact projective three-designs from at most four Clifford orbits in prime local dimension}, Zenodo record \href{https://zenodo.org/records/24959106}{24959106}, 8 December 2026.
+\bibitem{Four} FatManLean project, \emph{Four Clifford orbits suffice for exact projective 3-designs}, research draft, 14 December 2026, \href{https://github.com/FatManLean/four-clifford-orbits}{github.com/FatManLean/four-clifford-orbits}.
+\bibitem{Cyclic} FatManLean project, \emph{A uniform particle threshold for Clifford orbit 3-designs}, research draft, 15 December 2026, \href{https://github.com/FatManLean/cyclic-clifford-orbits}{github.com/FatManLean/cyclic-clifford-orbits}.
+\bibitem{Single} FatManLean project, \emph{Exact projective 3-designs from a single Clifford orbit}, research drafts, December 2026, \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{github.com/FatManLean/Single-Clifford-Orbit-3-Designs}.
+\end{thebibliography}
+\end{document}

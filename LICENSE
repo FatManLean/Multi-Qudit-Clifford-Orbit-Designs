@@ -1,0 +1,31 @@
+Licensing for Multi-Qudit-Clifford-Orbit-Designs
+================================================
+
+FatManLean grants the following licenses to the extent of the rights
+FatManLean holds in this distribution.
+
+Software
+--------
+All Python and C source files (*.py and *.c) use the MIT License.
+The full terms are in LICENSE-MIT.
+
+Research data
+-------------
+composite/witnesses.json and the text logs (*.txt) are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Suggested attribution:
+FatManLean (2026), Multi-Qudit-Clifford-Orbit-Designs, research data.
+https://github.com/FatManLean/Multi-Qudit-Clifford-Orbit-Designs
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+No claim is made to exclusive rights in facts, mathematical results or
+public-domain material.
+
+Manuscripts and notes
+---------------------
+The PDF manuscripts, their LaTeX sources and the Markdown text are
+outside these grants. No additional reuse license is granted here for
+those works. Third-party material remains subject to its own terms.

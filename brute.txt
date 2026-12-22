@@ -1,0 +1,7 @@
+# gcc -O3 -march=native -ffast-math -o brute brute.c -lm   (needs about 3 GB of memory, 45 s per run)
+# ./brute 0.6455486760 0    the construction, f = x1^2 x2, p = 5, n = 2
+|Sp|=9360000 elements=5850000000  Phi3=3.4188034747e-04 Haar=3.4188034188e-04 rel.err=1.63e-08 | Phi2 rel.err=1.23e-08 | largest other overlap=1.0000
+# ./brute 0.66 0            control: wrong u
+|Sp|=9360000 elements=5850000000  Phi3=3.4188882979e-04 Haar=3.4188034188e-04 rel.err=2.48e-05 | Phi2 rel.err=5.68e-08 | largest other overlap=1.0000
+# ./brute 0.6455486760 1    control: f = x1^3 + x2^3
+|Sp|=9360000 elements=5850000000  Phi3=3.4241699602e-04 Haar=3.4188034188e-04 rel.err=1.57e-03 | Phi2 rel.err=8.40e-08 | largest other overlap=1.0000
