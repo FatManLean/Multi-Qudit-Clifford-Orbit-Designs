@@ -26,7 +26,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | Composite local dimension d | Number of particles n | One orbit is enough? |
 | --- | --- | --- |
 | 4, 6, 8, 9, 10, 14, 15, 21, 22, 25 | every n | **Yes** |
-| 12 | every n except 8, 9, 10, 11 | **Yes**, the exceptions are open |
+| 12 | every n except 9, 10, 11 | **Yes**, the exceptions are open |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
 | every d = 2q, q prime | every n ≥ 7; n = 6 when q ≥ 59; n = 5 when q ≥ 8009 | **Yes** |
