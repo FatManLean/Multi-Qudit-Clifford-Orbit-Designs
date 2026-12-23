@@ -4,9 +4,9 @@
 Checks E'(q, n) < 1 for the split argument: the two Schmidt-spectrum equations (h4, h6) form one block with radius
 r_S = kS sqrt(2); the m_O other equations form the other with radius r_O = kO sqrt(M), M >= m_O.
 
-  python3 -B two_q.py uniform n q0 kO kS     every prime q >= q0, with M = 2q - 1
+  python3 -B two_q.py uniform n q0 kO kS     every prime q >= q0, with M = (2q + 1)/3 (count of Section 6)
   python3 -B two_q.py single  n q  kO kS     one prime q, with M = (diagonal S3 orbits on T(q)) - 3
-  python3 -B two_q.py crude   n q0 kO kS     every q >= q0 and every larger n, Schmidt blocks by Lemma 8 only
+  python3 -B two_q.py crude   n q0 kO kS     every q >= q0 and every larger n, Schmidt blocks by Lemma 8 only, M = (2q + 1)/3
 """
 import sys, itertools, time
 from fractions import Fraction as Q
@@ -31,8 +31,10 @@ def schmidt_exact(n,x=None,x0=None):
     return U
 def Ebound(n,q,M,kO,kS,US=None,uniform=False):
     """upper bound for E'.  US: exact Schmidt-only bounds, or None for the crude Lemma 8 bound.
-    In uniform mode also asserts that every other term decreases in q (as C M^A eps^(2B) with M = 2q-1)."""
+    In uniform mode also asserts that every other term decreases in q: it is C M^A eps^(2B) with M = (2q+1)/3, where M/q
+    decreases and eps^2 = 1/(2D) is a constant times q^(-n), so A <= B n suffices."""
     D=(2*q)**n; e2=Q(1,min(2*D,q**(2*n)-1)); s2=Q(1,4**n-1)
+    if uniform: assert 2*D<=q**(2*n)-1    # so eps^2 = 1/(2D) for every larger q
     r2={'O':kO*kO*M,'S':2*kS*kS}; cnt={'O':M,'S4':1,'S6':1}
     tot=root(1/(kO*kO)+1/(kS*kS))
     for k in range(1,7):
@@ -51,15 +53,15 @@ def Ebound(n,q,M,kO,kS,US=None,uniform=False):
                     for t in c: N*=cnt[t]
                     V+=N*VAR[l]*e2**(iO//2)*s2**(iS//2)
                     oL=sum(y=='O' for y in Y); oX=int(X=='O'); o=oL+oX
-                    if uniform:   # term^2 ~ M^A eps^(2B); decreasing in q iff A <= B n (2q-1)/(2q)
+                    if uniform:   # term^2 ~ M^A eps^(2B)
                         A,B=o+oL-oX,iO//2
-                        assert A<=0 or Q(A)<=Q(B*n*(2*q-1),2*q), ("not decreasing",X,Y,c)
+                        assert A<=B*n, ("not decreasing",X,Y,c)
                     if k>=2:
                         iS1=max(0,j-2); iO1=k-1-iS1
                         M2+=MEAN[l]*e2**iO1*s2**iS1
                         if uniform:
                             A,B=oL-oX,iO1
-                            assert A<=0 or Q(A)<=Q(B*n*(2*q-1),2*q), ("mean not decreasing",X,Y,c)
+                            assert A<=B*n, ("mean not decreasing",X,Y,c)
                 tot+=root(V*rad)+root(M2*rad)
     rmax=max(r2.values())
     if uniform:
@@ -82,12 +84,12 @@ if __name__=="__main__":
     mode=sys.argv[1]; n=int(sys.argv[2]); q=int(sys.argv[3]); kO=Q(sys.argv[4]); kS=Q(sys.argv[5]); t=time.time()
     assert n>=2 and q>=5 and is_prime(q)
     if mode=='uniform':
-        US=schmidt_exact(n,x0=q**n); e=Ebound(n,q,2*q-1,kO,kS,US,uniform=True)
+        US=schmidt_exact(n,x0=q**n); e=Ebound(n,q,Q(2*q+1,3),kO,kS,US,uniform=True)
         print(f"n={n}, every prime q >= {q}: E' <= {float(e):.4f}  {'< 1' if e<1 else 'FAIL'}   ({time.time()-t:.0f}s)")
     elif mode=='single':
         m=diag_orbits(q)-1; US=schmidt_exact(n,x=q**n); e=Ebound(n,q,m-2,kO,kS,US)
         print(f"n={n}, q={q}: m <= {m}, m_O <= {m-2}, E' <= {float(e):.4f}  {'< 1' if e<1 else 'FAIL'}   ({time.time()-t:.0f}s)")
     elif mode=='crude':
-        e=Ebound(n,q,2*q-1,kO,kS,None,uniform=True)
+        e=Ebound(n,q,Q(2*q+1,3),kO,kS,None,uniform=True)
         print(f"n >= {n}, every prime q >= {q}, crude Schmidt blocks: E' <= {float(e):.4f}  {'< 1' if e<1 else 'FAIL'}")
     sys.exit(0 if e<1 else 1)

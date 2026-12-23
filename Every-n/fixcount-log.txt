@@ -1,0 +1,26 @@
+q=2: fixed tests {(0, 0): 6, (1, 1): 2, (2, 2): 3} = lemma
+q=3: fixed tests {(0, 0): 8, (0, 2): 2, (1, 1): 4, (2, 0): 2, (2, 2): 5} = lemma
+q=5: fixed tests {(0, 0): 12, (1, 1): 4, (2, 2): 6} = lemma
+q=7: fixed tests {(0, 0): 16, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 10} = lemma
+q=11: fixed tests {(0, 0): 24, (1, 1): 4, (2, 2): 12} = lemma
+q=13: fixed tests {(0, 0): 28, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 16} = lemma
+q=17: fixed tests {(0, 0): 36, (1, 1): 4, (2, 2): 18} = lemma
+q=19: fixed tests {(0, 0): 40, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 22} = lemma
+q=23: fixed tests {(0, 0): 48, (1, 1): 4, (2, 2): 24} = lemma
+q=29: fixed tests {(0, 0): 60, (1, 1): 4, (2, 2): 30} = lemma
+q=31: fixed tests {(0, 0): 64, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 34} = lemma
+q=37: fixed tests {(0, 0): 76, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 40} = lemma
+q=41: fixed tests {(0, 0): 84, (1, 1): 4, (2, 2): 42} = lemma
+q=43: fixed tests {(0, 0): 88, (0, 2): 4, (1, 1): 4, (2, 0): 4, (2, 2): 46} = lemma
+d=6: Burnside 5, orbits of S3 x S3 on the tests 5
+d=10: Burnside 6, orbits of S3 x S3 on the tests 6
+d=14: Burnside 8, orbits of S3 x S3 on the tests 8
+d=22: Burnside 10, orbits of S3 x S3 on the tests 10
+d=15: Burnside 10, orbits of S3 x S3 on the tests 10
+d=21: Burnside 14, orbits of S3 x S3 on the tests 14
+d=33: Burnside 16, orbits of S3 x S3 on the tests 16
+d=39: Burnside 20, orbits of S3 x S3 on the tests 20
+d=35: Burnside 16, orbits of S3 x S3 on the tests 16
+d=55: Burnside 20, orbits of S3 x S3 on the tests 20
+d=77: Burnside 28, orbits of S3 x S3 on the tests 28
+ALL MATCH

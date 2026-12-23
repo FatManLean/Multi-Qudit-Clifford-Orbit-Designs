@@ -1,0 +1,4 @@
+d=15=(3)(5): 10 distinct test compressions, the G_A x U(B) span has dimension 4; order-3 weight of invariant parts up to 3.85e-01, of complements up to 3.3e-31
+d=21=(3)(7): 14 distinct test compressions, the G_A x U(B) span has dimension 4; order-3 weight of invariant parts up to 3.52e-01, of complements up to 3.1e-31
+d=33=(3)(11): 16 distinct test compressions, the G_A x U(B) span has dimension 4; order-3 weight of invariant parts up to 3.26e-01, of complements up to 8.9e-32
+d=35=(5)(7): 16 distinct test compressions, the G_A x U(B) span has dimension 5; order-5 weight of invariant parts up to 3.70e-01, of complements up to 1.9e-31

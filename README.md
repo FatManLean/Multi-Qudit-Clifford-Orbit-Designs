@@ -29,7 +29,8 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 12 | every n except 9, 10, 11 | **Yes**, the exceptions are open |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
-| every d = 2q, q prime | every n ≥ 7; n = 6 when q ≥ 59; n = 5 when q ≥ 8009 | **Yes** |
+| every d = pq, p < q primes | every n ≥ 7; every n ≥ 6 if p ≥ 5, n ≥ 4 if p ≥ 13, n ≥ 3 if p ≥ 79 | **Yes** |
+| d = 2q, q prime | also n = 6 when q ≥ 59 and n = 5 when q ≥ 3511 | **Yes** |
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
@@ -91,25 +92,41 @@ For one particle the pattern should not be extrapolated: at d = 1260 there are 2
 
 Section 5 of the paper works toward every d at once. It gives the explicit threshold N(d) for every composite d, certifies n = 2 for every composite d up to 40, and shows that for d = 2m with m odd only the reduced state on the odd part matters.
 
-**Section 6 settles d = 2q, q prime, for every n ≥ 7, uniformly in q.** It is the first infinite family of composite dimensions with a particle threshold that does not grow with d. The two equations that fix the Schmidt spectrum across 2 × q are split off: they are the only ones that see the small sector that blocked a uniform argument, and they depend only on the eigenvalues of a Wishart matrix, so their part of the bound is computed exactly as a rational function of qⁿ. The remaining equations get a bound that improves with q. For d = 2q it also gives n = 6 when q ≥ 59 and n = 5 when q ≥ 8009; n = 4 is out of reach of this method. With certificates for the smaller n, d = 6, 10, 14 and 22 are settled for every n.
+**Section 6 settles d = 2q, q prime, for every n ≥ 7, uniformly in q.** The two equations that fix the Schmidt spectrum across 2 × q are split off: they are the only ones that see the small sector that blocked a uniform argument, and they depend only on the eigenvalues of a Wishart matrix, so their part of the bound is computed exactly as a rational function of qⁿ. The remaining equations get a bound that improves with q. Counting the tests fixed by permutations gives the exact number of equations, about 2q/3. For d = 2q this also gives n = 6 when q ≥ 59 and n = 5 when q ≥ 3511; n = 4 is out of reach of this method. With certificates for the smaller n, d = 6, 10, 14 and 22 are settled for every n.
+
+**Section 7 extends this to every d = pq with p < q odd primes.** The equations that see the small sector are now those invariant under the Clifford group of the p part times all unitaries of the q part. They are not Schmidt-spectrum equations, but their number depends only on p, so a cruder bound on their block still works uniformly in q. This gives every n ≥ 7 for every such d, every n ≥ 6 when p ≥ 5, every n ≥ 4 when p ≥ 13 and every n ≥ 3 when p ≥ 79, plus n = 3 for 17 ≤ p ≤ 73 and q above a bound listed in the paper. With Section 6, one orbit suffices for every product of two distinct primes and every n ≥ 7.
 
     python3 -B every_d.py 4 6 9 12 25 49 121 1024 2310
     python3 -B reduction_check.py
     python3 -B nomass_check.py
+    python3 -B nomass_pq_check.py 15 21 33 35   # needs NumPy and SciPy, about a minute
     python3 -B sector_check.py
+    python3 -B fixcount.py                      # fixed tests and equation counts, a few minutes
     python3 -B schmidt_mc.py 3 5 4000          # Monte Carlo check of the exact Schmidt moments, needs NumPy
-    python3 -B two_q.py crude   9 11  4 3/2    # each of these takes under a minute
-    python3 -B two_q.py uniform 8 11  4 3/2
-    python3 -B two_q.py uniform 7 17  3 3/2
-    python3 -B two_q.py single  7 11  3 3/2
-    python3 -B two_q.py single  7 13  3 3/2
-    python3 -B two_q.py uniform 6 131 4 3/2
-    python3 -B two_q.py uniform 5 8009 4 7/4
-    python3 -B two_q_batch.py   6 59 127      # about 6 minutes
+    python3 -B two_q.py crude   9 11  4 3/2    # each two_q.py run takes under a minute
+    python3 -B two_q.py uniform 8 11  5 2
+    python3 -B two_q.py uniform 7 11  3 2
+    python3 -B two_q.py uniform 6 59  11/4 13/8
+    python3 -B two_q.py uniform 5 3511 4 7/4
+    python3 -B pq.py uniform 3 7 5 7/2 4      # each pq.py run takes about a second
+    python3 -B pq.py uniform 5 6 7 10 10
+    python3 -B pq.py uniform 5 5 11 4 4
+    python3 -B pq.py uniform 7 5 11 8 10
+    python3 -B pq.py uniform 7 4 59 7/2 3
+    python3 -B pq.py uniform 11 4 13 7/2 6
+    python3 -B pq.py joint 13 4 3 6
+    python3 -B pq.py joint 77 3 5/2 10
+
+The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
+
+    for a in "17 3 3571 7/2 3" "19 3 1597 3 4" "23 3 383 5/2 5" "29 3 173 5/2 6" "31 3 163 5/2 8" \
+             "37 3 109 5/2 8" "41 3 89 5/2 8" "43 3 89 5/2 8" "47 3 79 5/2 8" "53 3 67 5/2 8" \
+             "59 3 71 5/2 10" "61 3 71 5/2 10" "67 3 73 5/2 10" "71 3 79 3 10" "73 3 79 5/2 10"; do
+        python3 -B pq.py uniform $a; done
 
 ## File integrity
 
-Run the following command from the repository root to check the other 69 files.
+Run the following command from the repository root to check the other 74 files.
 
     sha256sum -c SHA256SUMS
 
