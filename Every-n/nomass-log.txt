@@ -1,0 +1,2 @@
+U(2)xU(3)-invariant span has dimension 2
+order-2 sector weight: invariant parts up to 1.21e+00; orthogonal complements up to 2.6e-16
