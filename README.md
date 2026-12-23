@@ -29,6 +29,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 12 | every n except 8, 9, 10, 11 | **Yes**, the exceptions are open |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
+| every d = 2q, q prime | every n ≥ 7, and n = 6 when q ≥ 61 | **Yes** |
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
@@ -88,15 +89,26 @@ Run these commands from the `Every-n` folder. The exact verifiers need Python an
 
 For one particle the pattern should not be extrapolated: at d = 1260 there are 2708 independent equations and only 2518 real unknowns.
 
-Section 5 of the paper works toward every d at once. It gives the explicit threshold N(d) for every composite d, certifies n = 2 for every composite d up to 40 (each found on the first try, including 22, 26, 34, 38 and 46, which are twice a prime), and proves two structural lemmas. For d = 2m with m odd, only the reduced state on the odd part matters, because the n-qubit Clifford group is a unitary 3-design. For d = 2q with q prime, only two equations, those fixing the Schmidt spectrum, see the small sector that blocks a uniform argument. Turning this into a proof for all d = 2q at small n is the next step and has not been done.
+Section 5 of the paper works toward every d at once. It gives the explicit threshold N(d) for every composite d, certifies n = 2 for every composite d up to 40, and shows that for d = 2m with m odd only the reduced state on the odd part matters.
+
+**Section 6 settles d = 2q, q prime, for every n ≥ 7, uniformly in q.** It is the first infinite family of composite dimensions with a particle threshold that does not grow with d. The two equations that fix the Schmidt spectrum across 2 × q are split off: they are the only ones that see the small sector that blocked a uniform argument, and they depend only on the eigenvalues of a Wishart matrix, so their part of the bound is computed exactly as a rational function of qⁿ. The remaining equations get a bound that improves with q. Small n for d = 2q (below 7, and n = 6 for q < 61) is still open.
 
     python3 -B every_d.py 4 6 9 12 25 49 121 1024 2310
     python3 -B reduction_check.py
     python3 -B nomass_check.py
+    python3 -B sector_check.py
+    python3 -B schmidt_mc.py 3 5 4000          # Monte Carlo check of the exact Schmidt moments, needs NumPy
+    python3 -B two_q.py crude   9 11  4 3/2    # each of these takes under a minute
+    python3 -B two_q.py uniform 8 11  4 3/2
+    python3 -B two_q.py uniform 7 17  3 3/2
+    python3 -B two_q.py single  7 11  3 3/2
+    python3 -B two_q.py single  7 13  3 3/2
+    python3 -B two_q.py uniform 6 131 4 3/2
+    python3 -B two_q_batch.py   6 61 127      # about 6 minutes
 
 ## File integrity
 
-Run the following command from the repository root to check the other 59 files.
+Run the following command from the repository root to check the other 68 files.
 
     sha256sum -c SHA256SUMS
 

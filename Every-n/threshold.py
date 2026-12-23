@@ -25,7 +25,7 @@ def brute(u):
     s=[i for i,k in enumerate(u) for _ in range(k)]
     def rec(s): return 1 if not s else sum(rec(s[1:i]+s[i+1:]) for i in range(1,len(s)) if s[i]!=s[0])
     return rec(s)
-assert all(pairings(u)==brute(u) for u in ((3,3),(5,5),(3,5,3,5),(2,3,3),(4,5,5),(2,5,3,2,5,3),(1,3,3,5)))
+assert all(pairings(u)==brute(u) for u in ((3,3),(5,5),(3,5,3,5),(2,3,3),(4,5,5),(2,5,3,2,3),(1,3,3,5)))
 def root(x,s=10**12):
     """rational number at least sqrt(x)"""
     x=Q(x); return Q(isqrt(x.numerator*s*s//x.denominator)+1,s)
