@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\tr}{\operatorname{Tr}}\newcommand{\EE}{\mathbb E}
+\title{One Clifford orbit for every number of particles\\ in small composite local dimensions}
+\author{}\date{Research draft, 23 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted.\\ Independent review is pending. No priority is claimed.\end{center}
+\begin{abstract}\noindent
+We show that for the local dimensions $d\in\{4,6,8,9,10,14,15,25\}$ and every number of particles $n\ge1$, some pure state has a Clifford orbit that is an exact projective 3-design with equal weights. With the known results for prime $d$ this covers every local dimension $d\le11$ and every $n$. The proof has two parts that overlap. A probabilistic argument, a sharper form of one in \cite{Cyclic}, handles all $n\ge n_0(d)$ with $n_0(d)\le11$. Exact computer-checked certificates handle the remaining $n$. Both rest on an explicit list of tests, valid for every $d$ and $n$, whose coefficients are $0$ and $1$. We also certify one particle for every $d\le57$. The question for all $d$ remains open. Section~\ref{obs} says what is missing and why one particle is a different problem.
+\end{abstract}
+
+\section{Results}
+\begin{theorem}\label{main} Let $d\in\{4,6,8,9,10,14,15,25\}$ and $n\ge1$. There is a unit vector in $(\C^d)^{\otimes n}$ whose Clifford orbit, with equal weights, is an exact complex projective 3-design.
+\end{theorem}
+\begin{proof} For $n\ge n_0(d)$ use Theorem~\ref{large} and Table~\ref{tab}. For $2\le n<n_0(d)$ use the certificates of Section~\ref{cert}. For $n=1$ use the certificates of Section~\ref{cert} when a square divides $d$, and \cite{Comp} when $d$ is squarefree.\end{proof}
+For $d=12$ the same proof, with certificates for $2\le n\le7$, leaves only $n=8,9,10,11$ open.
+\begin{corollary}\label{all} For every local dimension $2\le d\le11$ and every $n\ge1$ one Clifford orbit suffices.\end{corollary}
+\begin{proof} For $d=2$ every orbit is a 3-design \cite{Zhu,Webb}. For $d=3$ the list below has one class of tests besides $|\Psi|^6=1$. Its value on real vectors is a continuous function on a connected sphere, and \cite[Section 6]{GNW} already uses continuity here. The value is $1$ at $|0\rangle^{\otimes n}$ and $0$ at $2^{-1/2}(|1\rangle-|2\rangle)\otimes|0\rangle^{\otimes(n-1)}$, and $\tau_T=3/(D+2)$ lies between. For primes $d\ge5$ see \cite{One} for $n\ge2$ and \cite{Single} for $n=1$. The rest is Theorem~\ref{main}.\end{proof}
+\begin{theorem}\label{one} For $n=1$ one orbit suffices for every $d$ with $2\le d\le57$.\end{theorem}
+\begin{proof} Primes are in \cite{Single}, squarefree composites in \cite{Comp}. The other 22 values, $4,8,9,12,\dots,54,56$, have certificates here.\end{proof}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{r@{\quad}*{9}{r}}\toprule
+$d$ & 4 & 6 & 8 & 9 & 10 & 12 & 14 & 15 & 25\\\midrule
+$m_4$ & 1 & 1 & 1 & 1 & 1 & 2 & 1 & 1 & 1\\
+$m_6$ & 2 & 3 & 5 & 5 & 4 & 12 & 6 & 8 & 8\\
+$n_0(d)$ & 10 & 10 & 11 & 7 & 11 & 12 & 11 & 7 & 5\\
+$E(d,n_0)$ & 0.746 & 0.893 & 0.782 & 0.758 & 0.717 & 0.843 & 0.856 & 0.983 & 0.786\\
+\bottomrule\end{tabular}
+\caption{Numbers $m_4,m_6$ of independent invariant harmonic quartics and sextics for $n\ge2$, and the least $n$ with $E(d,n)<1$. Output of \texttt{threshold.py}, exact rational arithmetic, rounded up.}\label{tab}
+\end{table}
+The same argument gives thresholds for other $d$. For example $n_0(12)=12$, $n_0(20)=12$, $n_0(24)=14$, $n_0(30)=13$, $n_0(35)=6$ and $n_0(49)=5$. The threshold in \cite{Cyclic} is $28$ for every $d$.
+
+\section{The tests}
+Let $D=d^n$, $\omega=e^{2\pi i/d}$ and $W_{(a,b)}|x\rangle=\omega^{b\cdot x}|x+a\rangle$ for $a,b,x\in\Z_d^n$. The Clifford group $G$, taken with all phases, acts on labels as $\Sp(2n,\Z_d)$ \cite{Cyclic}. Let $M\subset\Z_d^2$ be a submodule. By Smith form, $M=\Z_d^2\,\mathrm{diag}(e_1,e_2)\,g$ with $e_1\mid e_2\mid d$ and $g=\binom{r\ s}{t\ u}\in SL_2(\Z_d)$. Fix $e_1,e_2,g$ for each $M$ and let $z\in\Z_{d/e_2}$. Let $T=T_{M,z}\subset\Z_d^3\times\Z_d^3$ be the set of $(A,B)$ with
+\[ B-A=(a,a',-a-a'),\qquad (a,a')=(e_1x,e_2y)g, \]
+\[ e_1(rq_1+sq_2)\equiv ze_2y,\qquad e_2(tq_1+uq_2)\equiv-ze_2x\pmod d \]
+for some $x,y$, where $q_1=A_1-A_3+a$ and $q_2=A_2-A_3+a+a'$. Then $|T|=d^3$. Put $r_T=\sum_{(A,B)\in T}|B\rangle\langle A|$, $t_T(\Psi)=\langle\Psi^{\otimes3}|r_T^{\otimes n}|\Psi^{\otimes3}\rangle$, and $f_\pi(T)=\#\{(A,B)\in T:B=\pi A\}$ for $\pi\in S_3$.
+\begin{theorem}\label{crit} Let $d\ge2$, $n\ge1$. The Clifford orbit of a unit vector $\Psi$ is an exact projective 3-design if and only if
+\begin{equation}\label{e} t_T(\Psi)=\tau_T:=\frac{\sum_{\pi\in S_3}f_\pi(T)^n}{D(D+1)(D+2)}\qquad\text{for every }T=T_{M,z}. \end{equation}
+For $n\ge2$ the operators $r_T^{\otimes n}$ form a basis of the operators on $((\C^d)^{\otimes n})^{\otimes3}$ that commute with $U^{\otimes3}$, $U\in G$.
+\end{theorem}
+\begin{proof}
+\emph{Invariant operators.} An operator commuting with all $W_u^{\otimes3}$ is a combination of $W_v\otimes W_w\otimes(W_vW_w)^\dagger$. If $UW_vU^\dagger=c(v)W_{gv}$, then $U(W_vW_w)U^\dagger=c(v)c(w)W_{gv}W_{gw}$, so the phases cancel on such a triple. Hence the commuting operators are spanned by the sums $X_O$ of these triples over the orbits $O$ of $\Sp(2n,\Z_d)$ on label pairs. The orbit average and the Haar average of $(|\Psi\rangle\langle\Psi|)^{\otimes3}$ lie in this $*$-closed space, so they agree if and only if they have the same trace against every $X_O$.
+
+\emph{Orbits.} Given $(v,w)$, let $M$ be the span of the $2n$ rows $(v_i,w_i)$. Write \[(v,w)=(v',w')\,\mathrm{diag}(e_1,e_2)g.\] Here $v'$ is defined modulo $d/e_1$ and $w'$ modulo $d/e_2$, so $c=[v',w']$, with $[(a,b),(a',b')]=a\cdot b'-b\cdot a'$, is defined modulo $d/e_2$. We claim that $(M,c)$ determines the orbit. By the Chinese remainder theorem let $d=p^k$. If $e_2=d$, only the primitive vector $v'$ matters and $\Sp$ is transitive on primitive vectors. If $e_2\ne d$, then $v',w'$ are independent modulo $p$. Lift them to $\Z_d$. Changing $w'$ by a multiple of $d/e_2$ gives $[v',w']$ any chosen lift of $c$, because $v'$ is primitive. Two pairs that are independent modulo $p$ and have the same $[v',w']$ are related by $\Sp(2n,\Z_d)$. For $n\ge2$ this is the normal form in \cite[Section 2]{Cyclic}. For $n=1$ the value is a unit and the change of basis has determinant one.
+
+\emph{Spanning.} For fixed $M,z$ let $\Phi_{M,z}(v,w)=\exp(2\pi izc/(d/e_2))$ if all rows lie in $M$, and $0$ otherwise. It is constant on orbits. Averaging over $z$ against characters gives the indicator of the pairs with rows in $M$ and a prescribed $c$. This set is the orbit $(M,c)$, if there is one, together with orbits of strictly smaller span. By induction on $|M|$ the $\Phi_{M,z}$ span all functions constant on orbits. For $n\ge2$ every $(M,c)$ occurs, so there are as many orbits as functions and they form a basis.
+
+\emph{Evaluation.} The condition on rows is one condition per particle and $c$ is a sum over particles, so $\sum\Phi_{M,z}(v,w)\,W_v\otimes W_w\otimes(W_vW_w)^\dagger$ is the $n$-th tensor power of the same sum for $n=1$. For $n=1$, with $v=(a,b)$, $w=(a',b')$, the triple maps $|A\rangle$ to $\omega^{bq_1+b'q_2}|A+(a,a',-a-a')\rangle$. Put $(a,a')=(e_1x,e_2y)g$ and $(b,b')=(e_1x',e_2y')g$, so $c=xy'-yx'$. The sum over $x'$ and $y'$ gives $(d/e_1)(d/e_2)$ times the indicator of the two congruences, so the result is $(d/e_1)(d/e_2)\,r_T$. No phases remain, for even $d$ as well.
+
+\emph{Haar value.} The Haar average is $\sum_\pi\pi/(D(D+1)(D+2))$ and $\tr(\pi^{\otimes n}r_T^{\otimes n})=f_{\pi^{-1}}(T)^n$.
+\end{proof}
+Permuting the three inputs or outputs of $T$ does not change $t_T(\Psi)$. For real $\Psi$ neither does exchanging inputs and outputs. One representative per class is enough, and if some $f_\pi(T)=d^3$ the test is $|\Psi|^6=1$. The number of $T_{M,z}$ is $B(d)=\prod_{p^k\|d}(1+\sum_{l=1}^k((l+1)p^l+lp^{l-1}))$ \cite{Cyclic}. The programs check this count.
+
+If $\Psi=\bigotimes_j\beta_j$ then $t_T(\Psi)=\prod_jt_T(\beta_j)$, and for a block $\beta=\sum_{s=1}^Sc_s\,a_{1,s}\otimes\dots\otimes a_{F,s}$ with $a_{f,s}\in\R^d$, $c_s=\pm1$,
+\begin{equation}\label{bl} t_T(\beta)=\sum_{r\in\{1..S\}^6}\Bigl(\prod_kc_{r_k}\Bigr)\prod_{f=1}^F\ \sum_{(A,B)\in T}\prod_{i=1}^3a_{f,r_i}(A_i)\,a_{f,r_{3+i}}(B_i). \end{equation}
+
+\section{Many particles}
+Identify $(\C^d)^{\otimes n}$ with $\R^{2D}$. A harmonic form is a homogeneous polynomial whose symmetric tensor becomes zero when two slots are contracted. Let $m_4$ and $m_6$ be the dimensions of the spaces of $G$-invariant harmonic forms of degree $4$ and $6$ on $\R^{2D}$, and $m=m_4+m_6$.
+\begin{lemma}\label{cnt} (a) The orbit of a nonzero $x$, normalized, is an exact 3-design if and only if all invariant harmonic forms of degree $4$ and $6$ vanish at $x$. (b) For $n\ge2$, $m_4+1=\frac12(\tau(d)+\epsilon)$, where $\tau(d)$ is the number of divisors and $\epsilon=1$ if $d$ is a square and $0$ otherwise. Also $m_4+m_6+1$ is the number of orbits of $S_3\times S_3$ on the family $T_{M,z}$.
+\end{lemma}
+\begin{proof} (a) $G$ contains all phases, so third moments are given by the invariant forms of degree six. Each is a sum of $|x|^{6-l}h_l$ with $h_l$ invariant harmonic, $l\in\{0,2,4,6\}$. There is no $h_2$ because $G$ is irreducible, and $h_4,h_6$ have Haar average zero. (b) The invariant forms of degree $2t$ correspond to the operators on $\mathrm{Sym}^t\C^D$ commuting with $G$. For $t=3$ use Theorem~\ref{crit}: composing $r_T$ with a permutation on either side gives another member of the family, so compressing to $\mathrm{Sym}^3$ leaves one independent operator per orbit. For $t=2$ the commuting operators have the basis $A_e=\sum_{v\in e\Z_d^{2n}}W_v\otimes W_v^\dagger$, $e\mid d$. The swap is $A_1/D$ and $A_1A_e$ is a multiple of $A_{d/e}$. So there is one independent operator on $\mathrm{Sym}^2$ per orbit of $e\leftrightarrow d/e$.\end{proof}
+
+Let $d$ be composite, $p$ its least prime factor, and
+\[ R=R(d,n)=p^{2n}-1\quad(d\ne9),\qquad R(9,n)=9^n-3^n. \]
+\begin{lemma}\label{flat} Let $d$ be composite, $n\ge2$, and let $T$ be the symmetric tensor of an invariant harmonic form of degree $l\in\{4,6\}$ on $\R^{2D}$. For $1\le a\le3$, $a<l$, the map from $a$ slots to the other $l-a$ slots has operator norm at most $R^{-1/2}\|T\|_F$.\end{lemma}
+\begin{proof} Let $\lambda$ be the largest eigenvalue of $KK^T$, where $K$ is this map viewed as ending in the $a$ slots. $KK^T$ acts on the symmetric part of $(\R^{2D})^{\otimes a}$ and commutes with $G$, in particular with phases. After complexification it preserves the charge, which is $0$, $\pm1$, $\pm2$ or $\pm3$.
+
+\emph{Charge zero.} Then $a=2$ and the sector is the space of Hermitian matrices on $\C^D$. By harmonicity the identity contributes nothing. The traceless part is the sum over $s\mid d$, $s>1$, of the real spans of the $W_v$ with $v$ of order $s$. These are irreducible and pairwise inequivalent, since displacements act by distinct characters and $\Sp$ is transitive on labels of order $s$. Their dimensions $N_s=s^{2n}\prod_{p'\mid s}(1-p'^{-2n})$ are at least $p^{2n}-1$. So $\|T\|_F^2\ge\lambda(p^{2n}-1)$.
+
+\emph{Charge $\pm c$, $c=1,2,3$.} Complex conjugation exchanges $c$ and $-c$, so $\|T\|_F^2\ge2\lambda\dim\mathcal W$ for some nonzero $G$-invariant $\mathcal W$ of charge $c$. We show $2\dim\mathcal W\ge R$. In charge $c$ the displacements $W_v^{\otimes c}$ alone force $\dim\mathcal W\ge(d/\gcd(d,c))^n$. If $\gcd(d,c)=1$ this is $D\ge p^{2n}$, because $d\ge p^2$. If $c=2$, $d$ is even and $d\ge8$, then $2(d/2)^n\ge4^n$. If $c=3$, $3\mid d$ and $d\notin\{6,9,15,21\}$, then $2(d/3)^n\ge p^{2n}$. The remaining cases are $c=2$ with $d=4,6$ and $c=3$ with $d=6,9,15,21$.
+
+For $d=6$, $c=2$: the operators on $((\C^2)^{\otimes n})^{\otimes2}$ commuting with the binary Clifford group are spanned by $I$ and the swap, so its invariant subspaces have dimension at least $2^{n-1}(2^n-1)$. With the ternary displacements $2\dim\mathcal W\ge2^n(2^n-1)3^n\ge4^n$. For $d=3k$, $k\in\{2,5,7\}$, $c=3$: by (i) below and the displacements of order $k$, $2\dim\mathcal W\ge(3^n-1)k^n\ge p^{2n}-1$. For $d=9$ use (ii) and for $d=4$ use (iii), where $2(4^n-2^n)\ge4^n-1$.
+
+(i) \emph{$d=3$, $c=3$: $\dim\mathcal W\ge\frac12(3^n-1)$.} The operators $X(v)=W_v^{\otimes3}$ commute, and $UX(v)U^\dagger=X(gv)$, since $W_v^3=I$ for all $v$ gives $c(v)^3=1$. If a nontrivial character of $\F_3^{2n}$ occurs in $\mathcal W$, all $9^n-1$ occur. Otherwise $X(v)=1$ on $\mathcal W$, so its vectors are supported on $|x,y,z\rangle$ with $x+y+z=0$. The Clifford operators $|x\rangle\mapsto\omega^{x^TSx/2}|x\rangle$ act on $|x,y,z\rangle$ through $\Sigma=xx^T+yy^T+zz^T=-(x-y)(x-y)^T$, and $|x\rangle\mapsto|gx\rangle$, $g\in GL_n$, changes $\Sigma$ to $g\Sigma g^T$. If some $\Sigma\ne0$ occurs, all $\frac12(3^n-1)$ matrices $-ww^T$, $w\ne0$, occur. If not, $\mathcal W$ is supported on $x=y=z$. The Fourier transform of such a vector is unchanged by $(k_1,k_2,k_3)\mapsto(k_1+e,k_2-e,k_3)$. It lies in $\mathcal W$, so it is also supported on $k_1=k_2=k_3$, and it vanishes.
+
+(ii) \emph{$d=9$, $c=3$: $\dim\mathcal W\ge\frac12(9^n-3^n)$.} Use $X(v)=W_v^{\otimes3}$ with $v\in3\Z_9^{2n}$, which again depend on $v$ multiplicatively, have order $3$ and satisfy $UX(v)U^\dagger=X(gv)$. A nontrivial character gives dimension at least $9^n-1$. Otherwise the support satisfies $x+y+z\equiv0\pmod3$. The translation by $(a,a,a)$ adds $3a$ to $x+y+z$, so all $3^n$ values occur with equal dimension. Let $\mathcal W_0$ be the part with $x+y+z=0$. On it $\Sigma=xx^T+yy^T+zz^T\in\mathrm{Sym}_n(\Z_9)$ is an invariant of the diagonal operators as before. If some $\Sigma\ne0$ occurs, then either $\Sigma\bmod3$ or $\Sigma/3\bmod3$ is a nonzero symmetric matrix over $\F_3$, and its orbit under $g\Sigma g^T$ has at least $\frac12(3^n-1)$ elements: if its rank is below $n$, the kernels run over all subspaces of a fixed dimension strictly between $0$ and $n$; if the rank is $n$, the first row can be any vector with nonzero first entry, since a nondegenerate form in $n\ge2$ variables over $\F_3$ takes both nonzero values. This proves the bound. Suppose $\Sigma=0$ throughout. Modulo $3$ this gives $x\equiv y$. Writing $y=x+3w$ gives $\Sigma=6xx^T$ modulo $9$, so $x\equiv0\pmod3$. Hence $\mathcal W_0$ is supported on $x\equiv y\equiv z\equiv0\pmod3$, and $\mathcal W$ on $P=\{x\equiv y\equiv z\ (3),\ x+y+z\equiv3x\ (9)\}$. The Fourier transform of a vector in $\mathcal W_0$ is unchanged by $k_1\mapsto k_1+3e$. This changes $k_1+k_2+k_3$ but not $3k_1$, so it moves $P$ off itself, and the vector vanishes.
+
+(iii) \emph{$d=4$, $c=2$: $\dim\mathcal W\ge4^n-2^n$.} Use $X(v)=W_v^{\otimes2}$ with $v\in2\Z_4^{2n}$. Here $W_v^2=I$, so $c(v)^2=1$. A nontrivial character gives $4^n-1$. Otherwise $x+y$ is even, and translation by $(a,a)$ shows that its $2^n$ values occur with equal dimension. On $x+y=0$ the diagonal operators $e^{\pi ix_i^2/4}$ and $\omega^{x_ix_j}$ act on $|x,-x\rangle$ through $x\bmod2$. If some $x\not\equiv0$ occurs, all $2^n-1$ nonzero classes occur, which gives $2^n(2^n-1)$. Otherwise $\mathcal W$ is supported on $\{x\equiv y\ (2),\ x+y\equiv2x\ (4)\}$. The Fourier transform of a vector supported on $(x,-x)$ with $x$ even is unchanged by $k_1\mapsto k_1+2e$, which moves this set off itself.
+\end{proof}
+
+\paragraph{The bound $E$.} For $u=(u_0,\dots,u_k)$ let $P(u)$ be the number of perfect matchings of $\sum u_i$ slots, $u_i$ of them at vertex $i$, with no pair inside a vertex. For degrees $l_0,\dots,l_k\in\{4,6\}$, $l_0\ge k$, let $u=(l_0-k,l_1-1,\dots,l_k-1)$, let $(u,u)$ be its concatenation with itself, and
+\[ \gamma=\binom{l_0}k^{\!2}\prod_{i=0}^k\frac1{l_i!},\quad \beta_k=\sum_{l}m_{l_0}\cdots m_{l_k}\,\gamma\,\bigl(P(u,u)-P(u)^2\bigr),\quad \mu_k=\sum_{l}\gamma P(u)^2 . \]
+With $r=2\sqrt m$ and $D>2m$ put
+\[ E(d,n)=\frac12+\sum_{k=1}^6\sqrt{\beta_k}\,r^{k-1}R^{-k/2}+\sum_{k=2}^6\sqrt{\mu_k}\,r^{k-1}R^{-(k-1)/2}+\frac{4D}{(2D-r^2)^2}. \]
+For $n\ge2$ the numbers $m_4,m_6$ do not depend on $n$, so $E(d,n)$ decreases in $n$.
+
+\begin{theorem}\label{large} Let $d$ be composite and $n\ge2$. If $E(d,n)<1$, then for this and every larger number of particles one Clifford orbit is an exact projective 3-design.\end{theorem}
+\begin{proof}
+Let $T_1,\dots,T_m$ be orthogonal symmetric tensors of invariant harmonic forms of degrees $l_i\in\{4,6\}$, normalized by $\|T_i\|_F^2=1/l_i!$, and let $F_i(x)=T_i[x,\dots,x]$. Let $g\in\R^{2D}$ be a standard Gaussian vector. Harmonicity gives $\EE F_i(g)F_j(g)=\delta_{ij}$. Let $V_i=T_i[g^{l_i-1},\cdot\,]\in\R^{2D}$ and $Vz=\sum z_iV_i$. Taylor expansion gives
+\[ F(g+Vz)=F(g)+\sum_{k=1}^6A_k[z,\dots,z],\qquad (A_k)_{i_0;i_1\dots i_k}=\tbinom{l_{i_0}}kT_{i_0}[g^{l_{i_0}-k},V_{i_1},\dots,V_{i_k}], \]
+and $\EE A_1=I$.
+
+\emph{Contractions.} By Wick's rule each moment of an entry of $A_k$ is a sum over matchings of the Gaussian slots. The value of a matching is the contraction of a graph whose vertices are tensors $T_i$. A pair inside a vertex gives zero by harmonicity. Suppose the graph is connected and removing a vertex $v$ disconnects it. By parity each part is joined to $v$ by an even number of edges, and $v$ has degree at most $6$, so some part is joined by exactly two edges. Its contraction is an invariant bilinear form on $\R^{2D}$. The symmetric part of that form is a multiple of the inner product, since $G$ is irreducible on $\C^D$, so contracting with $v$ gives zero. If no vertex disconnects the graph and it has at least three vertices, order the vertices so that each one except the first and the last has an earlier and a later neighbor (an $st$-numbering). Applying the tensors one after another and using Lemma~\ref{flat} at all inner vertices bounds the contraction by $\prod\|T_i\|_F$ times $R^{-1/2}$ for each inner vertex.
+
+\emph{Variance.} The variance of an entry of $A_k$ is the sum over matchings of two copies of its star that link the copies. There are $P(u,u)-P(u)^2$ of them on $2k+2$ vertices. So the sum of all variances is at most $\beta_kR^{-k}$, and $\EE\|A_k-\EE A_k\|_F\le\sqrt{\beta_k}R^{-k/2}$.
+
+\emph{Mean.} Let $k\ge2$ and let $w,z$ be unit vectors. Splitting each index by degree and using that a unit combination of $T_i$ of degree $l$ has norm $1/\sqrt{l!}$, we get $|\langle w,\EE A_k[z,\dots,z]\rangle|\le\sum_l\sqrt\gamma P(u)R^{-(k-1)/2}\|w_{l_0}\|\prod_i\|z_{l_i}\|\le\sqrt{\mu_k}R^{-(k-1)/2}$ by Cauchy--Schwarz.
+
+\emph{Conclusion.} Let $\Phi(z)=z-F(g+Vz)$. Since $\EE\|F(g)\|\le\sqrt m=r/2$,
+\[ \frac1r\,\EE\sup_{\|z\|\le r}\|\Phi(z)\|+\Pr(|g|^2\le r^2)\le E(d,n)<1, \]
+where the probability is bounded by Chebyshev's inequality with mean $2D$ and variance $4D$. By Markov's inequality there is a $g$ with $|g|^2>r^2$ for which $\Phi$ maps the ball $\|z\|\le r$ into itself. Brouwer's theorem gives a fixed point $z$, so $F(g+Vz)=0$. Since $\langle g,V_i\rangle=F_i(g)$ and $\|F(g)\|=\|\Phi(0)\|\le r$, we have $\langle g,g+Vz\rangle\ge|g|^2-r^2>0$. So $g+Vz\ne0$, and Lemma~\ref{cnt}(a) applies.
+\end{proof}
+Compared with \cite[Section 16]{Cyclic}, the gain comes from the exact counts $m_4,m_6$ in place of $B(d)$ and from Lemma~\ref{flat} in place of the bound by displacements alone.
+
+\section{Certificates}\label{cert}
+\paragraph{$2\le n<n_0(d)$.} The state is $\Psi=\beta^{\otimes n/2}$ for even $n$ and $\beta^{\otimes(n-1)/2}\otimes\chi$ for odd $n$, where $\beta=\sum_{s\le S}a_s\otimes b_s$ is a two-particle block with $S\le6$, and $a_s,b_s,\chi\in\R^d$. For each test $T$ let $Q_T=\tau_T^{-1}\prod_j(t_T(\beta_j)/|\beta_j|^6)^{\mathrm{power}_j}$ and $L_T=\log Q_T$. A common zero of the $L_T$ gives \eqref{e}. A record holds a center with dyadic coordinates, as many active coordinates as tests, a dyadic matrix $C$ and a radius $\rho$. The verifier computes $Q_T$ and the Jacobian $J$ of $L$ exactly from \eqref{bl} and checks
+\[ 2\|C\|\max_T|Q_T-1|\le\tfrac\rho4,\qquad\|I-CJ\|+\|C\|H\rho<\tfrac12 \]
+in the maximum norm. Here $H$ bounds the row sums of second derivatives of $L$ on the box of radius $\rho$. It is obtained by replacing all coefficients by absolute values and all coordinates by the largest one. So $y\mapsto y-CL(y)$ is a contraction of the box into itself, and $L$ has an exact zero there. The large integer sums are computed modulo 50-bit primes and reconstructed with a proved bound on their size. The option \texttt{--pure} repeats them in Python integers.
+
+\paragraph{$n=1$.} The state is one real vector and the equations are $t_T/\tau_T=|\Psi|^6$. The tests are linearly dependent on real vectors. The record lists the dependent ones as rational combinations of the others, and the verifier checks each identity coefficient by coefficient.
+
+\paragraph{Independent check.} \texttt{crosscheck.py} does not use the family $T_{M,z}$. For $n=1$ and $d=4,8,9,12$ it generates the whole orbit, up to $165{,}888$ rays, and compares the third frame potential with the Haar value. For $n=2$ and $d=4,6$ it finds the orbits of label pairs by a graph search and compares every orbit sum with its Haar average. Deviations are below $10^{-11}$, and perturbed states fail.
+
+\section{What a proof for every \texorpdfstring{$d$}{d} still needs}\label{obs}
+\paragraph{One particle is different.} For $n=1$ the number of linearly independent tests on pure states can be computed by averaging characters over the prime power parts of $d$. A pure state has $2d-2$ real parameters. At $d=840$ there are $1626$ independent tests and $1678$ parameters. At $d=1260$ there are $2708$ tests and only $2518$ parameters. A solution there is not excluded, but it would need a special reason, and success at small $d$ is no evidence for it.
+
+\paragraph{Two or more particles.} Here $m\le B(d)\le5d^{3/2}$ \cite{Cyclic} is below $2d^2-2$ for $d\ge7$, so there is no such obstacle. For any single composite $d$ the question for all $n$ is now a finite computation: find $n_0(d)$ and certify the $n$ below it. What is missing is an argument that is uniform in $d$ for small $n$.
+
+\begin{thebibliography}{9}\small
+\bibitem{Cyclic} FatManLean project, \emph{A uniform particle threshold for Clifford orbit 3-designs}, \href{https://github.com/FatManLean/cyclic-clifford-orbits}{github.com/FatManLean/cyclic-clifford-orbits}.
+\bibitem{One} FatManLean project, \emph{One Clifford orbit suffices for two or more qudits}, One-Orbit.pdf in this repository.
+\bibitem{Comp} FatManLean project, \emph{One Clifford orbit in composite dimensions}, Composite.pdf in this repository.
+\bibitem{Single} FatManLean project, \emph{Exact projective 3-designs from a single Clifford orbit}, \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{github.com/FatManLean/Single-Clifford-Orbit-3-Designs}.
+\bibitem{GNW} D.~Gross, S.~Nezami and M.~Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021).
+\bibitem{Zhu} H.~Zhu, \emph{Multiqubit Clifford groups are unitary 3-designs}, Phys. Rev. A \textbf{96}, 062336 (2017).
+\bibitem{Webb} Z.~Webb, \emph{The Clifford group forms a unitary 3-design}, Quantum Inf. Comput. \textbf{16}, 1379--1400 (2016).
+\end{thebibliography}
+\end{document}

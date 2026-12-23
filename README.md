@@ -19,9 +19,18 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 2, 3 | every n | Yes, already known |
 | p ≥ 5 | every n ≥ 2 | **Yes, Theorem 1** |
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
-| p ≡ 1 (mod 3) | n = 1 | [Certified up to 2503](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 2521 |
+| p ≡ 1 (mod 3) | n = 1 | [Certified up to 2521](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 2539 |
 
-One system of composite dimension: **yes for all 18 squarefree composite dimensions from 6 through 57**, by [exact certificates](#composite-dimensions). Other composite cases are open below n = 28.
+**Composite local dimension (new, 23 December 2026).** [Every-n.pdf](Every-n/Every-n.pdf) settles the first composite local dimensions for every number of particles.
+
+| Composite local dimension d | Number of particles n | One orbit is enough? |
+| --- | --- | --- |
+| 4, 6, 8, 9, 10, 14, 15, 25 | every n | **Yes** |
+| 12 | every n except 8, 9, 10, 11 | **Yes**, the exceptions are open |
+| every composite d up to 57 | n = 1 | **Yes** |
+| other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
+
+Together with the prime case, one orbit is enough for **every local dimension from 2 to 11 and every n**. Whether it is enough for every d is open.
 
 For prime local dimension this improves the [four-orbit bound](https://github.com/FatManLean/four-clifford-orbits) to one orbit for n ≥ 2, and the threshold n ≥ 28 in [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) to n ≥ 2. Theorem 1 itself covers prime local dimension only.
 
@@ -64,9 +73,22 @@ This needs Python 3.10+ and NumPy, and takes about 15 seconds. The last line sho
 
 `check_span.py` checks exactly, for every odd prime that occurs, that the equations used are sufficient (a few seconds). For odd squarefree d an equivalent criterion was already in [mixed-tests.md](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Dense_Check/mixed-tests.md), which left existence open. `find.py` shows how the solutions were found. It is not needed to verify them.
 
+## Every number of particles in small composite dimensions
+
+[Every-n.pdf](Every-n/Every-n.pdf) has two parts that overlap. A probabilistic argument covers all n from a threshold n₀(d) on, for example 10 for d = 4 and 6, and 7 for d = 9. Exact certificates cover the smaller n. Both use one explicit list of tests that decides the question for every d and n. The argument sharpens Section 16 of [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits), which gave n ≥ 28. It does not use that paper's n ≥ 28 theorem.
+
+Run these commands from the `Every-n` folder. The exact verifiers need Python and g++. With `--pure` they need only Python, which is slow for large d. The cross-check needs NumPy and SciPy.
+
+    python3 -B threshold.py 4 6 8 9 10 14 15 25
+    python3 -B verify.py blocks.json
+    python3 -B verify_single.py single.json
+    python3 -B crosscheck.py
+
+For one particle the pattern should not be extrapolated: at d = 1260 there are 2708 independent equations and only 2518 real unknowns.
+
 ## File integrity
 
-Run the following command from the repository root to check the other 27 files.
+Run the following command from the repository root to check the other 52 files.
 
     sha256sum -c SHA256SUMS
 
