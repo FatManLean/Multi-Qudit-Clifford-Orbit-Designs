@@ -3,7 +3,7 @@
 import sys, os, time, json, pickle
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from fastblk import *
-import verify as V, refine as RF
+import verify as V, refine_blocks as RF
 out=sys.argv[3] if len(sys.argv)>3 else 'two.json'
 done=json.load(open(out)) if os.path.exists(out) else []
 have={r['d'] for r in done}

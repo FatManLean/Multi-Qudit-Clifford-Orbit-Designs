@@ -7,7 +7,7 @@ import two_q as T
 import schmidt_sym as SS
 n,lo,hi=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3])
 b=SS.blocks(2**n,6)
-KS=[(Q(a),Q(c)) for a in ("3","7/2","4","9/2","5") for c in ("5/4","3/2","7/4","2")]
+KS=[(Q(a),Q(c)) for a in ("5/2","11/4","3","13/4","7/2","4","9/2","5") for c in ("5/4","3/2","13/8","7/4","15/8","2")]
 bad=0
 for q in range(lo,hi+1):
     if not T.is_prime(q): continue

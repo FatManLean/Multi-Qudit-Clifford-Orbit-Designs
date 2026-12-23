@@ -61,12 +61,22 @@ PASS d=16 n=2 equations=16 move/rho=2.2e-04 defect=4.5e-10 variation=1.3e-02
 PASS d=18 n=2 equations=16 move/rho=6.1e-04 defect=4.6e-10 variation=9.1e-03
 PASS d=20 n=2 equations=17 move/rho=4.5e-04 defect=2.0e-10 variation=1.1e-02
 PASS d=21 n=2 equations=13 move/rho=6.5e-04 defect=2.0e-11 variation=1.5e-02
+PASS d=21 n=3 equations=13 move/rho=5.2e-04 defect=2.7e-08 variation=1.1e-02
+PASS d=21 n=4 equations=13 move/rho=3.5e-04 defect=2.4e-08 variation=1.4e-02
+PASS d=21 n=5 equations=13 move/rho=1.2e-03 defect=7.5e-09 variation=1.0e-02
+PASS d=21 n=6 equations=13 move/rho=2.7e-04 defect=3.8e-09 variation=1.0e-02
+PASS d=21 n=7 equations=13 move/rho=4.9e-05 defect=1.2e-08 variation=1.0e-02
 PASS d=22 n=2 equations=9 move/rho=8.6e-04 defect=5.7e-10 variation=1.3e-02
+PASS d=22 n=3 equations=9 move/rho=2.1e-03 defect=1.7e-09 variation=1.3e-02
+PASS d=22 n=4 equations=9 move/rho=8.9e-04 defect=2.6e-07 variation=1.2e-02
+PASS d=22 n=5 equations=9 move/rho=7.0e-04 defect=2.9e-06 variation=1.3e-02
+PASS d=22 n=6 equations=9 move/rho=2.6e-04 defect=1.0e-04 variation=1.0e-02
 PASS d=24 n=2 equations=36 move/rho=2.1e-03 defect=4.2e-08 variation=1.2e-02
 PASS d=25 n=2 equations=9 move/rho=3.3e-04 defect=4.7e-11 variation=9.7e-03
 PASS d=25 n=3 equations=9 move/rho=5.3e-04 defect=2.9e-08 variation=1.3e-02
 PASS d=25 n=4 equations=9 move/rho=3.3e-04 defect=5.6e-10 variation=1.3e-02
 PASS d=26 n=2 equations=11 move/rho=2.0e-03 defect=5.3e-09 variation=1.1e-02
+PASS d=26 n=3 equations=11 move/rho=3.0e-04 defect=2.8e-08 variation=9.3e-03
 PASS d=27 n=2 equations=14 move/rho=3.6e-04 defect=1.6e-08 variation=1.5e-02
 PASS d=28 n=2 equations=23 move/rho=5.7e-02 defect=1.8e-08 variation=1.3e-02
 PASS d=30 n=2 equations=33 move/rho=2.5e-04 defect=1.6e-08 variation=7.9e-03
@@ -80,4 +90,4 @@ PASS d=39 n=2 equations=19 move/rho=3.1e-04 defect=1.4e-12 variation=1.1e-02
 PASS d=40 n=2 equations=45 move/rho=3.0e-04 defect=3.6e-07 variation=1.4e-02
 PASS d=46 n=2 equations=17 move/rho=1.4e-04 defect=1.1e-10 variation=1.1e-02
 PASS d=51 n=2 equations=21 move/rho=2.7e-04 defect=2.5e-12 variation=8.3e-03
-ALL PASS 82/82
+ALL PASS 92/92
