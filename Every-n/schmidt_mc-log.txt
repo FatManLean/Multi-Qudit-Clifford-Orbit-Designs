@@ -1,0 +1,4 @@
+k=1 Monte Carlo: sqrt var 6.633e-01 |mean| 6.410e-03
+k=2 Monte Carlo: sqrt var 1.443e-01 |mean| 1.589e-01
+1 sqrt var 6.759e-01  |mean| 0.000e+00
+2 sqrt var 1.469e-01  |mean| 1.603e-01
