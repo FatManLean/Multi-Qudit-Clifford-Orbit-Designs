@@ -56,7 +56,7 @@ This needs Python 3.10+ and NumPy, and takes about 15 seconds. The last line sho
 
 ## Composite dimensions
 
-[Composite.pdf](Composite.pdf) proves, with exact computer-checked certificates, that one Clifford orbit is enough for a single system of every squarefree composite dimension from 6 to 57 (18 dimensions, including 35). Run these commands from the repository root. The exact verifier uses the Python standard library. The optional brute-force comparison through dimension 42 requires NumPy.
+[Composite.pdf](Composite.pdf) proves, with exact computer-checked certificates, that one Clifford orbit is enough for a single system of every squarefree composite dimension from 6 to 57 (18 dimensions, including 35). Run these commands from the repository root. The exact verifier uses the Python standard library. The optional brute-force comparison through dimension 42 requires NumPy. Logs of the three commands are in [composite-log.txt](composite-log.txt), [span-log.txt](span-log.txt) and [brute-log.txt](brute-log.txt).
 
     python3 -B verify_composite.py witnesses.json
     python3 -B check_span.py
