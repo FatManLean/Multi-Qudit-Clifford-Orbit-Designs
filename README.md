@@ -19,7 +19,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 2, 3 | every n | Yes, already known |
 | p ≥ 5 | every n ≥ 2 | **Yes, Theorem 1** |
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
-| p ≡ 1 (mod 3) | n = 1 | [Certified up to 1297](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 1303 |
+| p ≡ 1 (mod 3) | n = 1 | [Certified up to 2503](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 2521 |
 
 One system of composite dimension: **yes for all 18 squarefree composite dimensions from 6 through 57**, by [exact certificates](#composite-dimensions). Other composite cases are open below n = 28.
 
