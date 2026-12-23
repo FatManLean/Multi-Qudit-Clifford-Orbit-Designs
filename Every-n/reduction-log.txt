@@ -1,0 +1,2 @@
+identity, all six permutations: largest difference 5.0e-16
+d = 6, n = 2: 48 reduced conditions, largest relative difference from the Haar value 6.2e-16

@@ -28,6 +28,8 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 4, 6, 8, 9, 10, 14, 15, 25 | every n | **Yes** |
 | 12 | every n except 8, 9, 10, 11 | **Yes**, the exceptions are open |
 | every composite d up to 57 | n = 1 | **Yes** |
+| every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
+| every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
 Together with the prime case, one orbit is enough for **every local dimension from 2 to 11 and every n**. Whether it is enough for every d is open.
@@ -86,9 +88,15 @@ Run these commands from the `Every-n` folder. The exact verifiers need Python an
 
 For one particle the pattern should not be extrapolated: at d = 1260 there are 2708 independent equations and only 2518 real unknowns.
 
+Section 5 of the paper works toward every d at once. It gives the explicit threshold N(d) for every composite d, certifies n = 2 for every composite d up to 40 (each found on the first try, including 22, 26, 34, 38 and 46, which are twice a prime), and proves two structural lemmas. For d = 2m with m odd, only the reduced state on the odd part matters, because the n-qubit Clifford group is a unitary 3-design. For d = 2q with q prime, only two equations, those fixing the Schmidt spectrum, see the small sector that blocks a uniform argument. Turning this into a proof for all d = 2q at small n is the next step and has not been done.
+
+    python3 -B every_d.py 4 6 9 12 25 49 121 1024 2310
+    python3 -B reduction_check.py
+    python3 -B nomass_check.py
+
 ## File integrity
 
-Run the following command from the repository root to check the other 52 files.
+Run the following command from the repository root to check the other 59 files.
 
     sha256sum -c SHA256SUMS
 

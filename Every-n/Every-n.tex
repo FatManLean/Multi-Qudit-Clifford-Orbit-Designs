@@ -11,7 +11,7 @@
 \begin{document}\maketitle
 \begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted.\\ Independent review is pending. No priority is claimed.\end{center}
 \begin{abstract}\noindent
-We show that for the local dimensions $d\in\{4,6,8,9,10,14,15,25\}$ and every number of particles $n\ge1$, some pure state has a Clifford orbit that is an exact projective 3-design with equal weights. With the known results for prime $d$ this covers every local dimension $d\le11$ and every $n$. The proof has two parts that overlap. A probabilistic argument, a sharper form of one in \cite{Cyclic}, handles all $n\ge n_0(d)$ with $n_0(d)\le11$. Exact computer-checked certificates handle the remaining $n$. Both rest on an explicit list of tests, valid for every $d$ and $n$, whose coefficients are $0$ and $1$. We also certify one particle for every $d\le57$. The question for all $d$ remains open. Section~\ref{obs} says what is missing and why one particle is a different problem.
+We show that for the local dimensions $d\in\{4,6,8,9,10,14,15,25\}$ and every number of particles $n\ge1$, some pure state has a Clifford orbit that is an exact projective 3-design with equal weights. With the known results for prime $d$ this covers every local dimension $d\le11$ and every $n$. The proof has two parts that overlap. A probabilistic argument, a sharper form of one in \cite{Cyclic}, handles all $n\ge n_0(d)$ with $n_0(d)\le11$. Exact computer-checked certificates handle the remaining $n$. Both rest on an explicit list of tests, valid for every $d$ and $n$, whose coefficients are $0$ and $1$. We also certify one particle for every $d\le57$ and two particles for every composite $d\le40$. For every composite $d$ we give an explicit $N(d)$, for example $5$ for $d=p^2$ with $p\ge11$, such that one orbit suffices for all $n\ge N(d)$. For $d=2m$ with $m$ odd the problem reduces to a density matrix on the odd part. The question for all $d$ remains open. Section~\ref{obs} says what is missing and why one particle is a different problem.
 \end{abstract}
 
 \section{Results}
@@ -23,6 +23,9 @@ For $d=12$ the same proof, with certificates for $2\le n\le7$, leaves only $n=8,
 \begin{proof} For $d=2$ every orbit is a 3-design \cite{Zhu,Webb}. For $d=3$ the list below has one class of tests besides $|\Psi|^6=1$. Its value on real vectors is a continuous function on a connected sphere, and \cite[Section 6]{GNW} already uses continuity here. The value is $1$ at $|0\rangle^{\otimes n}$ and $0$ at $2^{-1/2}(|1\rangle-|2\rangle)\otimes|0\rangle^{\otimes(n-1)}$, and $\tau_T=3/(D+2)$ lies between. For primes $d\ge5$ see \cite{One} for $n\ge2$ and \cite{Single} for $n=1$. The rest is Theorem~\ref{main}.\end{proof}
 \begin{theorem}\label{one} For $n=1$ one orbit suffices for every $d$ with $2\le d\le57$.\end{theorem}
 \begin{proof} Primes are in \cite{Single}, squarefree composites in \cite{Comp}. The other 22 values, $4,8,9,12,\dots,54,56$, have certificates here.\end{proof}
+\begin{theorem}\label{two} For $n=2$ one orbit suffices for every $d$ with $2\le d\le40$, and for $d=46$ and $d=51$.\end{theorem}
+\begin{proof} For $d=2$ and $d=3$ see the proof of Corollary~\ref{all}, and for primes $d\ge5$ see \cite{One}. Composite $d$ have certificates, Section~\ref{everyd}.\end{proof}
+\begin{theorem}[Section~\ref{everyd}] For every composite $d$ there is an explicit $N(d)$ such that one orbit suffices for every $n\ge N(d)$. For $d=p^2$ with $p\ge11$ prime, $N(d)\le5$.\end{theorem}
 
 \begin{table}[h]\centering\small
 \begin{tabular}{r@{\quad}*{9}{r}}\toprule
@@ -118,10 +121,48 @@ in the maximum norm. Here $H$ bounds the row sums of second derivatives of $L$ o
 
 \paragraph{Independent check.} \texttt{crosscheck.py} does not use the family $T_{M,z}$. For $n=1$ and $d=4,8,9,12$ it generates the whole orbit, up to $165{,}888$ rays, and compares the third frame potential with the Haar value. For $n=2$ and $d=4,6$ it finds the orbits of label pairs by a graph search and compares every orbit sum with its Haar average. Deviations are below $10^{-11}$, and perturbed states fail.
 
+\section{Every composite \texorpdfstring{$d$}{d}}\label{everyd}
+\begin{theorem}\label{alld} Let $d$ be composite, $p$ its least prime factor and $n\ge2$. If
+\[ R(d,n)\ \ge\ 330^2\,\bigl(B(d)-1\bigr)^2, \]
+then one Clifford orbit is an exact projective 3-design for $n$ particles and for every larger number of particles.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{cnt}, $m_4+m_6\le M:=B(d)-1$. Every term of $E(d,n)$ increases with $m_4$ and $m_6$, and the proof of Theorem~\ref{large} only uses $\EE\|F(g)\|\le r/2$. So it applies with $r=2\sqrt M$ and with $m_4,m_6$ replaced by $M$. Let $b_k$ be the sum of $\gamma\,(P(u,u)-P(u)^2)$ over all degree sequences, so that $\beta_k\le b_kM^{k+1}$, and let $x=M/\sqrt R\le1/330$. Since $M\ge1$ we have $M/R\le x^2$, and $D>R$, so
+\[ E(d,n)\le\frac12+\sum_{k=1}^6\sqrt{b_k}\,2^{k-1}x^k+\sum_{k=2}^6\sqrt{\mu_k}\,2^{k-1}x^{k-1}+\frac4R . \]
+\texttt{every\_d.py} evaluates the right side at $x=1/330$ and $R=330^2$ in exact rational arithmetic, rounding up. The result is below $0.942$.
+\end{proof}
+So every composite $d$ has an explicit threshold $N(d)$, the least $n$ that satisfies Theorem~\ref{alld}. The table shows some values. For $d=p^2$ with $p\ge11$ prime, $N(d)\le5$: the inequality $p^{10}-1\ge330^2(3p^2+4p+1)^2$ holds at $p=11$, and the ratio of its two sides increases with $p$. For even $d$, $N(d)\le27$ exactly when $B(d)\le406{,}721$, for example $d=2310$. For larger $d$ the uniform bound $n\ge28$ of \cite{Cyclic} is stronger. Theorem~\ref{large} with the exact counts gives smaller thresholds, Table~\ref{tab}.
+\begin{center}\small\begin{tabular}{l*{10}{r}}\toprule
+$d$ & 4 & 6 & 9 & 12 & 25 & 49 & 121 & 1024 & 2310 & 30030\\
+$N(d)$ & 13 & 14 & 9 & 16 & 7 & 6 & 5 & 24 & 27 & 31\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Two particles.} With the certificates of Section~\ref{cert}, one orbit suffices for $n=2$ and every composite $d\le40$, and also for $d=46$ and $d=51$. The new cases are $d=16$, 18, 20, 21, 22, 24, 26, 27, 28, 30, 32, 33, 34, 35, 36, 38, 39, 40, 46 and 51, each found by the first search from a random start.
+
+\paragraph{The factor 2.} The $n$-qubit Clifford group is a unitary 3-design \cite{Zhu,Webb}. This removes a factor $2$ from $d$ completely.
+\begin{lemma}\label{red} Let $d=2m$ with $m$ odd and $n\ge1$. Write $(\C^d)^{\otimes n}=A\otimes B$ with $A=(\C^2)^{\otimes n}$ and $B=(\C^m)^{\otimes n}$, using $|x\rangle\mapsto|x\bmod2\rangle|x\bmod m\rangle$. For a unit vector $\Psi$ let $\rho=\tr_A|\Psi\rangle\langle\Psi|$. The Clifford orbit of $\Psi$ is an exact projective 3-design if and only if
+\[ \tr\bigl(r_T^{\otimes n}\,\pi\,\rho^{\otimes3}\bigr)=\frac{1}{D(D+1)(D+2)}\sum_{\sigma\in S_3}2^{n\,c(\pi^{-1}\sigma)}\,\tr\bigl(\sigma\,r_T^{\otimes n}\bigr) \]
+for every $\pi\in S_3$ and every test $T$ of local dimension $m$. Here $\pi,\sigma$ permute the three copies of $B$, and $c(\cdot)$ is the number of cycles.
+\end{lemma}
+\begin{proof}
+The Weyl operators of $\Z_d$ are, up to phases, products of those of $\Z_2$ and $\Z_m$. So the Clifford group is the product of the $n$-qubit Clifford group on $A$ and the Clifford group of $\Z_m^n$ on $B$, and the operators commuting with its third tensor power are spanned by $\pi_A\otimes r_T^{\otimes n}$. A Schmidt decomposition of $\Psi$ gives $\tr\bigl[(\pi_A^\dagger\otimes Y)(|\Psi\rangle\langle\Psi|)^{\otimes3}\bigr]=\tr(Y\pi\rho^{\otimes3})$ for every $Y$. The right side above is the same expression for the Haar average $\sum_\sigma\sigma_A\otimes\sigma_B/(D(D+1)(D+2))$.
+\end{proof}
+So for $d\equiv2\pmod4$ the question is about a density matrix on $B$ of rank at most $2^n$. \texttt{reduction\_check.py} confirms the lemma on the certified state for $d=6$, $n=2$, to $10^{-15}$.
+
+The obstacle in Lemma~\ref{flat} for even $d$ is the $4^n-1$ dimensional span of the Weyl operators of order 2. For $d=2q$ it touches only two of the equations.
+\begin{lemma}\label{nomass} Let $d=2q$ with $q$ an odd prime, $n\ge1$, and $A,B$ as in Lemma~\ref{red}. Let $T$ be the symmetric tensor of a $G$-invariant form of degree $4$ or $6$ on $\R^{2D}$ that is orthogonal to every form invariant under $U(A)\times U(B)$. Then for any two slots of $T$, the part of $T$ in which these slots lie in the span of the Weyl operators of order $2$ is zero.
+\end{lemma}
+\begin{proof}
+That span is $\{Y\otimes 1_B:\tr Y=0\}$, which is invariant under $G$ and under $U(A)\times U(B)$. Let $P$ be the projection of the two slots onto it. Then $PT$ is $G$-invariant. A $G$-invariant tensor of this kind is a $G$-equivariant map from the traceless matrices on $A$ to operators on at most two copies of $A\otimes B$. Its $B$ part is invariant under the Clifford group of $\Z_q^n$, a unitary 2-design for $q$ prime, so it commutes with $U(B)$. Its $A$ part corresponds to an invariant of the $n$-qubit Clifford group in at most three copies, so it commutes with $U(A)$. Hence $PT$ is invariant under $U(A)\times U(B)$ and $\|PT\|^2=\langle T,PT\rangle=0$.
+\end{proof}
+The forms invariant under $U(A)\times U(B)$ depend only on the Schmidt coefficients of $\Psi$ across $A\otimes B$. Among the harmonic ones there is at most one quartic and one sextic, from $\tr\rho^2$ and $\tr\rho^3$. \texttt{nomass\_check.py} confirms Lemma~\ref{nomass} at $d=6$, $n=1$: the weight in the order-2 sector is $1.2$ for these forms and below $10^{-15}$ for everything orthogonal to them.
+
 \section{What a proof for every \texorpdfstring{$d$}{d} still needs}\label{obs}
 \paragraph{One particle is different.} For $n=1$ the number of linearly independent tests on pure states can be computed by averaging characters over the prime power parts of $d$. A pure state has $2d-2$ real parameters. At $d=840$ there are $1626$ independent tests and $1678$ parameters. At $d=1260$ there are $2708$ tests and only $2518$ parameters. A solution there is not excluded, but it would need a special reason, and success at small $d$ is no evidence for it.
 
-\paragraph{Two or more particles.} Here $m\le B(d)\le5d^{3/2}$ \cite{Cyclic} is below $2d^2-2$ for $d\ge7$, so there is no such obstacle. For any single composite $d$ the question for all $n$ is now a finite computation: find $n_0(d)$ and certify the $n$ below it. What is missing is an argument that is uniform in $d$ for small $n$.
+\paragraph{Two or more particles.} Here $m\le B(d)\le5d^{3/2}$ \cite{Cyclic} is below $2d^2-2$ for $d\ge7$, so there is no such obstacle. Every composite $d$ is settled for $n\ge N(d)$ by Theorem~\ref{alld}, and for $n\ge28$ by \cite{Cyclic}. For any single $d$ the remaining $n$ are a finite computation. What is missing is an argument that is uniform in $d$ for small $n$.
+
+\paragraph{A plan for $d=2q$.} Here the bound $R=4^n-1$ of Lemma~\ref{flat} is the only reason Theorem~\ref{large} needs $n$ to grow with $q$. By Lemma~\ref{nomass} that sector meets only the two equations that fix $\tr\rho^2$ and $\tr\rho^3$, and these depend only on the Schmidt coefficients. Fixing the Schmidt coefficients separately and applying Theorem~\ref{large} to the other equations, with two radii as in \cite{Cyclic}, could give one orbit for all $d=2q$ with $q$ large and a fixed small $n$. This also needs the dimensions of the sectors of charge $\pm2$ and $\pm3$, which bound $n$ from below. We have not carried this out.
 
 \begin{thebibliography}{9}\small
 \bibitem{Cyclic} FatManLean project, \emph{A uniform particle threshold for Clifford orbit 3-designs}, \href{https://github.com/FatManLean/cyclic-clifford-orbits}{github.com/FatManLean/cyclic-clifford-orbits}.

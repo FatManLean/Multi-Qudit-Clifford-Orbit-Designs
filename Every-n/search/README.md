@@ -4,6 +4,7 @@ How the certificates were found. Nothing here is needed to check them. These are
 
 - `find_blocks.py`, `fastblk.py`, `blk.py`, `sup2.py`, `tests.py`: Levenberg-Marquardt search for the two-particle blocks
 - `refine_blocks.py`: turns a floating-point solution into an exact record
+- `find_two.py`: the two-particle search and certification of Section 5
 - `find_single.py`, `refine_single.py`: the same for one particle
 - `irreps.py`: dimensions of the irreducible constituents of the symmetric cube, a numerical check of Lemma 6
 - `count1.py`: number of independent tests for one particle
