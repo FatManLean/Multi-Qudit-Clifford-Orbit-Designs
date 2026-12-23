@@ -126,7 +126,7 @@ def exact_counts(p, n, f, name, expect_equal=True):
             elif k == 2:
                 for x in V:
                     add([np.broadcast_to(x, V.shape), V])
-            else:                               # the common shift h drops out of the phase (Lemma 2)
+            else:                               # the common shift h drops out of the phase (Lemma 4)
                 assert basis == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
                 for x in V:
                     add([np.zeros_like(V), np.broadcast_to(x, V.shape), V])

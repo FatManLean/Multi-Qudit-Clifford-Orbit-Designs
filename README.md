@@ -2,7 +2,7 @@
 
 **Research draft, 21 December 2026.** [Read the proof (6 pages)](One-Orbit.pdf) · [LaTeX source](One-Orbit.tex) · [Verification log](verification.txt)
 
-Project directed by FatManLean. Claude (Anthropic) found and wrote the argument and the code. Independent mathematical review is pending. No priority is claimed.
+Project directed by FatManLean. Claude (Anthropic) found and wrote the argument and the code. ChatGPT (OpenAI) contributed the sampling correction and exposition in Addendum 2. Independent mathematical review is pending. No priority is claimed.
 
 ## Result
 

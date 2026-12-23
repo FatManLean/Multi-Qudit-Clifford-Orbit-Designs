@@ -49,7 +49,9 @@ Let the local dimension be $d=d_1d_2$ with $d_1,d_2>1$ coprime, and $D_i=d_i^n$,
 \begin{proof}
 By the Chinese remainder theorem the Clifford group is the product of the groups for $d_1$ and $d_2$, acting locally. So the reduced purity is constant on the orbit. It is a second-moment quantity, so it equals the Haar average, which is $(D_1+D_2)/(D+1)$. Purity is at least the reciprocal of the rank.
 \end{proof}
-The states of [1] superpose two product-type terms and have Schmidt rank at most two for such a splitting. So that construction cannot extend directly. A composite construction must start from a state that is highly entangled between the prime factors.
+For such a splitting the states of [1] have the form $\sqrt{1-u}\,|0\rangle|0\rangle+i\sqrt u\,|c_1\rangle|c_2\rangle$ with $\langle0|c_i\rangle=D_i^{-1/2}$. The reduced state has at most two nonzero eigenvalues, with sum $1$ and product $u(1-u)(1-D_1^{-1})(1-D_2^{-1})$. So its purity is
+\[ 1-2u(1-u)\frac{(D_1-1)(D_2-1)}{D}\ \ge\ 1-\frac{(D_1-1)(D_2-1)}{2D}\ >\ 1-\frac{(D_1-1)(D_2-1)}{D+1}=\frac{D_1+D_2}{D+1}, \]
+because $2D>D+1$. No $u$ reaches the required value, whichever cubic form is used, so that construction cannot extend directly. The rank bound alone does not show this in every case. For instance, it is below two whenever $D_1=2$. A composite construction must start from a state with more entanglement between the coprime factors.
 
 \section{Checks and status}
 \texttt{verify\_small\_group.py} evaluates all $q-2$ tests of the state numerically for $q=5,7,25,49$ with $m=2$ and $q=125,1331$ with $m=1$. Every test equals $3/(D+2)$ to relative error below $2\cdot10^{-14}$. The trace block has been checked only for prime $q$, in [1]. The proof does not rely on these checks. Still open: one qudit with $p\equiv1\pmod3$, $p\ge2521$; composite local dimension with $n\le27$; and a design of size polynomial in $D$ with a fixed exponent for $p\equiv1\pmod3$ and $n$ coprime to $6$.
