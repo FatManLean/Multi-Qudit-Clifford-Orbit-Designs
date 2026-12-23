@@ -1,0 +1,23 @@
+PASS d=4 n=1 equations=2 relations=1 move/rho=5.7e-14 defect=1.7e-12 variation=1.5e-07
+PASS d=8 n=1 equations=4 relations=2 move/rho=2.1e-11 defect=2.5e-12 variation=2.6e-07
+PASS d=9 n=1 equations=4 relations=2 move/rho=4.1e-13 defect=4.6e-12 variation=2.6e-07
+PASS d=12 n=1 equations=8 relations=6 move/rho=4.5e-13 defect=8.2e-12 variation=1.0e-06
+PASS d=16 n=1 equations=9 relations=7 move/rho=1.3e-11 defect=1.6e-11 variation=9.4e-07
+PASS d=18 n=1 equations=9 relations=7 move/rho=1.6e-11 defect=1.1e-11 variation=5.4e-07
+PASS d=20 n=1 equations=10 relations=7 move/rho=8.8e-12 defect=8.1e-12 variation=1.0e-06
+PASS d=24 n=1 equations=18 relations=18 move/rho=8.2e-12 defect=2.3e-11 variation=7.5e-06
+PASS d=25 n=1 equations=7 relations=2 move/rho=7.7e-13 defect=8.3e-12 variation=9.6e-07
+PASS d=27 n=1 equations=10 relations=4 move/rho=7.3e-13 defect=1.1e-11 variation=5.9e-07
+PASS d=28 n=1 equations=14 relations=9 move/rho=1.8e-08 defect=1.1e-11 variation=2.1e-06
+PASS d=32 n=1 equations=17 relations=13 move/rho=5.6e-13 defect=1.3e-11 variation=2.4e-06
+PASS d=36 n=1 equations=27 relations=27 move/rho=4.4e-13 defect=3.2e-11 variation=7.1e-06
+PASS d=40 n=1 equations=24 relations=21 move/rho=2.9e-08 defect=2.9e-11 variation=7.9e-06
+PASS d=44 n=1 equations=18 relations=11 move/rho=1.0e-07 defect=1.3e-11 variation=3.3e-06
+PASS d=45 n=1 equations=21 relations=12 move/rho=4.4e-13 defect=3.3e-11 variation=1.1e-05
+PASS d=48 n=1 equations=39 relations=43 move/rho=4.5e-13 defect=6.0e-11 variation=2.9e-05
+PASS d=49 n=1 equations=14 relations=3 move/rho=4.6e-13 defect=1.7e-11 variation=3.5e-06
+PASS d=50 n=1 equations=19 relations=11 move/rho=8.1e-13 defect=1.6e-11 variation=6.5e-06
+PASS d=52 n=1 equations=22 relations=13 move/rho=4.1e-12 defect=1.9e-11 variation=1.0e-05
+PASS d=54 n=1 equations=28 relations=25 move/rho=6.5e-10 defect=2.6e-11 variation=1.2e-05
+PASS d=56 n=1 equations=32 relations=27 move/rho=4.5e-13 defect=2.7e-11 variation=2.1e-05
+ALL PASS 22/22

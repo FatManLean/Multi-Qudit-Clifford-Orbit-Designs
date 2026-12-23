@@ -1,0 +1,6 @@
+d=4 n=1 rays 768  third frame potential / Haar - 1 = -1.1e-16
+d=8 n=1 rays 24576  third frame potential / Haar - 1 = -2.1e-13
+d=9 n=1 rays 52488  third frame potential / Haar - 1 = -3.5e-12
+d=12 n=1 rays 165888  third frame potential / Haar - 1 = 4.2e-12
+d=4 n=2 orbits of label pairs 22  largest deviation from Haar = 2.1e-13  perturbed state = 5.4e-04
+d=6 n=2 orbits of label pairs 48  largest deviation from Haar = 2.5e-12  perturbed state = 1.1e-03
