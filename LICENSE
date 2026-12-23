@@ -6,12 +6,14 @@ FatManLean holds in this distribution.
 
 Software
 --------
-All Python and C source files (*.py and *.c) use the MIT License.
+All Python, C and C++ source files (*.py, *.c and *.cpp) use the MIT
+License.
 The full terms are in LICENSE-MIT.
 
 Research data
 -------------
-witnesses.json and the text logs (*.txt) are licensed under
+witnesses.json, the certificate files Every-n/blocks.json and
+Every-n/single.json, and the text logs (*.txt) are licensed under
 Creative Commons Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
