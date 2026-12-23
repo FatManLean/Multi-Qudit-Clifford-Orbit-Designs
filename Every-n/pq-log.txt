@@ -1,0 +1,23 @@
+p=3 n=7, every prime q >= 5: M=10.00 E' <= 0.8810  < 1
+p=5 n=6, every prime q >= 7: M=14.00 E' <= 0.2842  < 1
+p=5 n=5, every prime q >= 11: M=19.33 E' <= 0.7391  < 1
+p=7 n=5, every prime q >= 11: M=30.00 E' <= 0.3560  < 1
+p=7 n=4, every prime q >= 59: M=126.00 E' <= 0.9951  < 1
+p=11 n=4, every prime q >= 13: M=42.00 E' <= 0.8211  < 1
+n=4, every prime p >= 13 and every prime q > p: E' <= 0.7926  < 1
+n=3, every prime p >= 77 and every prime q > p: E' <= 0.9833  < 1
+p=17 n=3, every prime q >= 3571: M=14294.00 E' <= 0.9998  < 1
+p=19 n=3, every prime q >= 1597: M=7466.00 E' <= 0.9995  < 1
+p=23 n=3, every prime q >= 383: M=2055.33 E' <= 0.9986  < 1
+p=29 n=3, every prime q >= 173: M=1168.67 E' <= 0.9979  < 1
+p=31 n=3, every prime q >= 163: M=1214.00 E' <= 0.9878  < 1
+p=37 n=3, every prime q >= 109: M=966.00 E' <= 0.9994  < 1
+p=41 n=3, every prime q >= 89: M=851.33 E' <= 0.9934  < 1
+p=43 n=3, every prime q >= 89: M=914.00 E' <= 0.9822  < 1
+p=47 n=3, every prime q >= 79: M=866.00 E' <= 0.9609  < 1
+p=53 n=3, every prime q >= 67: M=830.00 E' <= 0.9728  < 1
+p=59 n=3, every prime q >= 71: M=975.33 E' <= 0.9365  < 1
+p=61 n=3, every prime q >= 71: M=1026.00 E' <= 0.9758  < 1
+p=67 n=3, every prime q >= 73: M=1154.00 E' <= 0.9926  < 1
+p=71 n=3, every prime q >= 79: M=1298.00 E' <= 0.8804  < 1
+p=73 n=3, every prime q >= 79: M=1354.00 E' <= 0.9101  < 1
