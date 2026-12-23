@@ -25,15 +25,15 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 
 | Composite local dimension d | Number of particles n | One orbit is enough? |
 | --- | --- | --- |
-| 4, 6, 8, 9, 10, 14, 15, 25 | every n | **Yes** |
+| 4, 6, 8, 9, 10, 14, 15, 21, 22, 25 | every n | **Yes** |
 | 12 | every n except 8, 9, 10, 11 | **Yes**, the exceptions are open |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
-| every d = 2q, q prime | every n ≥ 7, and n = 6 when q ≥ 61 | **Yes** |
+| every d = 2q, q prime | every n ≥ 7; n = 6 when q ≥ 59; n = 5 when q ≥ 8009 | **Yes** |
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
-Together with the prime case, one orbit is enough for **every local dimension from 2 to 11 and every n**. Whether it is enough for every d is open.
+Together with the prime case, one orbit is enough for **every n in every local dimension up to 25 except 12, 16, 18, 20 and 24**. Whether it is enough for every d is open.
 
 For prime local dimension this improves the [four-orbit bound](https://github.com/FatManLean/four-clifford-orbits) to one orbit for n ≥ 2, and the threshold n ≥ 28 in [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) to n ≥ 2. Theorem 1 itself covers prime local dimension only.
 
@@ -82,7 +82,7 @@ This needs Python 3.10+ and NumPy, and takes about 15 seconds. The last line sho
 
 Run these commands from the `Every-n` folder. The exact verifiers need Python and g++. With `--pure` they need only Python, which is slow for large d. The cross-check needs NumPy and SciPy.
 
-    python3 -B threshold.py 4 6 8 9 10 14 15 25
+    python3 -B threshold.py 4 6 8 9 10 14 15 21 25
     python3 -B verify.py blocks.json
     python3 -B verify_single.py single.json
     python3 -B crosscheck.py
@@ -91,7 +91,7 @@ For one particle the pattern should not be extrapolated: at d = 1260 there are 2
 
 Section 5 of the paper works toward every d at once. It gives the explicit threshold N(d) for every composite d, certifies n = 2 for every composite d up to 40, and shows that for d = 2m with m odd only the reduced state on the odd part matters.
 
-**Section 6 settles d = 2q, q prime, for every n ≥ 7, uniformly in q.** It is the first infinite family of composite dimensions with a particle threshold that does not grow with d. The two equations that fix the Schmidt spectrum across 2 × q are split off: they are the only ones that see the small sector that blocked a uniform argument, and they depend only on the eigenvalues of a Wishart matrix, so their part of the bound is computed exactly as a rational function of qⁿ. The remaining equations get a bound that improves with q. Small n for d = 2q (below 7, and n = 6 for q < 61) is still open.
+**Section 6 settles d = 2q, q prime, for every n ≥ 7, uniformly in q.** It is the first infinite family of composite dimensions with a particle threshold that does not grow with d. The two equations that fix the Schmidt spectrum across 2 × q are split off: they are the only ones that see the small sector that blocked a uniform argument, and they depend only on the eigenvalues of a Wishart matrix, so their part of the bound is computed exactly as a rational function of qⁿ. The remaining equations get a bound that improves with q. For d = 2q it also gives n = 6 when q ≥ 59 and n = 5 when q ≥ 8009; n = 4 is out of reach of this method. With certificates for the smaller n, d = 6, 10, 14 and 22 are settled for every n.
 
     python3 -B every_d.py 4 6 9 12 25 49 121 1024 2310
     python3 -B reduction_check.py
@@ -104,11 +104,12 @@ Section 5 of the paper works toward every d at once. It gives the explicit thres
     python3 -B two_q.py single  7 11  3 3/2
     python3 -B two_q.py single  7 13  3 3/2
     python3 -B two_q.py uniform 6 131 4 3/2
-    python3 -B two_q_batch.py   6 61 127      # about 6 minutes
+    python3 -B two_q.py uniform 5 8009 4 7/4
+    python3 -B two_q_batch.py   6 59 127      # about 6 minutes
 
 ## File integrity
 
-Run the following command from the repository root to check the other 68 files.
+Run the following command from the repository root to check the other 69 files.
 
     sha256sum -c SHA256SUMS
 

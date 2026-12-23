@@ -11,30 +11,30 @@
 \begin{document}\maketitle
 \begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted.\\ Independent review is pending. No priority is claimed.\end{center}
 \begin{abstract}\noindent
-We show that for the local dimensions $d\in\{4,6,8,9,10,14,15,25\}$ and every number of particles $n\ge1$, some pure state has a Clifford orbit that is an exact projective 3-design with equal weights. With the known results for prime $d$ this covers every local dimension $d\le11$ and every $n$. The proof has two parts that overlap. A probabilistic argument, a sharper form of one in \cite{Cyclic}, handles all $n\ge n_0(d)$ with $n_0(d)\le11$. Exact computer-checked certificates handle the remaining $n$. Both rest on an explicit list of tests, valid for every $d$ and $n$, whose coefficients are $0$ and $1$. We also certify one particle for every $d\le57$ and two particles for every composite $d\le40$. For every composite $d$ we give an explicit $N(d)$, for example $5$ for $d=p^2$ with $p\ge11$, such that one orbit suffices for all $n\ge N(d)$. For $d=2m$ with $m$ odd the problem reduces to a density matrix on the odd part. For $d=2q$ with $q$ prime we separate the two equations that fix the Schmidt spectrum, compute their part exactly from Wishart moments, and obtain one orbit for every $n\ge7$, uniformly in $q$. The question for all $d$ remains open. Section~\ref{obs} says what is missing and why one particle is a different problem.
+We show that for the local dimensions $d\in\{4,6,8,9,10,14,15,21,22,25\}$ and every number of particles $n\ge1$, some pure state has a Clifford orbit that is an exact projective 3-design with equal weights. With the known results for prime $d$ this covers every $n$ in every local dimension $d\le25$ except $12,16,18,20,24$. The proof has two parts that overlap. A probabilistic argument, a sharper form of one in \cite{Cyclic}, handles all $n\ge n_0(d)$ with $n_0(d)\le11$. Exact computer-checked certificates handle the remaining $n$. Both rest on an explicit list of tests, valid for every $d$ and $n$, whose coefficients are $0$ and $1$. We also certify one particle for every $d\le57$ and two particles for every composite $d\le40$. For every composite $d$ we give an explicit $N(d)$, for example $5$ for $d=p^2$ with $p\ge11$, such that one orbit suffices for all $n\ge N(d)$. For $d=2m$ with $m$ odd the problem reduces to a density matrix on the odd part. For $d=2q$ with $q$ prime we separate the two equations that fix the Schmidt spectrum, compute their part exactly from Wishart moments, and obtain one orbit for every $n\ge7$, uniformly in $q$. The question for all $d$ remains open. Section~\ref{obs} says what is missing and why one particle is a different problem.
 \end{abstract}
 
 \section{Results}
-\begin{theorem}\label{main} Let $d\in\{4,6,8,9,10,14,15,25\}$ and $n\ge1$. There is a unit vector in $(\C^d)^{\otimes n}$ whose Clifford orbit, with equal weights, is an exact complex projective 3-design.
+\begin{theorem}\label{main} Let $d\in\{4,6,8,9,10,14,15,21,22,25\}$ and $n\ge1$. There is a unit vector in $(\C^d)^{\otimes n}$ whose Clifford orbit, with equal weights, is an exact complex projective 3-design.
 \end{theorem}
-\begin{proof} For $n\ge n_0(d)$ use Theorem~\ref{large} and Table~\ref{tab}. For $2\le n<n_0(d)$ use the certificates of Section~\ref{cert}. For $n=1$ use the certificates of Section~\ref{cert} when a square divides $d$, and \cite{Comp} when $d$ is squarefree.\end{proof}
+\begin{proof} For $n\ge n_0(d)$ use Theorem~\ref{large} and Table~\ref{tab}, and for $d=22$, $n\ge7$ use Theorem~\ref{dq}. For $2\le n<n_0(d)$ use the certificates of Section~\ref{cert}. For $n=1$ use the certificates of Section~\ref{cert} when a square divides $d$, and \cite{Comp} when $d$ is squarefree.\end{proof}
 For $d=12$ the same proof, with certificates for $2\le n\le7$, leaves only $n=8,9,10,11$ open.
-\begin{corollary}\label{all} For every local dimension $2\le d\le11$ and every $n\ge1$ one Clifford orbit suffices.\end{corollary}
+\begin{corollary}\label{all} For every local dimension $2\le d\le25$ except $12,16,18,20,24$, and every $n\ge1$, one Clifford orbit suffices.\end{corollary}
 \begin{proof} For $d=2$ every orbit is a 3-design \cite{Zhu,Webb}. For $d=3$ the list below has one class of tests besides $|\Psi|^6=1$. Its value on real vectors is a continuous function on a connected sphere, and \cite[Section 6]{GNW} already uses continuity here. The value is $1$ at $|0\rangle^{\otimes n}$ and $0$ at $2^{-1/2}(|1\rangle-|2\rangle)\otimes|0\rangle^{\otimes(n-1)}$, and $\tau_T=3/(D+2)$ lies between. For primes $d\ge5$ see \cite{One} for $n\ge2$ and \cite{Single} for $n=1$. The rest is Theorem~\ref{main}.\end{proof}
 \begin{theorem}\label{one} For $n=1$ one orbit suffices for every $d$ with $2\le d\le57$.\end{theorem}
 \begin{proof} Primes are in \cite{Single}, squarefree composites in \cite{Comp}. The other 22 values, $4,8,9,12,\dots,54,56$, have certificates here.\end{proof}
 \begin{theorem}\label{two} For $n=2$ one orbit suffices for every $d$ with $2\le d\le40$, and for $d=46$ and $d=51$.\end{theorem}
 \begin{proof} For $d=2$ and $d=3$ see the proof of Corollary~\ref{all}, and for primes $d\ge5$ see \cite{One}. Composite $d$ have certificates, Section~\ref{everyd}.\end{proof}
-\begin{theorem}[Section~\ref{twoq}] For every $d=2q$ with $q$ prime, one orbit suffices for every $n\ge7$, and for $n=6$ when $q\ge61$.\end{theorem}
+\begin{theorem}[Section~\ref{twoq}] For every $d=2q$ with $q$ prime, one orbit suffices for every $n\ge7$, for $n=6$ when $q\ge59$, and for $n=5$ when $q\ge8009$.\end{theorem}
 \begin{theorem}[Section~\ref{everyd}] For every composite $d$ there is an explicit $N(d)$ such that one orbit suffices for every $n\ge N(d)$. For $d=p^2$ with $p\ge11$ prime, $N(d)\le5$.\end{theorem}
 
 \begin{table}[h]\centering\small
-\begin{tabular}{r@{\quad}*{9}{r}}\toprule
-$d$ & 4 & 6 & 8 & 9 & 10 & 12 & 14 & 15 & 25\\\midrule
-$m_4$ & 1 & 1 & 1 & 1 & 1 & 2 & 1 & 1 & 1\\
-$m_6$ & 2 & 3 & 5 & 5 & 4 & 12 & 6 & 8 & 8\\
-$n_0(d)$ & 10 & 10 & 11 & 7 & 11 & 12 & 11 & 7 & 5\\
-$E(d,n_0)$ & 0.746 & 0.893 & 0.782 & 0.758 & 0.717 & 0.843 & 0.856 & 0.983 & 0.786\\
+\begin{tabular}{r@{\quad}*{10}{r}}\toprule
+$d$ & 4 & 6 & 8 & 9 & 10 & 12 & 14 & 15 & 21 & 25\\\midrule
+$m_4$ & 1 & 1 & 1 & 1 & 1 & 2 & 1 & 1 & 1 & 1\\
+$m_6$ & 2 & 3 & 5 & 5 & 4 & 12 & 6 & 8 & 12 & 8\\
+$n_0(d)$ & 10 & 10 & 11 & 7 & 11 & 12 & 11 & 7 & 8 & 5\\
+$E(d,n_0)$ & 0.746 & 0.893 & 0.782 & 0.758 & 0.717 & 0.843 & 0.856 & 0.983 & 0.679 & 0.786\\
 \bottomrule\end{tabular}
 \caption{Numbers $m_4,m_6$ of independent invariant harmonic quartics and sextics for $n\ge2$, and the least $n$ with $E(d,n)<1$. Output of \texttt{threshold.py}, exact rational arithmetic, rounded up.}\label{tab}
 \end{table}
@@ -114,7 +114,7 @@ where the probability is bounded by Chebyshev's inequality with mean $2D$ and va
 Compared with \cite[Section 16]{Cyclic}, the gain comes from the exact counts $m_4,m_6$ in place of $B(d)$ and from Lemma~\ref{flat} in place of the bound by displacements alone.
 
 \section{Certificates}\label{cert}
-\paragraph{$2\le n<n_0(d)$.} The state is $\Psi=\beta^{\otimes n/2}$ for even $n$ and $\beta^{\otimes(n-1)/2}\otimes\chi$ for odd $n$, where $\beta=\sum_{s\le S}a_s\otimes b_s$ is a two-particle block with $S\le6$, and $a_s,b_s,\chi\in\R^d$. For each test $T$ let $Q_T=\tau_T^{-1}\prod_j(t_T(\beta_j)/|\beta_j|^6)^{\mathrm{power}_j}$ and $L_T=\log Q_T$. A common zero of the $L_T$ gives \eqref{e}. A record holds a center with dyadic coordinates, as many active coordinates as tests, a dyadic matrix $C$ and a radius $\rho$. The verifier computes $Q_T$ and the Jacobian $J$ of $L$ exactly from \eqref{bl} and checks
+\paragraph{$2\le n<n_0(d)$.} The state is $\Psi=\beta^{\otimes n/2}$ for even $n$ and $\beta^{\otimes(n-1)/2}\otimes\chi$ for odd $n$, where $\beta=\sum_{s\le S}c_s\,a_s\otimes b_s$, $c_s=\pm1$, is a two-particle block with $S\le6$, and $a_s,b_s,\chi\in\R^d$. For each test $T$ let $Q_T=\tau_T^{-1}\prod_j(t_T(\beta_j)/|\beta_j|^6)^{\mathrm{power}_j}$ and $L_T=\log Q_T$. A common zero of the $L_T$ gives \eqref{e}. A record holds a center with dyadic coordinates, as many active coordinates as tests, a dyadic matrix $C$ and a radius $\rho$. The verifier computes $Q_T$ and the Jacobian $J$ of $L$ exactly from \eqref{bl} and checks
 \[ 2\|C\|\max_T|Q_T-1|\le\tfrac\rho4,\qquad\|I-CJ\|+\|C\|H\rho<\tfrac12 \]
 in the maximum norm. Here $H$ bounds the row sums of second derivatives of $L$ on the box of radius $\rho$. It is obtained by replacing all coefficients by absolute values and all coordinates by the largest one. So $y\mapsto y-CL(y)$ is a contraction of the box into itself, and $L$ has an exact zero there. The large integer sums are computed modulo 50-bit primes and reconstructed with a proved bound on their size. The option \texttt{--pure} repeats them in Python integers.
 
@@ -159,8 +159,8 @@ That span is $\{Y\otimes 1_B:\tr Y=0\}$, which is invariant under $G$ and under 
 The forms invariant under $U(A)\times U(B)$ depend only on the Schmidt coefficients of $\Psi$ across $A\otimes B$. Among the harmonic ones there is at most one quartic and one sextic, from $\tr\rho^2$ and $\tr\rho^3$. \texttt{nomass\_check.py} confirms Lemma~\ref{nomass} at $d=6$, $n=1$: the weight in the order-2 sector is $1.2$ for these forms and below $10^{-15}$ for everything orthogonal to them.
 
 \section{Local dimension \texorpdfstring{$2q$}{2q}}\label{twoq}
-\begin{theorem}\label{dq} Let $q$ be an odd prime and $d=2q$. One Clifford orbit is an exact projective 3-design for every $n\ge7$, and also for $n=6$ when $q\ge61$.\end{theorem}
-For $q=3,5,7$ every $n$ is covered by Theorem~\ref{main}. So one orbit suffices for every $d=2q$ and every $n\ge7$. This is the first infinite family of composite local dimensions with a particle threshold that does not grow with $d$. Theorem~\ref{alld} gives a threshold of order $\log q$ here.
+\begin{theorem}\label{dq} Let $q$ be an odd prime and $d=2q$. One Clifford orbit is an exact projective 3-design for every $n\ge7$, for $n=6$ when $q\ge59$, and for $n=5$ when $q\ge8009$.\end{theorem}
+For $q=3,5,7,11$ every $n$ is covered by Theorem~\ref{main}. So one orbit suffices for every $d=2q$ and every $n\ge7$. This is the first infinite family of composite local dimensions with a particle threshold that does not grow with $d$. Theorem~\ref{alld} gives a threshold of order $\log q$ here.
 
 The idea is the plan of Section~\ref{everyd}: the two Schmidt-spectrum equations are separated from the others. Let $A=(\C^2)^{\otimes n}$, $B=(\C^q)^{\otimes n}$, $H=U(A)\times U(B)$ and $\rho=\tr_B|x\rangle\langle x|$. Since $\tau(2q)=4$, Lemma~\ref{cnt} gives $m_4=1$. Let $h_4$ be the invariant harmonic quartic and $h_6$ the harmonic part of $\tr\rho^3$, both normalized. These span the $H$-invariant harmonic forms of degree $4$ and $6$; call them class $S$. Let class $O$ be the remaining $m_O=m_4+m_6-2$ invariant harmonic forms, an orthonormal basis of sextics orthogonal to $h_6$.
 
@@ -187,7 +187,8 @@ $8$ & $q\ge11$ & exact & 0.778\\
 $7$ & $q\ge17$ & exact & 0.925\\
 $7$ & $q=11,13$ & exact, $M$ from Lemma~\ref{mq} & 0.927, 0.890\\
 $6$ & $q\ge131$ & exact & 0.940\\
-$6$ & $61\le q\le127$ & exact, $M$ from Lemma~\ref{mq} & 0.986\\\bottomrule
+$6$ & $59\le q\le127$ & exact, $M$ from Lemma~\ref{mq} & 0.992\\
+$5$ & $q\ge8009$ & exact & 0.968\\\bottomrule
 \end{tabular}\end{center}
 
 \section{What a proof for every \texorpdfstring{$d$}{d} still needs}\label{obs}
@@ -195,7 +196,7 @@ $6$ & $61\le q\le127$ & exact, $M$ from Lemma~\ref{mq} & 0.986\\\bottomrule
 
 \paragraph{Two or more particles.} Here $m\le B(d)\le5d^{3/2}$ \cite{Cyclic} is below $2d^2-2$ for $d\ge7$, so there is no such obstacle. Every composite $d$ is settled for $n\ge N(d)$ by Theorem~\ref{alld}, and for $n\ge28$ by \cite{Cyclic}. For any single $d$ the remaining $n$ are a finite computation. What is missing is an argument that is uniform in $d$ for small $n$.
 
-\paragraph{After $d=2q$.} Section~\ref{twoq} settles $d=2q$ for $n\ge7$. The same split should apply whenever the small charge-zero sectors come from a factor whose Clifford group is a unitary 3-design, which among primes only happens for $p=2$. For other $d$ the forms that see the small sectors are no longer functions of a Schmidt spectrum, and a new idea is needed. Small $n$ for $d=2q$, below $7$, also remains open.
+\paragraph{After $d=2q$.} Section~\ref{twoq} settles $d=2q$ for $n\ge7$. The same split should apply whenever the small charge-zero sectors come from a factor whose Clifford group is a unitary 3-design, which among primes only happens for $p=2$. For other $d$ the forms that see the small sectors are no longer functions of a Schmidt spectrum, and a new idea is needed. For $d=2q$, $n=4$ is out of reach of this method even for large $q$: the Schmidt block at $D_A=16$ is already too large, and $n\le6$ for small $q$ needs certificates.
 
 \begin{thebibliography}{9}\small
 \bibitem{Cyclic} FatManLean project, \emph{A uniform particle threshold for Clifford orbit 3-designs}, \href{https://github.com/FatManLean/cyclic-clifford-orbits}{github.com/FatManLean/cyclic-clifford-orbits}.
