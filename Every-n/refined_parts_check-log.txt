@@ -1,0 +1,7 @@
+tests of d = 12 are the products of the tests of 4 and 3: True
+same representatives: True
+n=2 class S6: sizes 6 and 6, shares agree: True
+n=2 class O6: sizes 6 and 6, shares agree: True
+n=9 class S6: sizes 6 and 6, shares agree: True
+n=9 class O6: sizes 6 and 6, shares agree: True
+ALL MATCH

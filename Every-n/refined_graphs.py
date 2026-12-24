@@ -59,6 +59,12 @@ def lam(L,t,a,deg,M=None,v=None,side=None,typ=None):
     if a==0 or a==deg: return Fr(1)
     if a%2: return L[t]['od']
     x=L[t]['ev']
+    if 'evr' in L[t] and M is not None:     # two edges on one side going to one vertex: only the sectors its class has
+        bb=a if a==2 else deg-a
+        if bb==2:
+            nb=[j for j in side if j!=v and M[v][j]]
+            if len(nb)==1: x=L[t]['evr'].get(typ[nb[0]],x)
+        return x
     if 'evo' in L[t] and M is not None:
         b=a if a==2 else deg-a
         if b==2:
@@ -101,7 +107,10 @@ def transfer(l,typ,L,copies):
         for i in range(b): r*=g-i
         return r
     leaves=[(l[i],typ[i]) for i in range(1,k+1)]
-    first=sorted(leaves,key=lambda x:(x[1][0]=='S',x))
+    old=all(t[0] in 'SO' for t in typ)
+    cev={}
+    for t in typ: cev[t[0]]=min(cev.get(t[0],L[t]['ev']),L[t]['ev'])
+    first=sorted(leaves,key=lambda x:(x[1][0]=='S',x)) if old else sorted(leaves,key=lambda x:(cev[x[1][0]],x))
     dist={l[0]-k:Fr(1)}
     for idx,(dg,t) in enumerate(first):
         nd={}; last=(copies==1 and idx==k-1)
@@ -123,7 +132,10 @@ def transfer(l,typ,L,copies):
             if rootin: return Fr(1) if g==0 else Fr(0)
             return Fr(factorial(g)) if g==r else Fr(0)
         if rootin:
-            tot=Fr(0); i=max(range(len(keys)),key=lambda i:(rem[i]>0,keys[i][1][0]=='O')); dg,t=keys[i]
+            tot=Fr(0)
+            if old: i=max(range(len(keys)),key=lambda i:(rem[i]>0,keys[i][1][0]=='O'))
+            else: i=max(range(len(keys)),key=lambda i:(rem[i]>0,-cev[keys[i][1][0]]))
+            dg,t=keys[i]
             nr=tuple(x-(j==i) for j,x in enumerate(rem)); lastv=nleft==1
             for b in range(min(g,dg-1)+1):
                 ng=g-b+dg-1-b

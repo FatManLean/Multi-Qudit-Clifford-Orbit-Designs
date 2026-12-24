@@ -26,8 +26,8 @@ b436f1bc90f4c4e7dfbaa79b3f0100f9f5370150b4c1c5fc5f11e5392d4895f7  ./Design-Stren
 97553494bca9b53801440ac7b3bd88c18a53c22072730b1e57d28e605e1083e5  ./Design-Strength/verify45-log.txt
 fcee9ffd157c3260a9dc0157ea90ef7f697bb290a6694f3eee3f7b35adc1c543  ./Design-Strength/verify45.py
 b1535c57ec5b80f2a732aebf93840b1b495de1ca3ae5746a648a48830a0e474b  ./Every-n/.gitignore
-8a892bd2cf42e90704ce580be6562f3541051719d70a12e65ad75f665387dde8  ./Every-n/Every-n.pdf
-7c83e7af7e060c339e57f4ce0f70a0afa6e28fd599bb7a139f4a56c2eb253f8a  ./Every-n/Every-n.tex
+310c8e44ed7aa9504e3adcd1c51f5f811ae6b9900419532ec5b79718a0ada369  ./Every-n/Every-n.pdf
+8c9b20257a9d8c565ea433bfb8751bc9bd127df767babf96115f9a7056ca69f9  ./Every-n/Every-n.tex
 a86eb2b69757f587eb1cc272e5e1fea4914dab4fd022c98b8fa1fbb60890fa7b  ./Every-n/audit/audit-log.txt
 36fc4a2189da85b90886e7fe6e65d58c96601f109e5676f8f157a8dd027325de  ./Every-n/audit/bound2.py
 4260789f3d01e03304ef505ccb68d38af1c8ccbf3b5a466b6dcf6b5a133ada27  ./Every-n/audit/ev.c
@@ -37,7 +37,7 @@ d6ecc8be988f7ae7fa588a3dcf638daefe0c652a36d640abf3f05a2c86be26d5  ./Every-n/audi
 ea8c62f64392ecf54bfc5921200bea719ee1d0e875e83b4d673e6e48ae477afe  ./Every-n/audit/tests2.py
 e2c188a5339ef9e9c376a5710229cdd6dcee83564b66924f7eb67c77d5acc3ff  ./Every-n/audit/variance2.py
 ce40a9403cc4017c5ab091e9ca28f533945448c8ccce082ff098cfa30cb148f9  ./Every-n/audit/wishart2.py
-d3701c39c6ab620162139818ec5f1ad62cd738b3a3663f755c6cabd529de071c  ./Every-n/blocks.json
+322b8b688fa15ced1f05bdb5d3c9054276b672c80377650d55b2eea06d34f723  ./Every-n/blocks.json
 80d86adfb7456653418a3332e710bc3bfef19eff0fe7a535a1d4c9cc80b55599  ./Every-n/crosscheck-log.txt
 a149321c1a57a537c4457094a792368389ea06d06c42f3e94c7d88ba6673cbc6  ./Every-n/crosscheck.py
 cca58ac87770ad19e8a6fef3a9623d53ecf5c50eefb5df4832c419a157ff18c7  ./Every-n/every_d-log.txt
@@ -56,7 +56,12 @@ edbe6a8a545bd71f1946360f9d360073e0df2dc671d3170bf2a27f04ac319f10  ./Every-n/noma
 61645300c09662da2bfc8828a59324e0e112e5684835a36171fac937310a6a28  ./Every-n/refined.py
 53a38a95dd732504a5641d4c1f90028a5bd33e9d2c03f6abf7cf556ff4e51380  ./Every-n/refined_check-log.txt
 c0484f8617396149e03a4b82ca574db19a0b3b2defeae7536c45c0bdcbf45181  ./Every-n/refined_check.py
-e0fb3d70f38db58d8364c073f5f27a840334d8127daf3b9a5e98aadafd2d9d5e  ./Every-n/refined_graphs.py
+f8af71def8bf77613f7c8648f5a6213a7cfe25a4ea83aa14cae5e447be08165c  ./Every-n/refined_classes-log.txt
+68e715c34a0c8b38ac6a14295fc9183602bfd2fac7399b636097a5ddddd74ad9  ./Every-n/refined_classes.py
+b6795aa14041b2edd3ed29feabfee644f1efce3a696c83b6f1812197a1d91045  ./Every-n/refined_graphs.py
+f705834cf0fe8273f876a660f545530a22a5bc32b6d719f8b0bb539c222e9071  ./Every-n/refined_parts.py
+aceaf0fe2b80006a8431d3fc402aee1b45103b61775137a16e33cbc6b6ac9124  ./Every-n/refined_parts_check-log.txt
+88f2ce0ee10b417d6d2fcf8b4b77475768eff7bb7871dbc045e07a3acfb4054e  ./Every-n/refined_parts_check.py
 51b6b3ae469fa3b5b661b58079800cc03f806616cec5e4ac616c8348227022ce  ./Every-n/refined_sectors.py
 6d5b66dcede62ca80440e35a6bebdecdc61310248ac8cd1971672299e0496487  ./Every-n/schmidt_exact.py
 929d63f2095622d0857cc0aea5ddfe3a9ed53eb88d675aaa4d0bc6194c0fb26d  ./Every-n/schmidt_mc-log.txt
@@ -84,7 +89,7 @@ a517cc8f4d6c271386084d6009f257e5cdcbf0de2bf10de64f7c560dbf5a3b1d  ./Every-n/sing
 3f5f47b31872bd2a2b9fb2b127e0213c1683291b7aebef12c9e4a00d1020c30c  ./Every-n/threshold.py
 af557216114bc9e0329697ce6c98f76d4268af53db2fc23f364c418d42e4ca5f  ./Every-n/two_q-log.txt
 2f65b28aedb0c0dd4de8dab6c3cb8bd49b7bd96c8899f20ff132e9f35be5309e  ./Every-n/two_q.py
-bd922edf9564418a512a16b068bd7bf1443c76d37d5aac80111c1a37cba9e9ca  ./Every-n/verify-log.txt
+77ef6e588cc923efd749c5f1b74298e63da67f4d099f5a870def5d45aa55d979  ./Every-n/verify-log.txt
 518743f1feff08f8d6c4a3b8ed122d71514a5397665bb82644aa3a246ae48a95  ./Every-n/verify.py
 b9a660d665c069c9d338a83710dcce7937f39ae620618d5ea2a6ba5761d8eaed  ./Every-n/verify_single.py
 cd7c7fb5c973bf1e5f5ad7bf1c604346fd10a6ac9677c6158e4dfbcfd9db2389  ./LICENSE
@@ -115,7 +120,9 @@ da12efd9b8427eb89cbcefc015874b21da58be815efb369be38b834b540250bb  ./Prime-Powers
 605fa378964666a2de33999cb812449113581957e8a5b89bdd9100af1b1f40b6  ./Prime-Powers/traces.py
 16992e69d89d9d0676aed94c611718afffc565d656944d585caa442233ecefac  ./Prime-Powers/uniform-log.txt
 f55db7fd751803c0a6b089f765c61c40b38a41750d0e5870742f40471374d2f8  ./Prime-Powers/uniform.py
-3449c2e038d160a3b9d37bddfbda2e98edff01fda750519b783bb6e9b569d40f  ./README.md
+ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
+ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
+ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
 31f6b5c98b1f09127d87be17f475e035a654094f7b50b2c4f1f75374dafa2c18  ./bases-log.txt
 d73e7452f099c3928aeccebf35a51372e5f3c8e18235b26204c5e366a8797f4d  ./brute-log.txt
 2aabe8fe7417c2d97ed263ba4f8ea389e5aafa73efca3fb183edcfbb50a7a678  ./brute.c
