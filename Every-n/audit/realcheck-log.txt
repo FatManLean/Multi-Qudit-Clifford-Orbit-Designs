@@ -1,0 +1,8 @@
+lower 2 S 0 O 1
+O top eigenvalues [0.1   0.1   0.1   0.025 0.025 0.025] predicted charge-0 values [0.1   0.025] charge-0 total share 0.6
+combo top eigenvalues [0.1   0.1   0.1   0.025 0.025 0.025] predicted charge-0 values [0.1   0.025] charge-0 total share 0.6
+lower 2 S 0 O 3
+O top eigenvalues [0.08889 0.08889 0.08889 0.00556 0.00556 0.00556] predicted charge-0 values [0.08889 0.00556 0.00556] charge-0 total share 0.6
+O top eigenvalues [0.02222 0.02222 0.02222 0.02222 0.02222 0.02222] predicted charge-0 values [0.02222 0.02222 0.00556] charge-0 total share 0.6
+O top eigenvalues [0.01667 0.01667 0.01667 0.01667 0.01667 0.01667] predicted charge-0 values [0.01667 0.00833 0.     ] charge-0 total share 0.6
+combo top eigenvalues [0.01649 0.01649 0.01649 0.01649 0.01649 0.01649] predicted charge-0 values [0.01649 0.00812 0.00404] charge-0 total share 0.6

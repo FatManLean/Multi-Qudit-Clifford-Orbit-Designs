@@ -25,8 +25,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 
 | Composite local dimension d | Number of particles n | One orbit is enough? |
 | --- | --- | --- |
-| 4, 6, 8, 9, 10, 14, 15, 21, 22, 25 | every n | **Yes** |
-| 12 | every n except 9, 10, 11 | **Yes**, the exceptions are open |
+| 4, 6, 8, 9, 10, 12, 14, 15, 21, 22, 25 | every n | **Yes** |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
 | every d = pq, p < q primes | every n ≥ 7; every n ≥ 6 if p ≥ 5, n ≥ 4 if p ≥ 13, n ≥ 3 if p ≥ 79 | **Yes** |
@@ -34,7 +33,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
-Together with the prime case, one orbit is enough for **every n in every local dimension up to 25 except 12, 16, 18, 20 and 24**. Whether it is enough for every d is open.
+Together with the prime case, one orbit is enough for **every n in every local dimension up to 25 except 16, 18, 20 and 24**. Whether it is enough for every d is open.
 
 For prime local dimension this improves the [four-orbit bound](https://github.com/FatManLean/four-clifford-orbits) to one orbit for n ≥ 2, and the threshold n ≥ 28 in [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) to n ≥ 2. Theorem 1 itself covers prime local dimension only.
 
@@ -124,6 +123,12 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
              "59 3 71 5/2 10" "61 3 71 5/2 10" "67 3 73 5/2 10" "71 3 79 3 10" "73 3 79 5/2 10"; do
         python3 -B pq.py uniform $a; done
 
+**Section 8 settles d = 12 for every n.** The earlier bounds assume that all of an equation's weight sits in the smallest sector. Section 8 computes the actual share exactly, for any number of particles, by a product formula over particles (about a third, not all of it). It also bounds each contraction graph separately, and combines the pieces in quadrature. For d = 12 this gives the missing cases n = 9, 10 and 11, so with the certificates for n ≤ 8 and the probabilistic argument from n = 12 on, d = 12 is settled for every n. At d = 15, n = 7 the same bound is 0.343 where Section 7 gives 0.882.
+
+    python3 -B refined.py 12 3 9  5/2 23/2      # each run about 2 minutes; also n = 10 and 11
+    python3 -B refined_check.py                 # product formula against brute force, needs SciPy
+    python3 -B audit/realcheck.py 4 4           # the weight factors on actual real tensors, needs NumPy
+
 **Second check of Section 7.** The folder [audit](Every-n/audit) repeats its steps with separately written code: the list of tests, the bound itself in more than 2000 cases, and the sizes and variances the proof relies on, measured directly in small cases. Everything agreed ([log](Every-n/audit/audit-log.txt)). This was also done by Claude, so it does not replace independent review.
 
     python3 -B audit/tests2.py
@@ -134,7 +139,7 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
 
 ## File integrity
 
-Run the following command from the repository root to check the other 81 files.
+Run the following command from the repository root to check the other 89 files.
 
     sha256sum -c SHA256SUMS
 
