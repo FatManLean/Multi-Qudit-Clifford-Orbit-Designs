@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numerical check of Lemma 9 (local dimension d = 2m, m odd).  Needs NumPy.   python3 -B reduction_check.py
+"""Numerical check of Lemma 12 (local dimension d = 2m, m odd).  Needs NumPy.   python3 -B reduction_check.py
 
 1. The identity  Tr[(pi^+ (x) Y)(|Psi><Psi|)^{(x)3}] = Tr[Y pi rho^{(x)3}],  rho = Tr_A |Psi><Psi|, for random Psi, Y and all pi.
 2. For the certified d = 6, n = 2 state of blocks.json: with C^6 = C^2 (x) C^3 by the Chinese remainder theorem, every

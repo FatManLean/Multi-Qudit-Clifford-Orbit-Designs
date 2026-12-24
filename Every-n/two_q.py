@@ -6,7 +6,7 @@ r_S = kS sqrt(2); the m_O other equations form the other with radius r_O = kO sq
 
   python3 -B two_q.py uniform n q0 kO kS     every prime q >= q0, with M = (2q + 1)/3 (count of Section 6)
   python3 -B two_q.py single  n q  kO kS     one prime q, with M = (diagonal S3 orbits on T(q)) - 3
-  python3 -B two_q.py crude   n q0 kO kS     every q >= q0 and every larger n, Schmidt blocks by Lemma 8 only, M = (2q + 1)/3
+  python3 -B two_q.py crude   n q0 kO kS     every q >= q0 and every larger n, Schmidt blocks by Lemma 9 only, M = (2q + 1)/3
 """
 import sys, itertools, time
 from fractions import Fraction as Q
@@ -30,7 +30,7 @@ def schmidt_exact(n,x=None,x0=None):
         if k>=2: U[k][1]+=w*ratio(SS.pmul_(M,M),D)
     return U
 def Ebound(n,q,M,kO,kS,US=None,uniform=False):
-    """upper bound for E'.  US: exact Schmidt-only bounds, or None for the crude Lemma 8 bound.
+    """upper bound for E'.  US: exact Schmidt-only bounds, or None for the crude Lemma 9 bound.
     In uniform mode also asserts that every other term decreases in q: it is C M^A eps^(2B) with M = (2q+1)/3, where M/q
     decreases and eps^2 = 1/(2D) is a constant times q^(-n), so A <= B n suffices."""
     D=(2*q)**n; e2=Q(1,min(2*D,q**(2*n)-1)); s2=Q(1,4**n-1)

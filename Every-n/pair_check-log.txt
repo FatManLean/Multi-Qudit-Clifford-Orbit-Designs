@@ -1,0 +1,19 @@
+1. two-pair shares
+   d=4: 8 operators, largest difference 2.1e-14
+   d=6: 10 operators, largest difference 1.3e-15
+   d=8: 14 operators, largest difference 4.3e-14
+2. counts of matchings
+   (6, 6) all matchings True , split into two copies True
+   (4, 6) all matchings True , split into two copies True
+   (6, 6, 6) all matchings True , split into two copies True
+   (6, 4, 6) all matchings True , split into two copies True
+   (4, 4, 6, 6) all matchings True , split into two copies True
+   (6, 6, 6, 6, 6) split into two copies True
+   (6, 6, 6, 6, 6, 6) split into two copies True
+   (6, 6, 6, 6, 6, 6, 6) split into two copies True
+3. exact contractions, d=4, n=1
+   47 graphs, largest ratio exact/bound 1.000000, attained by 10 graphs
+4. variances for n=2 (blocks result;input), sampled values from audit/audit-log.txt
+   d=10: A;A sampled 1.9762 bound 21.98, A;B sampled 0.0678 bound 27.54, B;A sampled 0.1019 bound 29.80, B;B sampled 1.0676 bound 51.86
+   d=15: A;A sampled 1.8044 bound 42.24, A;B sampled 0.0905 bound 46.41, B;A sampled 0.1169 bound 48.29, B;B sampled 0.7454 bound 70.14
+ALL OK

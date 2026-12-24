@@ -1,4 +1,4 @@
-"""Numerical check of Lemma 10 at d = 6, n = 1 (C^6 = C^2 (x) C^3).  Invariant operators on three copies, compressed to the
+"""Numerical check of Lemma 13 at d = 6, n = 1 (C^6 = C^2 (x) C^3).  Invariant operators on three copies, compressed to the
 symmetric cube, are split into the span of the U(2) x U(3)-invariant ones and its orthogonal complement.  For each, measure the
 part of the (ket 1, bra 1) flattening in the order-2 sector  span{P (x) 1 : P = X, Y, Z}."""
 import itertools, numpy as np

@@ -96,4 +96,8 @@ PASS d=18 n=4 equations=16 move/rho=1.1e-03 defect=2.8e-09 variation=9.2e-03
 PASS d=18 n=5 equations=16 move/rho=3.8e-04 defect=4.5e-06 variation=1.1e-02
 PASS d=20 n=3 equations=17 move/rho=2.7e-04 defect=5.5e-08 variation=1.0e-02
 PASS d=20 n=4 equations=17 move/rho=8.0e-04 defect=1.4e-06 variation=8.7e-03
-ALL PASS 98/98
+PASS d=20 n=5 equations=17 move/rho=3.7e-02 defect=2.1e-09 variation=1.5e-02
+PASS d=24 n=3 equations=36 move/rho=1.4e-03 defect=7.7e-10 variation=1.4e-02
+PASS d=24 n=4 equations=36 move/rho=2.0e-04 defect=5.6e-10 variation=8.6e-03
+PASS d=24 n=5 equations=36 move/rho=1.3e-04 defect=2.1e-08 variation=1.3e-02
+ALL PASS 102/102
