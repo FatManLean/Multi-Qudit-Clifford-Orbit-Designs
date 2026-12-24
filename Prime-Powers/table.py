@@ -34,7 +34,7 @@ def optimize(C,D):
     return val,cur
 def layout2(d,n,c):
     S=sorted([s for s in c if s>1],key=lambda s:N(s,n)); q4=(len(c)+1)//2-1; ch=Rch(d,n); L=[]; used=0
-    for s in S: a=1 if used<q4 else 0; used+=a; L.append((a,c[s]-1,1/min(N(s,n),ch)))
+    for s in S: L.append((1,c[s]-1,1/min(N(s,n),ch)))     # at most one quartic in each class (Lemma 7)
     return L
 def run(d,safe=False,lo=2,hi=30,maxcl=3):
     c=cs(d,safe)

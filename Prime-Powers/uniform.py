@@ -24,7 +24,7 @@ def safe_poly(k):
             t[j]+=k-i
             for e in range(k+2-b): c[e+b]+=t[e]
         return c
-    tot=[a-b for a,b in zip(gp(k),gp(0))]; tot[0]-=k; tot[0]+=(k+2)//2-1
+    tot=[a-b for a,b in zip(gp(k),gp(0))]; tot[0]-=k; tot[0]+=k            # c(s)-1 sextics and at most one quartic in each of the k classes
     return tot
 def one_block_maj(k,n,P):
     co=safe_poly(k); A=sum(max(c,0)*Q(P)**(e-k) for e,c in enumerate(co))
