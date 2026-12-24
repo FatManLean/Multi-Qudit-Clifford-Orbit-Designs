@@ -1,0 +1,4 @@
+d=12 n=1: 30 operators, sectors [2, 3, 4, 6, 12]; largest relative difference brute force vs formula 1.3e-15
+d=4 n=2: 8 operators, sectors [2, 4]; largest relative difference brute force vs formula 1.6e-15
+d=2 n=3: 2 operators, sectors [2]; largest relative difference brute force vs formula 1.4e-15
+MATCH
