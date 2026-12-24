@@ -26,6 +26,10 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | Composite local dimension d | Number of particles n | One orbit is enough? |
 | --- | --- | --- |
 | 4, 6, 8, 9, 10, 12, 14, 15, 21, 22, 25 | every n | **Yes** |
+| 16 | every n except 9, 10 ([Prime-Powers](#prime-power-local-dimensions)) | **Yes**, the exceptions are open |
+| 18 | every n except 6, 7 | **Yes**, the exceptions are open |
+| 20 | every n except 5, 6, 7 | **Yes**, the exceptions are open |
+| 24 | n ≤ 2 and n ≥ 9 | **Yes**, n = 3 to 8 are open |
 | every composite d up to 57 | n = 1 | **Yes** |
 | every composite d up to 40, and 46, 51 | n = 2 | **Yes** |
 | every d = pq, p < q primes | every n ≥ 7; every n ≥ 6 if p ≥ 5, n ≥ 4 if p ≥ 13, n ≥ 3 if p ≥ 79 | **Yes** |
@@ -33,9 +37,6 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
 | every composite d ≤ 100 | n ≥ 12 or less ([Prime-Powers](#prime-power-local-dimensions)) | **Yes** |
 | d = p^k, every prime p, 2 ≤ k ≤ 9 | n ≥ 13 ([Prime-Powers](#prime-power-local-dimensions)) | **Yes** |
-| 16 | every n except 9, 10 | **Yes**, the exceptions are open |
-| 18 | every n except 6, 7, 8, 9 | **Yes**, the exceptions are open |
-| 20, 24 | n ≤ 2, and n ≥ 11 (20) or n ≥ 12 (24) | **Yes**, the rest is open |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
 Together with the prime case, one orbit is enough for **every n in every local dimension up to 25 except 16, 18, 20 and 24**. Whether it is enough for every d is open.
@@ -134,6 +135,11 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
     python3 -B refined_check.py                 # product formula against brute force, needs SciPy
     python3 -B audit/realcheck.py 4 4           # the weight factors on actual real tensors, needs NumPy
 
+**Section 9 extends this to d = 18, 20 and 24.** Two changes: the sector shares are computed separately over the coprime factors of d and multiplied, about 600 times faster, and the classes of equations are defined by exact kernels (the equations with no weight in the order-2 sector, and the rest), which the program checks directly instead of relying on a lemma. At d = 24 the class that sees the smallest sector drops from 22 equations to 8. This covers 8 ≤ n ≤ 11 for d = 18 and 20 and 9 ≤ n ≤ 13 for d = 24, where the threshold of Section 3 took over at 12 and 14 ([Prime-Powers](#prime-power-local-dimensions) lowers it to 10, 11 and 12). New certificates cover d = 18 at n = 3, 4, 5 and d = 20 at n = 3, 4. The open cases are d = 18 at n = 6, 7, d = 20 at n = 5, 6, 7 and d = 24 at n = 3 to 8: the certificate search stalls there (Section 10).
+
+    python3 -B refined_classes.py 2 9 "[[2]]" 8 7/2 7     # d = 18 = 2 * 9, n = 8; all runs in refined_classes-log.txt
+    python3 -B refined_parts_check.py                     # against refined_sectors.py at d = 12
+
 **Second check of Section 7.** The folder [audit](Every-n/audit) repeats its steps with separately written code: the list of tests, the bound itself in more than 2000 cases, and the sizes and variances the proof relies on, measured directly in small cases. Everything agreed ([log](Every-n/audit/audit-log.txt)). This was also done by Claude, so it does not replace independent review.
 
     python3 -B audit/tests2.py
@@ -157,7 +163,7 @@ The bound in Every-n charged every equation with the smallest invariant space of
 | every composite d ≤ 100 | every n ≥ n₁(d), and n₁(d) ≤ 12 (Table 1 of the paper; Every-n gave up to 21) |
 | 16, 18, 20, 24 | n ≥ 11, 10, 11, 12 (Every-n: 12, 12, 12, 14) |
 
-New exact certificates, found by continuation in the number of particles: d = 16 for 3 ≤ n ≤ 8, d = 18 for 3 ≤ n ≤ 5, and d = 12 for n = 10 (an independent check of Section 8 of Every-n, which settles d = 12). So d = 16 is open only for n = 9, 10 and d = 18 only for 6 ≤ n ≤ 9. At d = 16 continuation towards n = 9 and n = 10 has so far run into folds.
+New exact certificates, found by continuation in the number of particles: d = 16 for 3 ≤ n ≤ 8, d = 18 for 3 ≤ n ≤ 5, and d = 12 for n = 10 (an independent check of Section 8 of Every-n, which settles d = 12). So d = 16 is open only for n = 9, 10. For d = 18 this leaves 6 ≤ n ≤ 9, and Section 9 of Every-n narrows it to n = 6, 7. At d = 16 continuation towards n = 9 and n = 10 has so far run into folds.
 
 Run these from the `Prime-Powers` folder. They need the `Every-n` folder next to it.
 
@@ -199,7 +205,7 @@ The derivations in Lemmas 13 and 14 (qutrits) are sketched in the paper and chec
 
 ## File integrity
 
-Run the following command from the repository root to check the other 134 files.
+Run the following command from the repository root to check the other 141 files.
 
     sha256sum -c SHA256SUMS
 

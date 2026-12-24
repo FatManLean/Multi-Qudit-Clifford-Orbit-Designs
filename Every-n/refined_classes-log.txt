@@ -1,0 +1,14 @@
+d=18 n=8 levels=[[2]] classes A6 2 A4 1 B6 12 B4 1 radii A=7/2 B=7: E'' <= 0.6750  < 1
+d=18 n=9 levels=[[2]] classes A6 2 A4 1 B6 12 B4 1 radii A=6 B=14: E'' <= 0.3851  < 1
+d=18 n=10 levels=[[2]] classes A6 2 A4 1 B6 12 B4 1 radii A=10 B=28: E'' <= 0.2347  < 1
+d=18 n=11 levels=[[2]] classes A6 2 A4 1 B6 12 B4 1 radii A=14 B=40: E'' <= 0.1493  < 1
+d=20 n=8 levels=[[2]] classes A6 4 A4 1 B6 11 B4 1 radii A=2 B=10: E'' <= 0.9950  < 1
+d=20 n=9 levels=[[2]] classes A6 4 A4 1 B6 11 B4 1 radii A=4 B=24: E'' <= 0.5559  < 1
+d=20 n=10 levels=[[2]] classes A6 4 A4 1 B6 11 B4 1 radii A=6 B=48: E'' <= 0.3228  < 1
+d=20 n=11 levels=[[2]] classes A6 4 A4 1 B6 11 B4 1 radii A=10 B=64: E'' <= 0.1955  < 1
+d=24 n=9 levels=[[2]] classes A6 7 A4 1 B6 26 B4 2 radii A=9/4 B=7: E'' <= 0.9271  < 1
+d=24 n=10 levels=[[2]] classes A6 7 A4 1 B6 26 B4 2 radii A=4 B=14: E'' <= 0.5075  < 1
+d=24 n=11 levels=[[2]] classes A6 7 A4 1 B6 26 B4 2 radii A=7 B=28: E'' <= 0.2880  < 1
+d=24 n=12 levels=[[2]] classes A6 7 A4 1 B6 26 B4 2 radii A=12 B=48: E'' <= 0.1698  < 1
+d=24 n=13 levels=[[2]] classes A6 7 A4 1 B6 26 B4 2 radii A=20 B=64: E'' <= 0.1050  < 1
+d=12 n=9 levels=[[2]] classes A6 4 A4 1 B6 8 B4 1 radii A=7/2 B=10: E'' <= 0.5854  < 1
