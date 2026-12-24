@@ -1,0 +1,7 @@
+p=3 n=1 t=4 group/phases=216 relative deviation from Haar, s=1..5: 8.9e-16 1.6e-15 2.4e-15 2.9e-15 4.5e-03
+p=3 n=1 t=5 group/phases=216 relative deviation from Haar, s=1..6: 8.9e-16 1.8e-15 2.7e-15 3.3e-15 4.2e-15 1.8e-03
+p=5 n=1 t=4 group/phases=3000 relative deviation from Haar, s=1..5: -3.3e-16 -6.7e-16 -8.9e-16 -1.2e-15 2.1e-04
+p=3 n=2 t=4 group/phases=4199040 relative deviation from Haar, s=1..5: 4.4e-16 8.9e-16 1.3e-15 2.0e-15 7.0e-04
+p=7 n=1 t=4 group/phases=16464 relative deviation from Haar, s=1..5: 4.7e-15 9.3e-15 1.4e-14 1.8e-14 3.5e-03
+p=3 n=2 t=5 group/phases=4199040 relative deviation from Haar, s=1..6: 2.2e-16 4.4e-16 8.9e-16 8.9e-16 8.9e-16 1.8e-04
+p=5 n=1 t=5 group/phases=3000 relative deviation from Haar, s=1..6: 2.2e-16 2.2e-16 6.7e-16 8.9e-16 1.6e-15 1.8e-03

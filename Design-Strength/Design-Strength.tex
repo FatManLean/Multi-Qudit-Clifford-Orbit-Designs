@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\EE}{\mathbb E}\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\cW}{\mathcal W}\newcommand{\re}{\operatorname{Re}}
+\title{Exact 4-designs from Clifford orbits:\\ how strong can one orbit be?}
+\author{FatManLean project}\date{Research draft, 23 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted where stated.\\ Independent review is pending. No priority is claimed.\end{center}
+\begin{abstract}\noindent
+Let $G$ be the Clifford group of $n$ particles of local dimension $d$. We ask for which $t$ a single $G$-orbit of pure states can be an exact projective $t$-design. An old theorem of Bannai on group orbits gives an obstruction. It rules out $t=4$ for composite $d$, $t=6$ for odd prime $d$ and $t=8$ for $d=2$, for every $n$. We prove that nothing else stands in the way when $n$ is large: one orbit reaches $t=3$, $5$ and $7$ respectively. So for large $n$ one Clifford orbit can be an exact 4-design if and only if $d$ is prime. In general the least number of Clifford orbits in a weighted exact 4-design is $\lceil\tau(d)/2\rceil$, where $\tau(d)$ is the number of divisors of $d$. For odd primes we give explicit thresholds: $n\ge16$ for 4-designs and $n\ge25$ for 5-designs, uniformly in $d$. For qutrits one orbit is an exact 4-design for every $n\ge1$. Exact certificates give single-orbit 5-designs for one and two qutrits and for one ququint. We also give an exact weighted 3-design with about $D^4/4$ states in every dimension $D$.
+\end{abstract}
+
+\section{Results}
+Let $D=d^n$, and let $G$ be the Clifford group of $\Z_d^n$ with all phases. The labels transform under $\Sp(2n,\Z_d)$. A finite set of unit vectors with weights is an exact projective $t$-design if its average of $(|x\rangle\langle x|)^{\otimes t}$ is the Haar average. Let $I_s(d,n)$ be the dimension of the space of $G$-invariant polynomials of bidegree $(s,s)$ on $\C^D$. So $I_s=1$ if and only if every $G$-orbit is a projective $s$-design. Let
+\[ r(d)=1\ (d\text{ composite}),\qquad r(d)=2\ (d\text{ an odd prime}),\qquad r(2)=3. \]
+It is known that $I_s=1$ for $s\le r(d)$ \cite{Zhu,Webb,GNW}.
+
+\begin{theorem}[Obstruction]\label{obs} Let $d\ge2$, $n\ge1$. If $N$ Clifford orbits, with some positive weights, form an exact projective $2s$-design, then $N\ge I_s(d,n)$. In particular one orbit is never a $(2r(d)+2)$-design: never a $4$-design for composite $d$, never a $6$-design for odd prime $d$, never an $8$-design for $d=2$.
+\end{theorem}
+\begin{theorem}[Existence]\label{ex} For every $d\ge2$ there is $N(d)$ such that for all $n\ge N(d)$:
+(a) one Clifford orbit is an exact projective $(2r(d)+1)$-design;
+(b) if $d\ge3$, then $I_{r(d)+1}$ Clifford orbits with equal weights form an exact projective $(2r(d)+3)$-design.
+\end{theorem}
+By Theorem~\ref{obs} both statements are optimal. The numbers in (b) are, for $n\ge2$,
+\[ I_2=\Bigl\lceil\frac{\tau(d)}2\Bigr\rceil\ (d\text{ composite}),\qquad I_3=\frac{p+9+2\chi}6\ (d=p\ge5\text{ prime}),\qquad I_3=2\ (d=3), \]
+where $\chi=1$ if $p\equiv1\pmod3$ and $\chi=-1$ otherwise \cite[Lemmas 8, 15 and 16]{Every}.
+\begin{corollary}\label{four} For every $d\ge2$ and all large $n$, the least number of Clifford orbits that support a weighted exact projective $4$-design is $\lceil\tau(d)/2\rceil$. The same number is needed and suffices for a $5$-design. It is $1$ exactly when $d$ is prime.
+\end{corollary}
+\begin{center}\small\begin{tabular}{lccc}\toprule
+local dimension $d$ & strongest single orbit & next two levels & orbits needed there\\\midrule
+composite & $t=3$ & $t=4,5$ & $\lceil\tau(d)/2\rceil$\\
+odd prime $p$ & $t=5$ & $t=6,7$ & $(p+9+2\chi)/6$, or $2$ for $p=3$\\
+$2$ & $t=7$ & $t=8,9$ & at least $2$\\\bottomrule
+\end{tabular}\end{center}
+\begin{theorem}[Thresholds]\label{thr} Let $d$ be an odd prime. One Clifford orbit is an exact $4$-design for every $n\ge16$ and an exact $5$-design for every $n\ge25$. For $4$-designs $n\ge12,11,9,9$ is enough at $d=5,7,11,13$. For $5$-designs $n\ge24,18$ is enough at $d=3,5$.
+\end{theorem}
+\begin{theorem}[Qutrits]\label{qut} For every $n\ge1$ some state of $n$ qutrits has a Clifford orbit that is an exact projective $4$-design.\end{theorem}
+\begin{theorem}[Certificates]\label{cert} One Clifford orbit is an exact $5$-design for one qutrit, two qutrits and one ququint, and an exact $4$-design for two ququints and for one particle with $d=7$.\end{theorem}
+
+\paragraph{What was known.} The Clifford group is not a unitary 4-design, and stabilizer states are not a projective 4-design. This does not exclude special orbits. For qubits, Zhu, Kueng, Grassl and Gross \cite{ZKGG} showed that an orbit is a 4-design if and only if one quartic sum of Pauli expectation values has its Haar value, and constructed such orbits. Bannai \cite{Bannai} proved that if one orbit of a finite group is a spherical $t$-design then every orbit is a $\lfloor t/2\rfloor$-design. Theorem~\ref{obs} for $N=1$ is the projective form of this. Gross, Nezami and Walter \cite{GNW} obtained weighted $t$-designs from a number of Clifford orbits that does not depend on $n$. Zhu, Mao and Yi \cite{ZMY} treat $t=3$ for odd primes. We did not find the statements above for $t\ge4$ and $d\ge3$ in a short literature search.
+
+\section{The obstruction}
+\begin{proof}[Proof of Theorem~\ref{obs}] Let $x_1,\dots,x_N$ be representatives with weights $w_i>0$, $\sum w_i=1$. Let $f$ be a $G$-invariant polynomial of bidegree $(s,s)$ with $f(x_i)=0$ for all $i$. Then $|f|^2$ is invariant of bidegree $(2s,2s)$, so its Haar average is $\sum_iw_i|f(x_i)|^2=0$ and $f=0$. Hence evaluation at the $x_i$ is injective on a space of dimension $I_s$.
+
+For the last statement we need $I_{r+1}\ge2$, that is, a nonconstant invariant on the unit sphere, for every $n\ge1$. Write $F(v)=\langle x|W_v|x\rangle$ for the Weyl operators.
+
+\emph{$d$ composite.} Let $1<e<d$, $e\mid d$, and $f(x)=\sum_{v\in e\Z_d^{2n}}|F(v)|^2$. With $m=(d/e)^n$ we have $f(|0\rangle)=m$, while the Haar average is $1+(m^2-1)/(D+1)$, which is smaller because $m<D$.
+
+\emph{$d$ an odd prime.} Let $f(x)=\sum_vF(v)^2F(-2v)$. Then $f(|0\rangle)=D$ and the Haar average is $3D/(D+2)$.
+
+\emph{$d=2$.} Let $f(x)=\sum_vF(v)^4$. Then $f(|0\rangle)=D$ and the Haar average is $4D/(D+3)$.
+\end{proof}
+
+\section{Existence for large \texorpdfstring{$n$}{n}}
+The method is that of \cite[Theorem 10]{Every}: a random Gaussian vector nearly satisfies all equations, and a small correction makes them exact. Two points are new. Invariant subspaces of the tensor sectors that are too small must be excluded, and products of invariants must be separated.
+
+\paragraph{Set-up.} Put $t_0=2r+1$ in case (a) and $t_0=2r+3$ in case (b), $r=r(d)$. Identify $\C^D$ with $\R^{2D}$. Let $H_l$ be the space of $G$-invariant harmonic forms of degree $l$. Only even $l$ occur, because $G$ contains the phases. Orbits with representatives $x_i$ and equal weights form a $t_0$-design if and only if $\sum_ih(x_i)=0$ for all $h\in H_l$, $2\le l\le2t_0$. By the definition of $r$, $H_l=0$ for $2\le l\le2r$. The dimensions of the $H_l$, $l\le2t_0$, are bounded independently of $n$: any $k$ vectors of $\Z_d^{2n}$ can be moved by $\Sp(2n,\Z_d)$ into the first $k$ coordinate planes, so the number of orbits on $k$-tuples is at most $d^{2k^2}$.
+
+\begin{lemma}\label{dim} Let $n\ge3$, let $p$ be the least prime factor of $d$, and let $\cW$ be an irreducible $G$-subspace of $(\C^D)^{\otimes b}\otimes(\overline{\C^D})^{\otimes c}$. For an integral symmetric matrix $S$ let $u_S|x\rangle=e(\tfrac12x^TSx)|x\rangle$, where $e(\tfrac12y)=e^{\pi iy/d}$ for even $d$ and $e^{\pi i(d+1)y/d}$ for odd $d$. Then either $\dim\cW\ge p^{n-1}-1$, or $\dim\cW=1$, every $u_S$ acts trivially on $\cW$, and $G$ is generated by phases and elements that act trivially on $\cW$.\end{lemma}
+\begin{proof} Let $A$ be the group of the operators $|x\rangle\mapsto|x+e_1(w\cdot x)\rangle$ with $w\in\Z_d^n$, $w_1=0$. It is isomorphic to $\Z_d^{n-1}$, and $GL_{n-1}(\Z_d)\subset G$ normalizes it. If a character of $A$ of exact order $m>1$ occurs in $\cW$, then all characters of order $m$ occur, and there are at least $p^{n-1}-1$. Otherwise $A$ acts trivially, and so does the normal subgroup $M$ of $G$ generated by $A$. If $g$ is a transvection, then $gW_{(a,b)}g^{-1}=W_{(ga,g^{-T}b)}$ for $W_{(a,b)}|x\rangle=\omega^{b\cdot x}|x+a\rangle$, without a phase. So $M$ contains $W_{gv}W_v^{-1}$, hence every Weyl operator up to a phase. Also $gu_Sg^{-1}u_S^{-1}=u_{S'-S}$ with $S'=g^{-T}Sg^{-1}$. With $g^{-T}=1+E_{12}$ the choice $S=E_{23}+E_{32}$ gives $S'-S=E_{13}+E_{31}$ and $S=E_{22}$ gives $E_{11}+E_{12}+E_{21}$. After permuting coordinates, $M$ contains all $u_S$. Since $M$ is normal it also contains the Fourier conjugates of the $u_S$. On each particle the matrices $\binom{1\ s}{0\ 1}$ and $\binom{1\ 0}{s\ 1}$ generate $SL_2(\Z_d)$, because they generate $SL_2(\Z)$, which maps onto $SL_2(\Z_d)$. So $M$, the Weyl operators and the phases contain the single-particle Clifford groups, and with the operators $|x\rangle\mapsto|gx\rangle$, $g\in SL_n(\Z_d)$, which lie in $M$ as products of transvections, they generate $G$. So $G$ acts on $\cW$ by scalars and $\dim\cW=1$.\end{proof}
+
+\begin{lemma}\label{line} Let $b+c\le t_0$, $b\ne c$, excluding case (b) for $d=2$. For $n$ large the space $(\C^D)^{\otimes b}\otimes(\overline{\C^D})^{\otimes c}$ contains no one-dimensional $G$-subspace.\end{lemma}
+\begin{proof} Let $a=b+c$ and let $f$ span such a subspace, written as a function of an $n\times a$ matrix over $\Z_d$. Two Weyl operators commute on it, so $d\mid b-c$. By Lemma~\ref{dim} the $u_S$ fix $f$. So $f$ is supported on matrices whose rows span a submodule $N\subset\Z_d^a$ on which $q(y)=\sum_{i\le b}y_i^2-\sum_{i>b}y_i^2$ and its polar form vanish, modulo $2d$ for even $d$ and $d$ for odd $d$. Then $N\subset N^\perp$ and $|N|^2\le d^a$.
+
+Suppose $|N|^2=d^a$. Then $\sum_{y\in\Z_d^a}e(\frac12q(y))=d^{a/2}$, by summing over cosets of $N$. The sum is also $g^b\bar g^c$ with $g=\sum_{y\in\Z_d}e(\frac12y^2)=\sqrt d\,\zeta$, where $\zeta=e^{\pi i/4}$ for even $d$ and $\zeta^4=1$ for odd $d$. So $\zeta^{b-c}=1$. For even $d$ this means $8\mid b-c$. With $d\mid b-c$ and $0<|b-c|\le t_0$ this leaves nothing: for $d=2$, $|b-c|\le7$, and for composite $d$, $|b-c|\le5$ forces $d=4=|b-c|$. For an odd prime $p\le t_0\le7$ and odd $a$, $p^a$ is not a square. The only case with even $a$ is $p=3$, $|b-c|=6$, where $\zeta=-i$ and $\zeta^6=-1$.
+
+So $|N|^2<d^a$ for all $N$, hence $|N|\le\theta d^{a/2}$ with a constant $\theta<1$ that depends only on $d$ and $a$, and the support of $f$ has at most $C\theta^nd^{na/2}$ points, $C$ the number of submodules of $\Z_d^a$. The Fourier transform on all particles is in $G$ and multiplies $f$ by a phase. A nonzero function on a finite abelian group $\Gamma$ satisfies $|\mathrm{supp}f||\mathrm{supp}\hat f|\ge|\Gamma|=d^{na}$. This is a contradiction when $\theta^{-n}>C$.\end{proof}
+
+\paragraph{Primitive forms.} In case (a) put $P_l=H_l$. In case (b) let $K=\dim H_{2r+2}=I_{r+1}-1$. For $l\in\{4r+4,4r+6\}$ let $P_l$ be the set of $T\in H_l$ whose contraction with every $h\in H_{2r+2}$ on $2r+2$ slots vanishes, and $P_l=H_l$ for the other $l$. (We identify a form with its symmetric tensor.) The contraction $T[h]$ is an invariant harmonic form of degree $l-2r-2$. So for $l\ne4r+4,4r+6$ with $l>2r+2$ it vanishes automatically. The orthogonal complement of $P_l$ in $H_l$ is spanned by the top harmonic components of the products $hh'$, $h\in H_{2r+2}$, $h'\in H_{l-2r-2}$.
+
+\begin{lemma}\label{sep} Let $T\in P_l$, $l\le2t_0$, and let $S$ be an invariant tensor with $e\le t_0$ slots, $e<l$, $e\geq 1$. Then the contraction of $T$ with $S$ vanishes. For $n$ large and $1\le a\le l/2$ the map defined by $T$ from $a$ slots to the other $l-a$ slots has norm at most $(p^{n-1}-1)^{-1/2}\|T\|_F$.\end{lemma}
+\begin{proof} $T$ is symmetric, so $S$ may be replaced by its symmetrization, an invariant form of degree $e\le t_0\le2r+3$. So $e$ is even and this form is a combination of $|x|^e$ and, in case (b) with $e=2r+2$, an element of $H_{2r+2}$. The first contracts to zero because $T$ is harmonic, the second because $T\in P_l$. For the second claim let $\lambda>0$ be the largest eigenvalue of $KK^T$, where $K$ is the map viewed as ending in the $a$ slots. Its eigenspace is $G$-invariant. Complexify and take an irreducible constituent $\cW$. It lies in one sector $(b,c)$, $b+c=a\le t_0$. If $\dim\cW=1$, then $b=c$ by Lemma~\ref{line}, phases act trivially, and Lemma~\ref{dim} shows that $\cW$ consists of invariant tensors. Their contraction with $T$ is zero, a contradiction. So $\|T\|_F^2\ge\lambda\dim\cW\ge\lambda(p^{n-1}-1)$.\end{proof}
+
+\begin{proposition}\label{target} Let $F_1,\dots,F_m$ be a basis of $\bigoplus_lP_l$, orthogonal and with $\EE F_i(g)^2=1$ for a standard Gaussian vector $g\in\R^{2D}$. Let $c_l$ be the root mean square on the unit sphere of the $F_i$ of degree $l$. Let $y\in\R^m$ be fixed, zero outside degree $2r+2$. For $n$ large there is a unit vector $x$ with $F_i(x)=c_{l_i}y_i$ for all $i$.\end{proposition}
+\begin{proof} Let $V_i=T_i[g^{l_i-1},\cdot]$ and $Vz=\sum z_iV_i$. Then $F(g+Vz)=F(g)+\sum_{k\ge1}A_k[z,\dots,z]$ and $\EE A_1=I$, as in \cite[Theorem 10]{Every}. By Wick's rule the moments of the entries of the $A_k$ are finite sums of contractions of connected graphs whose vertices are the $T_i$. A pair inside a vertex gives zero. Suppose that removing a vertex $v$ disconnects the graph. All degrees are even, so each part is joined to $v$ by an even number of edges, and some part by at most $l_v/2\le t_0$. Its contraction is an invariant tensor, so by Lemma~\ref{sep} the graph contributes zero. If no vertex disconnects the graph, order the vertices so that each inner one has an earlier and a later neighbor. Apply the tensors in this order. Lemma~\ref{sep} gives a factor $(p^{n-1}-1)^{-1/2}$ for each inner vertex. The variance of an entry of $A_k$ involves graphs with $2k+2$ vertices, the mean graphs with $k+1$. Since $m$ and the number of graphs are bounded,
+\[ \EE\sup_{\|z\|\le R}\|F(g+Vz)-F(g)-z\|\to0\qquad(n\to\infty) \]
+for every fixed $R$. Next, $|g+Vz|^2=|g|^2+2z\cdot F(g)+|Vz|^2$ with $\EE\langle V_i,V_j\rangle=\delta_{ij}/l_i$, and $c_l=(\EE|g|^{2l})^{-1/2}$. So $s(z)=c_{2r+2}|g+Vz|^{2r+2}$ tends to $1$ in probability, uniformly on $\|z\|\le R$. Let $R=\frac32\sqrt m+\|y\|+1$ and $\Phi(z)=z-F(g+Vz)+s(z)y$. Since $\Pr(\|F(g)\|\ge\frac32\sqrt m)\le\frac49$, for large $n$ there is a $g$ for which $\Phi$ maps the ball $\|z\|\le R$ into itself and $g+Vz\ne0$ on it. At a fixed point $F(g+Vz)=s(z)y$. Normalize $g+Vz$.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{ex}] (a) Use Proposition~\ref{target} with $y=0$. (b) Let $v_0,\dots,v_K\in\R^K$ be the vertices of a regular simplex with $\sum_iv_i=0$ and $\frac1{K+1}\sum_iv_iv_i^T=I$. Take $x_i$ from Proposition~\ref{target} with $y=v_i$ in degree $2r+2$. Write $\langle\cdot\rangle$ for the average over $x_0,\dots,x_K$. It vanishes on all $P_l$. For $h_a,h_b$ in the basis of $H_{2r+2}$, $\langle h_ah_b\rangle=c^2\delta_{ab}$, the spherical average of $h_ah_b$. On the sphere $h_ah_b$ is the sum of its spherical average and harmonic components of degrees $2,\dots,4r+4$. Those below $4r+4$ are in the $H_l=P_l$. So the average of the top component is zero, and with $P_{4r+4}$ this gives all of $H_{4r+4}$. For $h'\in H_{2r+4}=P_{2r+4}$ we have $h'(x_i)=0$, so $\langle h_ah'\rangle=0$, which is the spherical average. In the same way the top component of $h_ah'$ averages to zero, which gives $H_{4r+6}$. So all $H_l$, $l\le4r+6=2t_0$, average to zero.\end{proof}
+For $d=2$ and $t=8,9$ the sector $b=8,c=0$ contains a one-dimensional subspace, from the weight enumerator of the $[8,4,4]$ code. We do not treat this case.
+
+\section{Explicit thresholds for primes}
+Let $d=p$ be an odd prime and $t\in\{4,5\}$. Case (a) needs only $l\in\{6,8\}$, and $10$ for $t=5$. For $n\ge t-1$, $\dim H_{2s}=I_s-I_{s-1}$, and $I_s$ is the number of classes of the $\prod_{i=0}^{s-2}(p^i+1)$ stochastic Lagrangian subspaces of \cite{GNW} under $S_s\times S_s$. An enumeration gives
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule $p$&3&5&7&11&13\\\midrule $I_3$&2&2&3&3&4\\$I_4$&3&5&8&13&21\\$I_5$&6&17\\\bottomrule\end{tabular}\end{center}
+\begin{lemma}\label{dimp} Let $n\ge3$ and $a\le t\le 5$. The flattenings of Lemma~\ref{sep} have relative norm at most $R^{-1/2}$ with $R=(p^n-1)/2$.\end{lemma}
+\begin{proof} Let $\cW$ be as in that proof. If $p\nmid b-c$, the Weyl operators act with a nontrivial central character and $\dim\cW\ge p^n$. Otherwise they commute on $\cW$. If a nontrivial character of $\F_p^{2n}$ occurs, all $p^{2n}-1$ occur. If not, consider the $u_S$. Their characters correspond to symmetric matrices $\Sigma$ over $\F_p$, permuted by $\Sigma\mapsto g\Sigma g^T$, $g\in GL_n$. If $\Sigma$ has rank $r\ge1$, its stabilizer consists, in a suitable basis, of the block matrices $\binom{A\ B}{0\ C}$ with $A$ in an orthogonal group of rank $r$. So the orbit has $\binom nr_p\cdot|GL_r|/|O_r|$ elements, with the Gaussian binomial. This is $(p^n-1)/2$ for $r=1$ and larger for $r\ge2$. If only the trivial character occurs, $\cW$ is one-dimensional as in Lemma~\ref{dim}. For $b=c\le2$ it consists of invariants and is excluded. For $b\ne c$ and $a\le5$ the cases are $p=3$, $(b,c)=(3,0),(4,1)$ and $p=5$, $(5,0)$, up to exchange. The Weyl operators and $u_S$ restrict the rows to totally isotropic subspaces containing $\mathbf1$, and there are $1$, $4$ and $6$ maximal ones, of dimensions $1,2,2$. So the support has at most $3^n$, $4\cdot9^n$, $6\cdot25^n$ points, less than $p^{na/2}$ for $n\ge3$.\end{proof}
+With these numbers the proof of \cite[Theorem 10]{Every} gives one orbit whenever
+\[ E=\frac12+\sum_{k=1}^{2t}\sqrt{\beta_k}\,\rho^{k-1}R^{-k/2}+\sum_{k=2}^{2t}\sqrt{\mu_k}\,\rho^{k-1}R^{-(k-1)/2}+\frac{4D}{(2D-\rho^2)^2}<1,\qquad \rho=2\sqrt m,\ m=I_t-1, \]
+with $\beta_k,\mu_k$ defined as there, the degrees running over $\{6,8\}$ or $\{6,8,10\}$. \texttt{thresholds45.py} computes the $I_s$ and the isotropic counts used above, and evaluates $E$ in exact rational arithmetic, rounding every square root up. $E$ decreases in $n$. It gives the values of Theorem~\ref{thr} at $p\le13$. For $p\ge7$ we use $I_s\le\prod_{i=0}^{s-2}(p^i+1)$ in degrees $8$ and $10$. Then $E\le0.661$ at $p=7$, $n=16$ for $t=4$ and $E\le0.602$ at $p=7$, $n=25$ for $t=5$. For $p\ge7$ the counts are at most $(p+5)/6$, $2(p+1)(p^2+1)$ and $2(p+1)(p^2+1)(p^3+1)$, each $p^e$ times a factor that decreases in $p$, with $e\le e_{\max}=3$ for $t=4$ and $6$ for $t=5$, while $R$ is $p^n/2$ times a factor that increases. So a variance term is $p^{-k(n/2-e_{\max})}$ and a mean term $p^{-(k-1)(n-e_{\max})/2}$ times factors that decrease, and $n>2e_{\max}$. Hence the bounds hold for all $p\ge7$. This proves Theorem~\ref{thr}.
+
+\section{Qutrits: every \texorpdfstring{$n$}{n}}
+For a unit vector $z$ of $n$ qutrits, $D=3^n$, let
+\[ S_3(z)=\sum_v\langle z|W_v|z\rangle^3,\qquad S_4(z)=\sum_v|\langle z|W_v|z\rangle|^4, \]
+with the phases of the $W_v$ chosen so that $W_v^3=1$ and $W_{-v}=W_v^\dagger$. Both are real.
+\begin{lemma}\label{two} The Clifford orbit of $z$ is an exact 4-design if and only if $S_3(z)=S_4(z)=h$, $h=\dfrac{3D}{D+2}$.\end{lemma}
+\begin{proof} By \cite{GNW} the orbit average of $(|z\rangle\langle z|)^{\otimes4}$ is determined by the expectation values of the operators $R(T)^{\otimes n}$ for the $80$ stochastic Lagrangian subspaces $T\subset\F_3^8$. These are constant on classes under $S_4\times S_4$, and there are three classes. They contain the identity, $D^{-1}\sum_vW_v^{\otimes3}\otimes1$ and $D^{-1}\sum_vW_v\otimes W_v^\dagger\otimes W_v\otimes W_v^\dagger$, whose values are $1$, $S_3/D$, $S_4/D$. The Haar averages follow from the cycle structure of the permutations in $S_3$ and $S_4$: for $v\ne0$ they are $\EE\langle W_v\rangle^3=2D/(D(D+1)(D+2))$ and $\EE|\langle W_v\rangle|^4=(2D^2+6D)/(D(D+1)(D+2)(D+3))$. Both give $h$.\end{proof}
+So we need one state with $(S_3,S_4)=(h,h)$. We find a closed curve of states whose image winds around this point. Let $K=\F_D$, let $\mathcal R$ be the Galois ring with residue field $K$ and characteristic $9$, and let $\hat x\in\mathcal R$ be any lift of $x\in K$. Put
+\[ |c\rangle=D^{-1/2}\sum_{x\in K}\psi(x)|x\rangle,\qquad\psi(x)=e^{2\pi i\Tr(\hat x^3)/9}. \]
+This is well defined because $(\hat x+3y)^3\equiv\hat x^3\pmod9$, and $\psi(-x)=\overline{\psi(x)}$. We index the Weyl operators by $\alpha,\beta\in K$: $W_{\alpha\beta}|x\rangle=\omega^{\Tr(\beta x+\alpha\beta/2)}|x+\alpha\rangle$, $\omega=e^{2\pi i/3}$.
+\begin{lemma}\label{A} Let $z_u=\sqrt{1-u}\,|0\rangle+i\sqrt u\,|c\rangle$, $0\le u\le1$, $\delta=1-u$. Then $z_u$ is a unit vector and
+\begin{align*} S_3(z_u)&=1+u^3+6u^2\delta+(D-1)\delta^3,\\ S_4(z_u)&=1+(D-1)\delta^4+\Bigl(1-\frac1D\Bigr)(u^4+8u^3\delta+6u^2\delta^2)+\frac{4u^3\delta}D,\\
+ S_3-S_4&=u\delta\bigl((D-1)\delta^2-u^2\bigr)+\frac{u^2}D(u^2+4u\delta+6\delta^2). \end{align*}\end{lemma}
+\begin{proof} $\langle0|c\rangle=D^{-1/2}$ is real, so $z_u$ is a unit vector. For $\alpha=0$ the expectation value is $\delta+u\,\delta_{\beta,0}$. For $\alpha\ne0$ complete the square in $-(\hat x+\hat\alpha)^3+\hat x^3+3\beta x$ modulo $9$. With $\gamma=\sum_x\omega^{\Tr x^2}$, $\eta$ the quadratic character of $K$, $a=\Tr\alpha$, $q=\Tr(\beta^2/\alpha)$ and $s=\Tr(\alpha\beta)$ this gives
+\[ \langle z_u|W_{\alpha\beta}|z_u\rangle=D^{-1/2}\,\overline{\psi(\alpha)}\,\Bigl(u\,\eta(-\alpha)\frac\gamma{\sqrt D}\,\omega^{a+q}-2\sqrt{u\delta}\,\sin\frac{2\pi s}3\Bigr),\qquad\overline{\psi(\alpha)}^{\,3}=\omega^{-a}. \]
+Insert this in $S_3$ and $S_4$ and use $\gamma^2=\eta(-1)D$, $\sum_\beta\omega^{q+ks}=\eta(\alpha)\gamma\,\omega^{-k^2a}$, $\sum_\beta\omega^{2q+ks}=\eta(-\alpha)\gamma\,\omega^{k^2a}$ for $k\in\F_3$, and $\sum_{\alpha}\eta(\alpha)\omega^{a}=\gamma$. In $S_3$ the terms with $u^3$ and $u^2\delta$ give $u^3$ and $6u^2\delta$ and the others vanish. The third identity follows from $u+\delta=1$.\end{proof}
+\begin{lemma}\label{Bp} Let $\chi=(|1\rangle-|{-1}\rangle)/\sqrt2$ with $1\in K$, and $w_u=\sqrt{1-u}\,\chi+\sqrt u\,|c\rangle$. With $\varepsilon=e^{2\pi in/9}$,
+\[ S_3(w_u)=2u^3+(3+\mu)u^2\delta+\Bigl(9+\frac92\cos\frac{4\pi n}9\Bigr)u\delta^2,\qquad \mu=-\frac{9\gamma}{2D}\bigl(\varepsilon^{-5}+\eta(-1)\varepsilon^5\bigr),\quad|\mu|\le\frac9{\sqrt D}. \]
+If $D\ge27$, then $S_3(w_u)<h$ for all $u\in[0,1]$.\end{lemma}
+\begin{proof} $\langle\chi|c\rangle$ is purely imaginary, so $w_u$ is a unit vector. Summing over $\beta$,
+\[ S_3(z)=D\sum\prod_{i=1}^3z(A_i)\overline{z(B_i)}\qquad\text{over }A\in K^3,\ \alpha\in K,\ A_1+A_2+A_3=0,\ B_i=A_i+\alpha, \]
+and $\sum_i(\hat A_i^3-\hat B_i^3)\equiv3\bigl(\alpha(A_1-A_2)^2-\alpha^3\bigr)\pmod9$, so the phase of a term with all six factors from $c$ is $\omega^{\Tr(\alpha(A_1-A_2)^2-\alpha)}$. Expand by the sets $I,J$ of positions in $A$ and $B$ where $\chi$ is taken.
+
+\emph{Odd $|I|+|J|$.} Parity $x\mapsto-x$ followed by complex conjugation fixes $c$, maps $\chi$ to $-\chi$ and preserves $S_3$. These terms vanish.
+\emph{No $\chi$:} $2u^3$, as in Lemma~\ref{A} at $u=1$.
+\emph{Two $\chi$, $|I|=|J|=1$.} Let the positions carry $s,s'\in\{\pm1\}$. For $s=s'$ each of the nine choices gives $D$ after summing over $s$. For $s'=-s$ each gives a quadratic Gauss sum, and together they give $\mu u^2\delta$. The total is $(9+\mu)u^2\delta$.
+\emph{Two $\chi$, both in $A$ or both in $B$.} The sum over $\alpha$ requires $(s-s')^2=1$, so $s'=-s$, with weight $-\frac12$. The six choices of positions give $-6u^2\delta$.
+\emph{Four $\chi$.} For $(|I|,|J|)=(3,1),(1,3)$ all entries of the full side are equal to one sign, and summing over it gives zero. For $(2,2)$ the three choices with equal positions give $1+\frac12\cos\frac{4\pi n}9$ each and so do the six others.
+\emph{Six $\chi$:} $A$ and $B$ are constant and the sum over signs vanishes.
+
+For the bound, $S_3(w_u)\le f(u)+|\mu|u^2\delta$ with $f=2u^3+3u^2\delta+\frac{27}2u\delta^2$. On $[0,1]$, $f\le2.363$, attained at $u=(48-\sqrt{279})/75$, and $u^2\delta\le\frac4{27}$. So $S_3(w_u)\le2.363+\frac43D^{-1/2}\le2.62$ for $D\ge27$, while $h\ge\frac{81}{29}>2.79$.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{qut}] For $n\le2$ see Theorem~\ref{cert}. Let $n\ge3$. Consider the closed curve in the unit sphere of $\C^D$ that runs along $z_u$ from $|0\rangle$ to $i|c\rangle$, then by a phase to $|c\rangle$, then along $w_u$ from $|c\rangle$ to $\chi$, then along $\cos\varphi\,|0\rangle+\sin\varphi\,\chi$ back to $|0\rangle$.
+
+\emph{On $z_u$:} whenever $S_3=h$, $S_4<h$. Otherwise $S_4\ge S_3=h$, so $(D-1)\delta^2\le u^2$ by the third identity of Lemma~\ref{A}, and $S_3\le1+u^3+7u^2\delta=1+(1-\delta)^2(1+6\delta)\le2.42<h$. At $u=0$, $S_3=D>h$. At $u=1$, $S_3=2<h$. \emph{On the phase arc} $S_3=2<h$. \emph{On $w_u$} $S_3<h$. \emph{On the last arc} the state lives on $\F_3\subset K$, that is, on one qutrit times a basis state. For one qutrit $\sum_{v\ne0}|\langle W_v\rangle|^2=2$ over $8$ labels, so its $S_4$ is at least $\frac32$, and here $S_4\ge\frac D3\cdot\frac32>3>h$.
+
+So the first arc avoids the half-line $L_+=\{S_3=h,\ S_4\ge h\}$ and the other three arcs avoid $L_-=\{S_3=h,\ S_4\le h\}$. Let $\theta$ be a continuous angle of $(S_3,S_4)-(h,h)$ along the curve, so $L_\pm$ correspond to $\theta\equiv\pm\pi/2$ modulo $2\pi$. At the start $S_3>h$, so we may take $\theta_0\in(-\pi/2,\pi/2)$. On the first arc $\theta$ avoids $\pi/2+2\pi\Z$, so it stays in $(-3\pi/2,\pi/2)$, and it ends where $S_3<h$, hence in $(-3\pi/2,-\pi/2)$. On the other arcs $\theta$ avoids $-\pi/2+2\pi\Z$, so it stays in $(-5\pi/2,-\pi/2)$ and returns to the start at the value $\theta_0-2\pi$. So the winding number around $(h,h)$ is $-1$. The sphere is simply connected, so if $(h,h)$ were not a value of $(S_3,S_4)$, the winding number would be $0$. Hence some state has $S_3=S_4=h$. Apply Lemma~\ref{two}.\end{proof}
+The computations behind Lemmas~\ref{A} and~\ref{Bp} are sketched, not written out. \texttt{qutrit\_check.py} compares both formulas with direct summation for $n\le6$, to $10^{-11}$, and checks the inequalities used for the curve. A complete written derivation is the first thing a reviewer should ask for.
+
+\section{Fiducials are entangled}
+\begin{proposition} Let $d=p$ be an odd prime and let $\Psi=\psi_1\otimes\psi_2$, with factors of dimensions $D_1\le D_2$ on complementary sets of particles, have a Clifford orbit that is an exact 4-design. Then $D_1=3$, or $D_1=D_2=5$ and both factors satisfy $|\langle W_v\rangle|^2=1/6$ for all $v\ne0$.\end{proposition}
+\begin{proof} $S_4$ is multiplicative and has Haar average $3D/(D+2)$ for every odd prime. Since $\sum_{v\ne0}|\langle W_v\rangle|^2=D_i-1$ over $D_i^2-1$ labels, $S_4(\psi_i)\ge2D_i/(D_i+1)$. So $4D/((D_1+1)(D_2+1))\le3D/(D+2)$, which is $(D_1-3)(D_2-3)\le4$.\end{proof}
+A 4-design fiducial of three or more particles therefore has no product splitting except possibly a single qutrit factor. This is a cost for experiments, and it is why the certificates below are for small $n$.
+
+\section{Certificates}\label{certs}
+For $n$ particles of odd prime dimension $p$ the orbit of $\Psi$ is an exact $t$-design if and only if $\langle\Psi^{\otimes t}|R(T)^{\otimes n}|\Psi^{\otimes t}\rangle=\tau_T$ for one $T$ in each class, with
+\[ \tau_T=\Bigl(\prod_{i<t}(D+i)\Bigr)^{-1}\sum_{\pi\in S_t}|T\cap\operatorname{graph}\pi|^n. \]
+The operators $R(T)^{\otimes n}$ span the commutant for every $n$: orbits of $\Sp(2n,p)$ on tuples are determined by the row space $M$ and the symplectic products, so the functions ``rows in $M$'' times a character of the products span the invariant functions, and these are the $R(T)^{\otimes n}$ up to factors \cite{GNW}, \cite[Theorem 7]{Every}.
+
+A record in \texttt{certs45.json} contains a center with dyadic coordinates, as many active coordinates as equations, and an approximate inverse $C$ of the Jacobian $J$. \texttt{verify45.py} rebuilds the list of subspaces, checks their number, and proves in integer arithmetic
+\[ \|CF\|\le\tfrac\rho4,\qquad\|I-CJ\|+\|C\|H\rho<\tfrac12,\qquad\rho=2^{-100}, \]
+with $H$ a bound for the second derivatives. So $y\mapsto y-CF(y)$ is a contraction of the box of radius $\rho$ and has a fixed point, which is an exact solution. For $n=1$ some tests are combinations of others. The record lists these relations and the program checks them coefficient by coefficient.
+\begin{center}\small\begin{tabular}{ccccc}\toprule $d$&$n$&$t$&state&equations\\\midrule
+3&1&4&real&2\\3&1&5&complex&3\\5&1&4&real&3\\5&1&5&complex&6\\7&1&4&real&5\\3&2&4&real&2\\3&2&5&real&5\\5&2&4&real&4\\\bottomrule\end{tabular}\end{center}
+\paragraph{Independent check.} \texttt{brute45.py} uses no commutant theory. It generates the Clifford group modulo phases, $4{,}199{,}040$ elements for two qutrits, and computes the frame potentials $\EE_U|\langle\Psi|U|\Psi\rangle|^{2s}$. For $s\le t$ they equal the Haar value $\binom{D+s-1}s^{-1}$ to $10^{-13}$. For $s=6$ they miss it, as Theorem~\ref{obs} requires.
+
+\paragraph{Numbers of orbits for one particle.} \texttt{orbit\_count.py} minimizes the frame potential numerically. For $d=4$ and $d=6$ the best single orbit found stays $4.8\cdot10^{-3}$ and $1.7\cdot10^{-3}$ above the Haar value for $t=4$, as Theorem~\ref{obs} requires, and two orbits reach it to $10^{-13}$. This is $\lceil\tau(d)/2\rceil=2$. For one qutrit and $t=6$ one orbit fails, as it must, and two reach it. For $t=7$ and $n=1$ two were not enough in the search and three were. The log is \texttt{orbit\_count-log.txt}. Theorem~\ref{ex}(b) is a statement about large $n$.
+
+\section{A smaller 3-design in every dimension}
+Addendum~2 of this project \cite{Add2} gives weighted exact 3-designs with $D^4+D$ states for $D=p^n$, $p\ge5$.
+\begin{proposition}\label{small} For every $D\ge3$ there is a weighted exact projective 3-design with $(\frac14+o(1))D^4$ states.\end{proposition}
+\begin{proof} Let $H$ be a Hadamard matrix of order $4m\ge D$ and keep $D$ columns of the $8m\times D$ matrix with rows $\pm H$. Any three columns take each of the eight sign patterns exactly $m$ times. For a row $\lambda$ let $E_\lambda$ be the set of columns with entry $+1$. For $q\ge|E_\lambda|$ a prime power, Bose and Chowla \cite{BC} give integers $b_x$, $x\in E_\lambda$, whose sums of three are distinct modulo $q^3-1$ up to order. Put $\psi_{\lambda,j}=\sum_{x\in E_\lambda}e^{2\pi ijb_x/(q^3-1)}|x\rangle$. Averaging $\psi^{\otimes3}\otimes\bar\psi^{\otimes3}$ over $j$ leaves the entries whose two triples agree as multisets, each equal to one. Summing over $\lambda$ gives $m$, $2m$, $4m$ for multisets with $3$, $2$, $1$ distinct elements. The Haar average is proportional to $1,2,6$. Adding the basis states with weight $2m$ corrects the last entry. For the count, $4m=D(1+o(1))$ is possible by Paley's matrices of order $q+1$, $q\equiv3\pmod4$ prime. Since any three columns are independent, $\sum_\lambda|E_\lambda|^3=8m\,(D^3/8+O(D^2))$. With $q=|E_\lambda|(1+o(1))$ this gives $8m\,(D/2)^3(1+o(1))=(\frac14+o(1))D^4$ states.\end{proof}
+\texttt{small3.py} builds these designs for $D\le20$ and checks random third moments to $10^{-13}$. At $D=19$ there are $57{,}417$ states in place of $130{,}340$. The lower bound is $D^2(D+1)/2$, so a gap of a factor of order $D$ remains. Unlike Addendum~2, these states do not come in orthonormal bases.
+
+\section{What is open}
+The thresholds in Theorem~\ref{ex} are not explicit for composite $d$, and those in Theorem~\ref{thr} are far from sharp. For qutrits $4$-designs are settled for all $n$ but $5$-designs only for $n\le2$ and $n\ge24$. For $d=2$ the case $t=8,9$ is open. A 3-design with $O(D^3)$ states for all $D$ is still missing.
+
+\begin{thebibliography}{9}\small
+\bibitem{Bannai} E.~Bannai, \emph{Spherical t-designs which are orbits of finite groups}, J. Math. Soc. Japan \textbf{36}, no. 2, 341 (1984).
+\bibitem{ZKGG} H.~Zhu, R.~Kueng, M.~Grassl and D.~Gross, \emph{The Clifford group fails gracefully to be a unitary 4-design}, \href{https://arxiv.org/abs/1609.08172}{arXiv:1609.08172}.
+\bibitem{GNW} D.~Gross, S.~Nezami and M.~Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021).
+\bibitem{ZMY} H.~Zhu, C.~Mao and C.~Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, 242 (2026).
+\bibitem{Zhu} H.~Zhu, \emph{Multiqubit Clifford groups are unitary 3-designs}, Phys. Rev. A \textbf{96}, 062336 (2017).
+\bibitem{Webb} Z.~Webb, \emph{The Clifford group forms a unitary 3-design}, Quantum Inf. Comput. \textbf{16}, 1379--1400 (2016).
+\bibitem{BC} R.~C.~Bose and S.~Chowla, \emph{Theorems in the additive theory of numbers}, Comment. Math. Helv. \textbf{37}, 141--147 (1962).
+\bibitem{Every} FatManLean project, \emph{One Clifford orbit for every number of particles in small composite local dimensions}, Every-n.pdf in this repository.
+\bibitem{Add2} FatManLean project, \emph{Addendum 2: an exact 3-design from $D^3+1$ orthonormal basis settings}, Addendum-2.pdf in this repository.
+\end{thebibliography}
+\end{document}

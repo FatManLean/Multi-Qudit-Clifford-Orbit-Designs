@@ -1,0 +1,18 @@
+PASS p>=2 k=2 n>=13: one block for p>=2 (E<=0.7688); blocks for 
+PASS p>=2 k=3 n>=13: one block for p>=3 (E<=0.5086); blocks for p=2: E'<=0.3741
+PASS p>=2 k=4 n>=13: one block for p>=3 (E<=0.5346); blocks for p=2: E'<=0.4136
+PASS p>=2 k=5 n>=13: one block for p>=3 (E<=0.6477); blocks for p=2: E'<=0.5064
+PASS p>=2 k=6 n>=13: one block for p>=5 (E<=0.5097); blocks for p=2: E'<=0.6026, p=3: E'<=0.0501
+PASS p>=2 k=7 n>=13: one block for p>=5 (E<=0.5597); blocks for p=2: E'<=0.7118, p=3: E'<=0.0505
+PASS p>=2 k=8 n>=13: one block for p>=7 (E<=0.5564); blocks for p=2: E'<=0.8395, p=3: E'<=0.0508, p=5: E'<=0.0472
+PASS p>=2 k=9 n>=13: one block for p>=11 (E<=0.5666); blocks for p=2: E'<=0.846, p=3: E'<=0.0512, p=5: E'<=0.0472, p=7: E'<=0.0472
+PASS p>=3 k=2 n>=9: one block for p>=3 (E<=0.7013); blocks for 
+PASS p>=3 k=3 n>=9: one block for p>=5 (E<=0.5273); blocks for p=3: E'<=0.2732
+PASS p>=3 k=4 n>=9: one block for p>=5 (E<=0.7201); blocks for p=3: E'<=0.288
+PASS p>=3 k=5 n>=9: one block for p>=7 (E<=0.8647); blocks for p=3: E'<=0.3557, p=5: E'<=0.0504
+PASS p>=3 k=6 n>=9: one block for p>=13 (E<=0.9493); blocks for p=3: E'<=0.4323, p=5: E'<=0.0509, p=7: E'<=0.0474, p=11: E'<=0.0472
+PASS p>=5 k=2 n>=7: one block for p>=5 (E<=0.6099); blocks for 
+PASS p>=5 k=3 n>=7: one block for p>=7 (E<=0.7024); blocks for p=5: E'<=0.1303
+PASS p>=5 k=4 n>=7: one block for p>=13 (E<=0.7707); blocks for p=5: E'<=0.1459, p=7: E'<=0.0561, p=11: E'<=0.0477
+PASS p>=11 k=2 n>=5: one block for p>=11 (E<=0.7685); blocks for 
+PASS p>=29 k=2 n>=4: one block for p>=29 (E<=0.9752); blocks for 

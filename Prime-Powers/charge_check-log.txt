@@ -1,0 +1,16 @@
+charge 2 d=2 n=1 smallest [1, 3] bound 1.0
+charge 2 d=2 n=2 smallest [6, 10] bound 3.0
+charge 2 d=4 n=1 smallest [4, 6, 6] bound 2.0
+charge 2 d=4 n=2 smallest [16, 120, 120] bound 12.0
+charge 2 d=6 n=1 smallest [3, 6, 9, 18] bound 3.0
+charge 2 d=8 n=1 smallest [4, 12, 24, 24] bound 4.0
+charge 2 d=8 n=2 smallest [96, 160, 1920, 1920] bound 48.0
+charge 2 d=12 n=1 smallest [12, 18, 18, 24] bound 6.0
+charge 2 d=16 n=1 smallest [16, 24, 24, 96] bound 8.0
+charge 2 d=20 n=1 smallest [40, 60, 60, 60] bound 10.0
+charge 2 d=24 n=1 smallest [12, 24, 36, 72] bound 12.0
+charge 3 d=3 n=1 smallest [1, 2, 8, 8] bound 1.0
+charge 3 d=3 n=2 smallest [4, 5, 80, 160] bound 4.0
+charge 3 d=6 n=1 smallest [2, 2, 4, 4] bound 2.0
+charge 3 d=9 n=1 smallest [3, 6, 12, 12] bound 3.0000000000000004
+charge 3 d=12 n=1 smallest [4, 4, 4, 8] bound 4.0
