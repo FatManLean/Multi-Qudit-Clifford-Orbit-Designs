@@ -124,9 +124,17 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
              "59 3 71 5/2 10" "61 3 71 5/2 10" "67 3 73 5/2 10" "71 3 79 3 10" "73 3 79 5/2 10"; do
         python3 -B pq.py uniform $a; done
 
+**Second check of Section 7.** The folder [audit](Every-n/audit) repeats its steps with separately written code: the list of tests, the bound itself in more than 2000 cases, and the sizes and variances the proof relies on, measured directly in small cases. Everything agreed ([log](Every-n/audit/audit-log.txt)). This was also done by Claude, so it does not replace independent review.
+
+    python3 -B audit/tests2.py
+    python3 -B audit/bound2.py                 # needs mpmath, about 2 minutes
+    python3 -B audit/flattening2.py 3 5 1 6    # needs NumPy and SciPy
+    python3 -B audit/variance2.py 3 5 200 0    # needs NumPy and gcc, about 4 minutes
+    python3 -B audit/wishart2.py 7 11 1500     # Section 6 at n = 7, q = 11, needs NumPy and mpmath
+
 ## File integrity
 
-Run the following command from the repository root to check the other 74 files.
+Run the following command from the repository root to check the other 81 files.
 
     sha256sum -c SHA256SUMS
 
