@@ -1,0 +1,8 @@
+max of 2u^3+3u^2(1-u)+13.5u(1-u)^2 = 2.36256 at u = 0.4173 (closed form 0.4173, value 2.36256)
+n=1 D=3: formula error 2.5e-15; mu=+1.7772; min S4 on the last arc 1.500 (D/2 = 1.5); h = 1.8000
+n=2 D=9: formula error 3.6e-15; mu=-2.2981; min S4 on the last arc 4.500 (D/2 = 4.5); h = 2.4545
+n=3 D=27: formula error 1.1e-14; mu=-1.5000; min S4 on the last arc 13.500 (D/2 = 13.5); h = 2.7931
+n=4 D=81: formula error 1.8e-13; mu=+0.1736; min S4 on the last arc 40.500 (D/2 = 40.5); h = 2.9277
+n=5 D=243: formula error 3.3e-13; mu=+0.5686; min S4 on the last arc 121.500 (D/2 = 121.5); h = 2.9755
+n=6 D=729: formula error 3.4e-12; mu=+0.1667; min S4 on the last arc 364.500 (D/2 = 364.5); h = 2.9918
+all checks passed

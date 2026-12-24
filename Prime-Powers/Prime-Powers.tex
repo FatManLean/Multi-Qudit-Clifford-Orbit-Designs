@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\mathrm{Sp}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\EE}{\mathbb E}\newcommand{\Sym}{\mathrm{Sym}}\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cW}{\mathcal W}
+\title{One Clifford orbit in prime-power local dimension}
+\author{FatManLean project}\date{Research draft, 23 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Argument and code by Claude (Anthropic). Computer-assisted.\\ Independent review is pending. No priority is claimed. Continues \emph{Every-n.pdf} \cite{Every}.\end{center}
+\begin{abstract}\noindent
+We ask for which local dimensions $d$ and particle numbers $n$ some pure state has a Clifford orbit that is an exact projective 3-design. For $d$ divisible by a square the threshold in \cite{Every} grew with $d$. The cause is that the bound charged every equation with the smallest invariant space of Weyl operators. Here each equation is charged only with the smallest space it actually sees, and we count the equations of each kind. The thresholds then hardly depend on $d$. One orbit suffices for all $n\ge13$ when $d=p^k$ with $k\le9$, for every prime $p$, and for all $n\ge5$ when $d=p^2$ with $p\ge11$. For every composite $d\le100$ the threshold is at most $12$; in \cite{Every} it was up to $21$. New exact certificates cover $d=16$ for $3\le n\le8$ and $d=18$ for $3\le n\le5$. Together with \cite{Every}, which settles $d=12$, the cases still open for $d\le25$ are $d=16$ with $n=9,10$, $d=18$ with $6\le n\le9$, $d=20$ with $3\le n\le10$ and $d=24$ with $3\le n\le11$.
+\end{abstract}
+
+\section{Results}
+We use the notation of \cite{Every}. $D=d^n$, $G$ is the Clifford group of $\Z_d^n$ with phases, $\tau(d)$ is the number of divisors. ``One orbit suffices for $(d,n)$'' means that some unit vector in $(\C^d)^{\otimes n}$ has a $G$-orbit that is, with equal weights, an exact projective 3-design.
+\begin{theorem}[Prime powers]\label{pk} Let $p$ be prime and $d=p^k$, $k\ge2$. One orbit suffices for
+\begin{center}\small\begin{tabular}{lll}\toprule primes & exponents & one orbit for\\\midrule every $p$ & $2\le k\le9$ & every $n\ge13$\\ $p\ge3$ & $2\le k\le6$ & every $n\ge9$\\ $p\ge5$ & $2\le k\le4$ & every $n\ge7$\\ $p\ge11$ & $k=2$ & every $n\ge5$\\ $p\ge29$ & $k=2$ & every $n\ge4$\\\bottomrule\end{tabular}\end{center}\end{theorem}
+\begin{theorem}[Composite $d\le100$]\label{small} For every composite $d\le100$ one orbit suffices for all $n\ge n_1(d)$, with $n_1(d)$ in Table~\ref{tab}. In particular $n_1(d)\le12$, and $n_1(12)=11$, $n_1(16)=11$, $n_1(18)=10$, $n_1(20)=11$, $n_1(24)=12$.
+\end{theorem}
+\begin{theorem}[Certificates]\label{cert} One orbit suffices for $d=16$ and $3\le n\le8$, for $d=18$ and $3\le n\le5$, and for $d=12$ and $n=10$. The last case is also covered by \cite[Theorem 24]{Every}, by a different argument, so it is an independent check.
+\end{theorem}
+\begin{corollary}\label{every} For $d=16$ one orbit suffices for every $n$ except possibly $n=9,10$, for $d=18$ except possibly $6\le n\le9$, for $d=20$ for $n\le2$ and $n\ge11$, and for $d=24$ for $n\le2$ and $n\ge12$.\end{corollary}
+\begin{table}[h]\centering\small
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr}\toprule
+$d$ & $n_1$ & $N$ & $d$ & $n_1$ & $N$ & $d$ & $n_1$ & $N$ & $d$ & $n_1$ & $N$\\\midrule
+4 & 11 & 13 & 32 & 11 & 18 & 56 & 11 & 19 & 81 & 7 & 12\\
+6 & 10 & 14 & 33 & 7 & 11 & 57 & 7 & 11 & 82 & 9 & 18\\
+8 & 11 & 15 & 34 & 9 & 17 & 58 & 9 & 17 & 84 & 12 & 20\\
+9 & 8 & 9 & 35 & 6 & 7 & 60 & 12 & 20 & 85 & 5 & 8\\
+10 & 9 & 15 & 36 & 12 & 19 & 62 & 9 & 17 & 86 & 9 & 18\\
+12 & 11 & 16 & 38 & 9 & 17 & 63 & 7 & 12 & 87 & 7 & 11\\
+14 & 9 & 15 & 39 & 7 & 11 & 64 & 12 & 19 & 88 & 11 & 19\\
+15 & 8 & 10 & 40 & 11 & 18 & 65 & 6 & 8 & 90 & 11 & 20\\
+16 & 11 & 16 & 42 & 11 & 18 & 66 & 11 & 19 & 91 & 5 & 7\\
+18 & 10 & 17 & 44 & 11 & 18 & 68 & 11 & 18 & 92 & 11 & 19\\
+20 & 11 & 17 & 45 & 8 & 11 & 69 & 7 & 11 & 93 & 7 & 11\\
+21 & 7 & 10 & 46 & 9 & 17 & 70 & 10 & 19 & 94 & 9 & 18\\
+22 & 9 & 16 & 48 & 12 & 19 & 72 & 12 & 20 & 95 & 5 & 8\\
+24 & 12 & 18 & 49 & 5 & 6 & 74 & 9 & 18 & 96 & 12 & 21\\
+25 & 6 & 7 & 50 & 10 & 18 & 75 & 7 & 12 & 98 & 10 & 19\\
+26 & 9 & 16 & 51 & 7 & 11 & 76 & 11 & 19 & 99 & 7 & 12\\
+27 & 7 & 10 & 52 & 11 & 18 & 77 & 5 & 7 & 100 & 11 & 20\\
+28 & 11 & 17 & 54 & 11 & 19 & 78 & 11 & 19 & & &\\
+30 & 11 & 18 & 55 & 6 & 8 & 80 & 12 & 20 & & &\\
+\bottomrule\end{tabular}
+\caption{Thresholds $n_1(d)$ of Theorem~\ref{small} for all composite $d\le100$, and $N(d)$ of \cite[Theorem 11]{Every}. For $d=2q$ and $d=pq$ \cite[Sections 6--7]{Every} gives smaller values, such as $7$ for $d=2q$.}\label{tab}
+\end{table}
+For comparison, Theorem~11 of \cite{Every} gave $n\ge16,18,24,26$ for $d=2^4,2^5,2^{10},2^{12}$, and Theorem~10 there gave $n\ge12,12,12,12,14$ for $d=12,16,18,20,24$. The uniform bound of \cite{Cyclic} is $n\ge28$ for every $d$.
+
+\section{The charged sectors}
+\cite[Lemma 9]{Every} bounds the flattenings of an invariant tensor by the least dimension of an invariant subspace in each charge. In charge zero these are the spans $U_s$ of the Weyl operators of order $s\mid d$, of dimension $N_s=s^{2n}\prod_{p\mid s}(1-p^{-2n})$. In charge $\pm1,\pm2,\pm3$ it used the displacements alone. That is not enough here.
+\begin{lemma}\label{ch} Let $n\ge2$ and let $\cW\ne0$ be a $G$-invariant subspace of $(\C^D)^{\otimes c}$. If $c=2$ and $d$ is even, $\dim\cW\ge D(1-2^{-n})$. If $c=3$ and $3\mid d$, $\dim\cW\ge\frac12D(1-3^{-n})$. For $c=2$, $d$ odd, and for $c=3$, $3\nmid d$, $\dim\cW\ge D$.\end{lemma}
+\begin{proof} The last statement is the displacement bound. By the Chinese remainder theorem $G$ is, up to phases, a product over the prime powers in $d$, and an irreducible $\cW$ is a tensor product. The factors for primes not dividing $c$ have dimension at least their local $D$. So let $d=c^k$ with $c\in\{2,3\}$. For $d=2$ the irreducible subspaces are $\Sym^2$ and $\wedge^2$, of dimension at least $2^{n-1}(2^n-1)\geq 2^n-1$. Exclude this case.
+
+Let $X(v)=W_v^{\otimes c}$ for $v\in(d/c)\Z_d^{2n}$. These operators commute with all $W_u^{\otimes c}$, depend multiplicatively on $v$, satisfy $X(v)^c=1$, and $UX(v)U^{-1}=X(gv)$ for a Clifford $U$ over $g$. If a nontrivial character of the group of these $v$ occurs in $\cW$, all $c^{2n}-1$ occur. Each eigenspace is a module of the group of the $W_u^{\otimes c}$, whose commutators are the $c$-th powers of those of the $W_u$, so its dimension is at least $(d/c)^n$. This is more than enough. Otherwise all $X(v)=1$. Then $\cW$ is supported on $|x_1,\dots,x_c\rangle$ with $\sum x_i\equiv0\pmod c$. The translation by $(a,\dots,a)$ adds $ca$ to $\sum x_i$, so all $(d/c)^n$ values of $\sum x_i$ occur with equal dimension. Let $\cW_0$ be the part with $\sum x_i=0$. We show that $\dim\cW_0\ge2^n-1$ for $c=2$ and $\ge\frac12(3^n-1)$ for $c=3$.
+
+The diagonal Clifford operators preserve $\cW_0$. Their characters on it are given by the quadratic forms $Q(h)=\sum_i(h\cdot x_i)^2$, $h\in\Z^n$, modulo $2d$ for even $d$ and $d$ for odd $d$. $GL_n(\Z_d)$ permutes them.
+
+\emph{$c=2$.} Here $x_2=-x_1$ and $Q=2(h\cdot x)^2$ modulo $2d$ with $x=x_1$. Suppose some $Q\ne0$ occurs, and let $x=2^jx'$ with $x'\not\equiv0\pmod2$. Then $2j<k$, and $Q$ determines $h\cdot x'$ modulo $2$ and so $x'$ modulo $2$. $GL_n$ moves $x'$ to every nonzero class, so at least $2^n-1$ different $Q$ occur. If only $Q=0$ occurs, $x\in q\Z_d^n$ with $q=2^{\lceil k/2\rceil}$. The Fourier transform of a vector of $\cW_0$ is a function of $k_1-k_2$ modulo $d/q$. It lies in $\cW$, which is supported on the group $P=\{(x+a,-x+a):x\in q\Z_d^n\}$. If it is not zero, $P$ contains $((d/q)e,0)$ for a unit vector $e$. Then $2x\equiv(d/q)e$ with $x\in q\Z_d^n$. But $d/q=2^{\lfloor k/2\rfloor}$ is not divisible by $2q$ and $2q\mid d$. So the vector is zero.
+
+\emph{$c=3$.} If some $Q\ne0$ occurs, $Q$ divided by the largest possible power of $3$ is a nonzero quadratic form over $\F_3$, and it has at least $\frac12(3^n-1)$ images under $GL_n$ \cite[proof of Lemma 9]{Every}. Suppose only $Q=0$ occurs. Each row $(r_1,r_2,r_3)$ of the matrix of a support point satisfies $r_1+r_2+r_3=0$ and $r_1^2+r_2^2+r_3^2=2(r_1^2+r_1r_2+r_2^2)\equiv0\pmod{3^k}$. This is twice the norm of $z=r_1-\zeta r_2\in\Z[\zeta]$, $\zeta=e^{2\pi i/3}$, and $3$ is ramified with prime $\lambda$. So the condition is $\lambda^k\mid z$, and the rows lie in a group $N_0\subset\Z_d^3$ of order $3^k$. The Fourier transform of a vector of $\cW_0$ is invariant under translations by $N_0^\perp$ in every row, a group of order $3^{2k}$. It lies in $\cW$, which is supported on matrices with rows in $P=N_0+\Z_d(1,1,1)$. Now $a(1,1,1)$ has sum zero only if $a\in3^{k-1}\Z_d$. These lie in $N_0$, because $z=a(1-\zeta)$ is divisible by $\lambda^{2k-1}$. So $|P|=3^k\cdot3^k/3<3^{2k}$, $P$ does not contain $N_0^\perp$, and the vector is zero.\end{proof}
+\texttt{charge\_check.py} computes the irreducible dimensions for sixteen pairs $(d,n)$. All satisfy the bounds, and equality occurs, for example for $d=8$ and $24$ with $c=2$, $n=1$, for $d=12$ with $c=3$, $n=1$, and for $d=3$ with $c=3$, $n=2$.
+
+\section{Classes of equations}
+Let $m_4,m_6$ be the numbers of independent invariant harmonic quartics and sextics, $m_4=\lceil\tau(d)/2\rceil-1$ \cite[Lemma 8]{Every}. Let $s_1,s_2,\dots$ be the divisors $s>1$ of $d$ in the order of increasing $N_s$. For an invariant harmonic form with symmetric tensor $T$ let $P_sT$ be the projection of two slots to $U_s$. Let $\mathcal I_j$ be the space of the forms with $P_{s_i}T=0$ for $i\le j$, in both degrees. \emph{Class $s_j$} is the orthogonal complement of $\mathcal I_j$ in $\mathcal I_{j-1}$. If all $P_sT=0$, the part of $T$ of charge zero on two slots vanishes and so $T=0$. So the classes span everything.
+\begin{lemma}\label{fl} Put
+\[ R_{\rm ch}=\min\{2D,\ 2D(1-2^{-n})\text{ if }2\mid d,\ D(1-3^{-n})\text{ if }3\mid d\}. \]
+For a tensor $T$ in class $s$ the relative norms of the flattenings from $a\le l/2$ slots are at most $\varepsilon_s=\min(N_s,R_{\rm ch})^{-1/2}$.\end{lemma}
+\begin{proof} As in \cite[Lemma 9]{Every}. In charge zero the $U_{s'}$ are irreducible and inequivalent and only those with $N_{s'}\ge N_s$ occur. Charges $\pm1$ give $2D$ by the displacements. Charges $\pm2$ and $\pm3$ are Lemma~\ref{ch}, with a factor $2$ from complex conjugation.\end{proof}
+\begin{lemma}\label{cl} Let $n\ge2$. Each class contains at most one quartic and at most $c_d(s)-1$ sextics, where $c_d(s)=\dim\Hom_G(U_s,\End(\Sym^2\C^D))$. Let $\mathcal T_s$ be the set of tests $T_{M,z}$ of \cite[Section 2]{Every} with $a+a'\in(d/s)\Z_d$ for all $(a,a')\in M$. Then
+\[ \sum_{s'\mid s}c_d(s')=\#\{\text{orbits of }S_2\times S_2\text{ on }\mathcal T_s\}, \]
+where the two factors exchange the first two inputs and the first two outputs. For $d=p^k$, $s=p^i$,
+\[ |\mathcal T_s|=g(p,k,i):=\sum_{b=0}^ip^b\Bigl(1+(p+1)\frac{p^{i-b}-1}{p-1}+(k-i)p^{i-b}\Bigr), \]
+and $|\mathcal T_s|$ and the numbers of tests fixed by the elements of $S_2\times S_2$ are multiplicative over the prime powers in $d$.\end{lemma}
+\begin{proof} On class $s$ the map $T\mapsto P_sT$ is injective. For a quartic $P_sT\in(U_s\otimes\End\C^D)^G$, which has dimension one. For a sextic $P_sT\in(U_s\otimes\End(\Sym^2\C^D))^G$. Its partial trace over one of the remaining copies vanishes because $T$ is harmonic, and this is one independent condition, since $U_s$ occurs once in $\End\C^D$ and $\End\C^D$ is a summand of $\End(\Sym^2\C^D)$.
+
+The operators on three copies that commute with $G$ and whose third factor lies in the span of the $W_v$ of orders dividing $s$ correspond to label pairs $(v,w)$ with $v+w\in(d/s)\Z_d^{2n}$, that is, to row modules $M$ as in $\mathcal T_s$. By the proof of \cite[Theorem 7]{Every} the $r_T^{\otimes n}$, $T\in\mathcal T_s$, are a basis. Exchanging the first two copies on either side permutes this basis. Compressing to $\Sym^2$ on the first two copies leaves one dimension per orbit. This gives the first formula.
+
+For $d=p^k$, $\{(a,a'):a+a'\in(d/s)\Z_d\}\cong\Z_{p^k}\times\Z_{p^i}$, and $M$ of type $(p^\alpha,p^b)$, $\alpha\ge b$, carries $p^b$ values of $z$. The number of $M$ with given $b$ and $\alpha$ is the number of cyclic subgroups of order $p^{\alpha-b}$ in $\Z_{p^{k-b}}\times\Z_{p^{i-b}}$, which is $1$ for $\alpha=b$, $(p+1)p^{\alpha-b-1}$ for $b<\alpha\le i$ and $p^{i-b}$ for $i<\alpha\le k$. The Chinese remainder theorem gives the last statement.\end{proof}
+Let $\mathcal T^*_s=\mathcal T_s\setminus\bigcup_{s'\mid s,\,s'<s}\mathcal T_{s'}$, the tests whose displacement $a+a'$ has order exactly $s$. Then $c_d(s)$ is the number of orbits of $S_2\times S_2$ on $\mathcal T^*_s$. By the Chinese remainder theorem $\mathcal T^*_s$ and the numbers of its elements fixed by each element of $S_2\times S_2$ are products over the prime powers in $d$, so Burnside's lemma gives $c_d(s)$ exactly from enumerations for the prime powers alone. The bound $c_d(s)\le|\mathcal T^*_s|=\prod_{p^k\|d}\bigl(g(p,k,i_p)-g(p,k,i_p-1)\bigr)$, $s=\prod p^{i_p}$, $g(p,k,-1)=0$, we call the \emph{safe count}. It is of order $s$ times a factor that depends only on the exponents. For example $c_{16}(2)=6$ and $c_{16}(4)=10$, while the safe counts are $13$ and $28$. For $s=p$ in $d=p^k$ the safe count is $2kp-k+1$. \texttt{traces.py} checks the formula for $g$ against a direct enumeration for $d=2^k$, $k\le5$, $3^k$, $k\le3$, $5^2$ and $7^2$.
+
+Since a quartic of class $s$ may also be counted in an earlier class, we may assume that the $m_4$ quartics are in the first $m_4$ classes, one in each.
+
+\section{The bound}
+Group consecutive classes into $J$ blocks. Block $X$ has at most $M_X=M_X^{(4)}+M_X^{(6)}$ equations and the constant $\varepsilon_X$ of its first class. Let $\kappa_X>0$ and $r_X=\kappa_X\sqrt{M_X}$. For a multiset $Y=(Y_1,\dots,Y_k)$ of blocks let $\varepsilon_{(1)}\ge\varepsilon_{(2)}\ge\cdots$ be the constants of $X,Y_1,\dots,Y_k$ in decreasing order and $\pi=\varepsilon_X\prod_j\varepsilon_{Y_j}$. With $\gamma$, $P$ and $u$ as in \cite[Section 3]{Every} let
+\[ \beta_{X;Y}=\sum_{l}M_X^{(l_0)}\prod_jM_{Y_j}^{(l_j)}\,\gamma\,(P(u,u)-P(u)^2),\qquad \mu_{X;Y}=\sum_l\gamma\,P(u)^2, \]
+the sums over the degree sequences that occur.
+\begin{theorem}\label{E} Let $n\ge2$ and
+\[ E'=\Bigl(\sum_X\kappa_X^{-2}\Bigr)^{1/2}+\sum_{k=1}^6\sum_{X;Y_1\dots Y_k}\frac{r_{Y_1}\cdots r_{Y_k}}{r_X}\Bigl(\sqrt{\beta_{X;Y}}\,\frac{\pi}{\varepsilon_{(1)}}+[k\ge2]\sqrt{\mu_{X;Y}}\,\frac\pi{\varepsilon_{(1)}\varepsilon_{(2)}}\Bigr)+\frac{4D}{(2D-\sum_Xr_X^2)^2}. \]
+If $E'<1$ and $2D>\sum_Xr_X^2$, one orbit suffices for $(d,n)$ and for $(d,n')$ with every $n'\ge n$.\end{theorem}
+\begin{proof} This is the proof of \cite[Theorems 10 and 18]{Every} with $J$ classes. The map $\Phi(z)=z-F(g+Vz)$ is considered on the ellipsoid $\sum_X\|z_X\|^2/r_X^2\le1$. The constant term contributes at most $(\sum_XM_X/r_X^2)^{1/2}$ by Jensen's inequality. The variance of an entry of $A_k$ is a sum of contractions of graphs on $2k+2$ vertices, two for each index. The two ends of the numbering of a graph without cut vertices can be any two vertices. We take the two copies of an index with the largest constant. So each contraction is at most $\prod_v\varepsilon_v$ over the other $2k$ vertices, which is $(\pi/\varepsilon_{(1)})^2$. For the mean there are $k+1$ vertices, and the ends are the two with the largest constants. Every term decreases in $n$, because the numbers of equations do not depend on $n\ge2$.\end{proof}
+With one block this is \cite[Theorem 10]{Every}. \texttt{check\_bounds.py} checks that it reproduces the values of $E$ given there.
+
+\begin{proof}[Proof of Theorem~\ref{small}] \texttt{check\_bounds.py} evaluates $E'$ in exact rational arithmetic, with square roots rounded up, with the exact class sizes and the blocks and $\kappa$ listed in \texttt{bounds.json}, and finds $E'<1$ for all $74$ composite $d\le100$. The order of the classes is fixed at $n=n_1(d)$. For larger $n$ each $N_s$, $R_{\rm ch}$ and $D$ increases, so the bound for $n_1(d)$ covers them.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{pk}] Fix $k$, $n>k$ and the least prime $p_0$ in question. For large $p$ we use one block containing everything. The total number of equations is at most the sum of the safe counts, a polynomial $f_k(p)$ of degree $k$, and $\varepsilon^{-2}\ge\min(N_p,R_{\rm ch})\ge p^{2n}(1-P^{-2n})$ for $p\ge P$ (for $k=2$ also $D(1-3^{-n})$). Bounding $f_k(p)\le A\,p^k$ for $p\ge P$, with $A$ the sum of the positive coefficients of $f_k$ times the corresponding powers of $P$, every term of the bound of \cite[Theorem 10]{Every} becomes a positive power of $A^2p^{2k-2n}$ or of $4Ap^{k-2n}$, so it decreases in $p$. \texttt{uniform.py} finds the least prime $P\ge p_0$ at which this bound is below $1$, and for the finitely many primes $p_0\le p<P$ it checks $E'<1$ with the safe counts at $p$ and a choice of blocks. The values of $P$ and of the bounds are in \texttt{uniform-log.txt}.\end{proof}
+\paragraph{Dependence on $k$.} For $d=p^k$ the largest contribution comes from class $s=p$, with about $2kp$ equations and constant $p^{-n}$. The thresholds in \texttt{fam2-log.txt}, computed with safe counts for $d=2^k$, $k\le20$, are $12$ to $14$. In \cite[Theorem 11]{Every} they grow like $\log d$.
+
+\section{Certificates}
+The new records are in \texttt{blocks-new.json}, in the format of \cite[Section 4]{Every}, and are checked by its verifier: \texttt{python3 -B ../Every-n/verify.py blocks-new.json}. They were found by continuation in the number of particles. The particle number $n$ enters the equations only through $\tau_T$ and through the power of the two-particle block, and both make sense for real $n$. Starting from a certified record at $n_0$, Newton steps follow the solution as $n$ increases, and at the next integer the result is refined and certified exactly. For odd $n$ a one-particle factor with a power growing from $0$ to $1$ is added in the same way. The scripts are in \texttt{search}. Some paths reach a fold first. From $n=6$ towards $8$ and from $n=7$ towards $9$ at $d=16$, and from $n=7$ towards $9$ at $d=12$, the Jacobian becomes singular before the next integer, as reported in \cite{Every} for $d=12$.
+
+\section{What is open}
+For $d\le25$ the open cases are now $d=16$ with $n=9,10$, $d=18$ with $6\le n\le9$, $d=20$ with $3\le n\le10$ and $d=24$ with $3\le n\le11$. Searches for $d=16$ at $n=9,10$ and for $d=18$ at $n=6$ have not found solutions yet. Section~8 of \cite{Every} computes, at fixed $n$ and for $d=mq$ with a prime $q\,\|\,d$, the exact share of each equation in each sector, and bounds every contraction graph separately. The classes here are a coarser version that does not depend on $n$ and applies to every $d$, including prime powers. Combining the two is the obvious next step for $16$ and $24$. The uniform statements stop at $k\le9$ because the tail argument needs $n>k$ and the exact checks for $k=10$ at $p=11,13$ were too slow for this draft; at $n\ge13$ because $p=2$ is the hardest case. The class of order $p$ dominates the bound, and its size of about $2kp$ is a safe count. The exact sizes are much smaller ($c_{16}(2)=6$ against $13$), so a formula for $c_{p^k}(p)$ would lower all thresholds. The products $d=p^2q$ and $p^aq^b$ with several large primes need the uniform-in-$q$ treatment of \cite[Section 7]{Every} together with the classes here.
+
+\begin{thebibliography}{9}\small
+\bibitem{Every} FatManLean project, \emph{One Clifford orbit for every number of particles in small composite local dimensions}, Every-n.pdf in this repository.
+\bibitem{Cyclic} FatManLean project, \emph{A uniform particle threshold for Clifford orbit 3-designs}, \href{https://github.com/FatManLean/cyclic-clifford-orbits}{github.com/FatManLean/cyclic-clifford-orbits}.
+\end{thebibliography}
+\end{document}

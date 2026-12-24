@@ -19,7 +19,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 2, 3 | every n | Yes, already known |
 | p ≥ 5 | every n ≥ 2 | **Yes, Theorem 1** |
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
-| p ≡ 1 (mod 3) | n = 1 | [Certified up to 2521](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 2539 |
+| p ≡ 1 (mod 3) | n = 1 | [Every prime through 3462](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 3463 |
 
 **Composite local dimension (new, 23 December 2026).** [Every-n.pdf](Every-n/Every-n.pdf) settles the first composite local dimensions for every number of particles.
 
@@ -31,6 +31,11 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | every d = pq, p < q primes | every n ≥ 7; every n ≥ 6 if p ≥ 5, n ≥ 4 if p ≥ 13, n ≥ 3 if p ≥ 79 | **Yes** |
 | d = 2q, q prime | also n = 6 when q ≥ 59 and n = 5 when q ≥ 3511 | **Yes** |
 | every composite d | n ≥ N(d), an explicit threshold: 5 for d = p² with p ≥ 11, 13 for d = 4 | **Yes** |
+| every composite d ≤ 100 | n ≥ 12 or less ([Prime-Powers](#prime-power-local-dimensions)) | **Yes** |
+| d = p^k, every prime p, 2 ≤ k ≤ 9 | n ≥ 13 ([Prime-Powers](#prime-power-local-dimensions)) | **Yes** |
+| 16 | every n except 9, 10 | **Yes**, the exceptions are open |
+| 18 | every n except 6, 7, 8, 9 | **Yes**, the exceptions are open |
+| 20, 24 | n ≤ 2, and n ≥ 11 (20) or n ≥ 12 (24) | **Yes**, the rest is open |
 | other composite d | n ≥ 28 | Yes, by [cyclic-clifford-orbits](https://github.com/FatManLean/cyclic-clifford-orbits) |
 
 Together with the prime case, one orbit is enough for **every n in every local dimension up to 25 except 16, 18, 20 and 24**. Whether it is enough for every d is open.
@@ -137,9 +142,64 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
     python3 -B audit/variance2.py 3 5 200 0    # needs NumPy and gcc, about 4 minutes
     python3 -B audit/wishart2.py 7 11 1500     # Section 6 at n = 7, q = 11, needs NumPy and mpmath
 
+## Prime-power local dimensions
+
+[Prime-Powers.pdf](Prime-Powers/Prime-Powers.pdf) (research draft, 23 December 2026) lowers the particle thresholds of [Every-n.pdf](Every-n/Every-n.pdf) for local dimensions divisible by a square.
+
+The bound in Every-n charged every equation with the smallest invariant space of Weyl operators, which has dimension about p^(2n) for the least prime p. Here the equations are sorted by the order of the Weyl operators they actually see. Each class gets its own constant, and its size is counted exactly by Burnside's lemma over the prime powers in d. A new lemma bounds the invariant subspaces of charge ±2 and ±3, which the sorting would otherwise run into.
+
+| Local dimension d | One orbit is enough for |
+| --- | --- |
+| p^k, every prime p, 2 ≤ k ≤ 9 | every n ≥ 13 |
+| p^k, p ≥ 3, 2 ≤ k ≤ 6 | every n ≥ 9 |
+| p^k, p ≥ 5, 2 ≤ k ≤ 4 | every n ≥ 7 |
+| p², p ≥ 11 (p ≥ 29) | every n ≥ 5 (n ≥ 4) |
+| every composite d ≤ 100 | every n ≥ n₁(d), and n₁(d) ≤ 12 (Table 1 of the paper; Every-n gave up to 21) |
+| 16, 18, 20, 24 | n ≥ 11, 10, 11, 12 (Every-n: 12, 12, 12, 14) |
+
+New exact certificates, found by continuation in the number of particles: d = 16 for 3 ≤ n ≤ 8, d = 18 for 3 ≤ n ≤ 5, and d = 12 for n = 10 (an independent check of Section 8 of Every-n, which settles d = 12). So d = 16 is open only for n = 9, 10 and d = 18 only for 6 ≤ n ≤ 9. At d = 16 continuation towards n = 9 and n = 10 has so far run into folds.
+
+Run these from the `Prime-Powers` folder. They need the `Every-n` folder next to it.
+
+    python3 -B check_bounds.py             # every composite d <= 100, exact arithmetic, about a minute
+    python3 -B uniform.py 2,5,13 11,2,5     # uniform statements for d = p^k (see uniform-log.txt for the full list)
+    python3 -B traces.py                    # class sizes for prime powers against direct enumeration
+    python3 -B charge_check.py              # the charge lemma, numerically, needs NumPy
+    python3 -B ../Every-n/verify.py blocks-new.json    # the new certificates, about half an hour
+
+## How strong can one orbit be? Exact 4- and 5-designs
+
+[Design-Strength.pdf](Design-Strength/Design-Strength.pdf) (research draft, 23 December 2026) answers this for Clifford orbits.
+
+**The limit.** By a theorem of Bannai on group orbits, one Clifford orbit is never a 4-design when d is composite, never a 6-design when d is an odd prime and never an 8-design for qubits, for any n. More generally an exact 2s-design needs at least as many orbits as there are independent invariants of degree s.
+
+**The limit is reached.** For large n one orbit is an exact 3-design for composite d, an exact 5-design for odd primes and an exact 7-design for qubits. In particular, for large n one Clifford orbit can be an exact 4-design if and only if d is prime, and in general the least number of orbits for a 4-design is ⌈τ(d)/2⌉, with τ(d) the number of divisors.
+
+| Result | Status |
+| --- | --- |
+| One orbit, 4-design, odd prime d | every n ≥ 16 (n ≥ 12, 11, 9, 9 for d = 5, 7, 11, 13) |
+| One orbit, 5-design, odd prime d | every n ≥ 25 (n ≥ 24, 18 for d = 3, 5) |
+| One orbit, 4-design, qutrits | **every n ≥ 1**, by a winding-number argument |
+| Exact certificates | 5-designs for one qutrit, two qutrits and one ququint; 4-designs for two ququints and for d = 7 |
+| Product fiducials | impossible for 4-designs, except with a qutrit factor or for two ququints |
+| Weighted 3-design in every dimension D | about D⁴/4 states (Addendum 2: D⁴ + D for D = pⁿ, p ≥ 5) |
+
+The so-called Clifford 4-design barrier is a statement about the group, not about orbits: the Clifford group is not a unitary 4-design, but special orbits are exact 4-designs. For qubits this was shown by Zhu, Kueng, Grassl and Gross ([arXiv:1609.08172](https://arxiv.org/abs/1609.08172)). In a short search we did not find the qudit statements above.
+
+Run these from the `Design-Strength` folder.
+
+    python3 -B verify45.py certs45.json     # exact certificates, standard library, about a minute
+    python3 -B brute45.py certs45.json      # whole Clifford group, no theory, needs NumPy, about a minute
+    python3 -B thresholds45.py              # Theorem 4, exact arithmetic, a few minutes
+    python3 -B qutrit_check.py              # formulas of Section 5 for n <= 6, needs NumPy
+    python3 -B small3.py 20                 # the D^4/4 construction for D <= 20, needs NumPy
+    python3 -B orbit_count.py               # numbers of orbits for one particle, numerical, needs SciPy, about ten minutes
+
+The derivations in Lemmas 13 and 14 (qutrits) are sketched in the paper and checked numerically for n ≤ 6 only.
+
 ## File integrity
 
-Run the following command from the repository root to check the other 89 files.
+Run the following command from the repository root to check the other 135 files.
 
     sha256sum -c SHA256SUMS
 

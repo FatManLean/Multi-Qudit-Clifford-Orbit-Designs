@@ -1,0 +1,8 @@
+d=4 n=1 t=4 orbits=1 starts=12 least squares cost=2.5e-04 frame potential/Haar - 1 = 4.8e-03 no
+d=4 n=1 t=4 orbits=2 starts=1 least squares cost=9.7e-30 frame potential/Haar - 1 = 4.4e-16 DESIGN
+d=6 n=1 t=4 orbits=1 starts=8 least squares cost=2.1e-05 frame potential/Haar - 1 = 1.7e-03 no
+d=6 n=1 t=4 orbits=2 starts=1 least squares cost=3.4e-27 frame potential/Haar - 1 = 1.6e-14 DESIGN
+d=3 n=1 t=6 orbits=1 starts=12 least squares cost=2.9e-06 frame potential/Haar - 1 = 1.8e-03 no
+d=3 n=1 t=6 orbits=2 starts=1 least squares cost=6.2e-30 frame potential/Haar - 1 = 2.2e-16 DESIGN
+d=3 n=1 t=7 orbits=2 starts=12 least squares cost=1.5e-08 frame potential/Haar - 1 = 7.2e-05 no
+d=3 n=1 t=7 orbits=3 starts=1 least squares cost=1.3e-29 frame potential/Haar - 1 = -3.3e-16 DESIGN
