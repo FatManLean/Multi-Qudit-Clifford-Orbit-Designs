@@ -182,7 +182,7 @@ Run these from the `Prime-Powers` folder. They need the `Every-n` folder next to
 | One orbit, 4-design, qutrits | **every n ≥ 1**, by a winding-number argument |
 | Exact certificates | 5-designs for one qutrit, two qutrits and one ququint; 4-designs for two ququints and for d = 7 |
 | Product fiducials | impossible for 4-designs, except with a qutrit factor or for two ququints |
-| Weighted 3-design in every dimension D | about D⁴/4 states (Addendum 2: D⁴ + D for D = pⁿ, p ≥ 5) |
+| Weighted 3-design in every dimension D | (1/4 + o(1))·D⁴ states, 57,417 at D = 19 (Addendum 2: D⁴ + D = 130,340, for D = pⁿ, p ≥ 5) |
 
 The so-called Clifford 4-design barrier is a statement about the group, not about orbits: the Clifford group is not a unitary 4-design, but special orbits are exact 4-designs. For qubits this was shown by Zhu, Kueng, Grassl and Gross ([arXiv:1609.08172](https://arxiv.org/abs/1609.08172)). In a short search we did not find the qudit statements above.
 
@@ -199,7 +199,7 @@ The derivations in Lemmas 13 and 14 (qutrits) are sketched in the paper and chec
 
 ## File integrity
 
-Run the following command from the repository root to check the other 135 files.
+Run the following command from the repository root to check the other 134 files.
 
     sha256sum -c SHA256SUMS
 
