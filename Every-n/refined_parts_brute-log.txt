@@ -1,0 +1,16 @@
+  d=4 order 1: 1 operators, largest relative difference 4.4e-16
+  d=4 order 2: 3 operators, largest relative difference 2.2e-16
+  d=4 order 4: 12 operators, largest relative difference 4.4e-16
+d=4: worst 4.4e-16 MATCH
+  d=8 order 1: 1 operators, largest relative difference 2.8e-16
+  d=8 order 2: 3 operators, largest relative difference 1.1e-16
+  d=8 order 4: 12 operators, largest relative difference 3.3e-16
+  d=8 order 8: 48 operators, largest relative difference 4.0e-16
+d=8: worst 4.0e-16 MATCH
+  d=16 order 1: 1 operators, largest relative difference 3.3e-16
+  d=16 order 2: 3 operators, largest relative difference 1.1e-16
+  d=16 order 4: 12 operators, largest relative difference 3.0e-16
+  d=16 order 8: 48 operators, largest relative difference 3.3e-16
+  d=16 order 16: 192 operators, largest relative difference 4.4e-16
+d=16: worst 4.4e-16 MATCH
+ALL MATCH

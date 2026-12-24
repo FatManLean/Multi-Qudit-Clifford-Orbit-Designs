@@ -26,8 +26,8 @@ b436f1bc90f4c4e7dfbaa79b3f0100f9f5370150b4c1c5fc5f11e5392d4895f7  ./Design-Stren
 97553494bca9b53801440ac7b3bd88c18a53c22072730b1e57d28e605e1083e5  ./Design-Strength/verify45-log.txt
 fcee9ffd157c3260a9dc0157ea90ef7f697bb290a6694f3eee3f7b35adc1c543  ./Design-Strength/verify45.py
 b1535c57ec5b80f2a732aebf93840b1b495de1ca3ae5746a648a48830a0e474b  ./Every-n/.gitignore
-310c8e44ed7aa9504e3adcd1c51f5f811ae6b9900419532ec5b79718a0ada369  ./Every-n/Every-n.pdf
-8c9b20257a9d8c565ea433bfb8751bc9bd127df767babf96115f9a7056ca69f9  ./Every-n/Every-n.tex
+7593d53825c2caaa23fa98893091be126cb8a45adfe5611227c6e64a6a926b31  ./Every-n/Every-n.pdf
+0ccf2f7e2c5add9b4d6310c399e1a7da1f55f2459aa2a1310e21981418ddd208  ./Every-n/Every-n.tex
 a86eb2b69757f587eb1cc272e5e1fea4914dab4fd022c98b8fa1fbb60890fa7b  ./Every-n/audit/audit-log.txt
 36fc4a2189da85b90886e7fe6e65d58c96601f109e5676f8f157a8dd027325de  ./Every-n/audit/bound2.py
 4260789f3d01e03304ef505ccb68d38af1c8ccbf3b5a466b6dcf6b5a133ada27  ./Every-n/audit/ev.c
@@ -56,10 +56,12 @@ edbe6a8a545bd71f1946360f9d360073e0df2dc671d3170bf2a27f04ac319f10  ./Every-n/noma
 61645300c09662da2bfc8828a59324e0e112e5684835a36171fac937310a6a28  ./Every-n/refined.py
 53a38a95dd732504a5641d4c1f90028a5bd33e9d2c03f6abf7cf556ff4e51380  ./Every-n/refined_check-log.txt
 c0484f8617396149e03a4b82ca574db19a0b3b2defeae7536c45c0bdcbf45181  ./Every-n/refined_check.py
-f8af71def8bf77613f7c8648f5a6213a7cfe25a4ea83aa14cae5e447be08165c  ./Every-n/refined_classes-log.txt
+93cce6b44836e8fa5098423f9db635537cc3deff246ec3cb4dcd06416eb595ef  ./Every-n/refined_classes-log.txt
 68e715c34a0c8b38ac6a14295fc9183602bfd2fac7399b636097a5ddddd74ad9  ./Every-n/refined_classes.py
 b6795aa14041b2edd3ed29feabfee644f1efce3a696c83b6f1812197a1d91045  ./Every-n/refined_graphs.py
 f705834cf0fe8273f876a660f545530a22a5bc32b6d719f8b0bb539c222e9071  ./Every-n/refined_parts.py
+a3d1cb47a9e830fbbc78479e57797eb4d7782eff852778419c0a0ca496407329  ./Every-n/refined_parts_brute-log.txt
+48b245359ac3c394a9277e63e35606beea73a2ff8b289e860413c30736705cfc  ./Every-n/refined_parts_brute.py
 aceaf0fe2b80006a8431d3fc402aee1b45103b61775137a16e33cbc6b6ac9124  ./Every-n/refined_parts_check-log.txt
 88f2ce0ee10b417d6d2fcf8b4b77475768eff7bb7871dbc045e07a3acfb4054e  ./Every-n/refined_parts_check.py
 51b6b3ae469fa3b5b661b58079800cc03f806616cec5e4ac616c8348227022ce  ./Every-n/refined_sectors.py
@@ -96,8 +98,8 @@ cd7c7fb5c973bf1e5f5ad7bf1c604346fd10a6ac9677c6158e4dfbcfd9db2389  ./LICENSE
 0eed8de9704fd8692c5e2579e3b71bcbaa48f38657123bb10536a7bb9524a5ac  ./LICENSE-MIT
 245a504980221e8d14751acf446f7e68cc7bfe6c8a378b05bc9f516390e44dd0  ./One-Orbit.pdf
 1cc2a69e294730afef5d1ebbcb51d54593de9e8b225c522fad26dfd98e7b1c74  ./One-Orbit.tex
-bf9026863ce13d29708c5e8d0d3d1870f07f7318c643e919a6805c53f2f2621a  ./Prime-Powers/Prime-Powers.pdf
-0e09a9f7afcaa50990d21123142bbef914703a424732560cde0cbcb48277b2d9  ./Prime-Powers/Prime-Powers.tex
+9603b80afcbe2372419a2614d509267698ebd48a11ebb11168380af627770cdd  ./Prime-Powers/Prime-Powers.pdf
+afb2ee010e9a376a151278e9a544885a87ea4ce442371795e19f11fcd3844812  ./Prime-Powers/Prime-Powers.tex
 93e9ebb918993ccf0d0fbf3c6e9fedf255dc601e21761dc18041613126a32ddb  ./Prime-Powers/blocks-new-log.txt
 8d79701b6d9e1b2b712c5706763611976ede8783c48f718be47f18f31e15a2d4  ./Prime-Powers/blocks-new.json
 f89331ec0a0107c38d036b87f47f8dea9fc80fbe92056222ae601dd362988aa4  ./Prime-Powers/bounds.json
@@ -120,9 +122,7 @@ da12efd9b8427eb89cbcefc015874b21da58be815efb369be38b834b540250bb  ./Prime-Powers
 605fa378964666a2de33999cb812449113581957e8a5b89bdd9100af1b1f40b6  ./Prime-Powers/traces.py
 16992e69d89d9d0676aed94c611718afffc565d656944d585caa442233ecefac  ./Prime-Powers/uniform-log.txt
 f55db7fd751803c0a6b089f765c61c40b38a41750d0e5870742f40471374d2f8  ./Prime-Powers/uniform.py
-ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
-ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
-ca5d707071cd215b519ee84649a7549ced855625e2d2350200d5f1c83b6446ce  ./README.md
+6715d0be0cb25765d8d2678d4e883be7cab5aeab23eb1ed0c4c5efa660ca14bb  ./README.md
 31f6b5c98b1f09127d87be17f475e035a654094f7b50b2c4f1f75374dafa2c18  ./bases-log.txt
 d73e7452f099c3928aeccebf35a51372e5f3c8e18235b26204c5e366a8797f4d  ./brute-log.txt
 2aabe8fe7417c2d97ed263ba4f8ea389e5aafa73efca3fb183edcfbb50a7a678  ./brute.c
