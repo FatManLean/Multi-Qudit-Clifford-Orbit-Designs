@@ -215,4 +215,4 @@ Run the following command from the repository root to check the other 149 files.
 
 ## License
 
-Code: [MIT](LICENSE-MIT). Certificates and logs: CC BY 4.0. See [LICENSE](LICENSE) for scope. The manuscripts are not covered by these licenses.
+Papers, notes and data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so anyone may share, adapt and build on them with credit. Code: [MIT](LICENSE-MIT). See [LICENSE](LICENSE) for the suggested attribution.
