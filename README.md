@@ -21,7 +21,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
 | p ≡ 1 (mod 3) | n = 1 | [Every prime through 5022](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 5023 |
 
-**Composite local dimension (new, 23 December 2026).** [Every-n.pdf](Every-n/Every-n.pdf) settles every composite local dimension up to 25 for every number of particles.
+**Composite local dimension (new, 24 December 2026).** [Every-n.pdf](Every-n/Every-n.pdf) settles every composite local dimension up to 25 for every number of particles.
 
 | Composite local dimension d | Number of particles n | One orbit is enough? |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ The n = 3 table of the paper (output in [pq-log.txt](Every-n/pq-log.txt)):
 
 ## Prime-power local dimensions
 
-[Prime-Powers.pdf](Prime-Powers/Prime-Powers.pdf) (research draft, 23 December 2026) lowers the particle thresholds of [Every-n.pdf](Every-n/Every-n.pdf) for local dimensions divisible by a square.
+[Prime-Powers.pdf](Prime-Powers/Prime-Powers.pdf) (research draft, 24 December 2026) lowers the particle thresholds of [Every-n.pdf](Every-n/Every-n.pdf) for local dimensions divisible by a square.
 
 The bound in Every-n charged every equation with the smallest invariant space of Weyl operators, which has dimension about p^(2n) for the least prime p. Here the equations are sorted by the order of the Weyl operators they actually see. Each class gets its own constant, and its size is counted exactly by Burnside's lemma over the prime powers in d. A new lemma bounds the invariant subspaces of charge ±2 and ±3, which the sorting would otherwise run into.
 
