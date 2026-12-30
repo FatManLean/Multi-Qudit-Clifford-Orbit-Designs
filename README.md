@@ -19,7 +19,7 @@ with one real u in (0,1), a root of a cubic equation: u = 0.645548676 at p = 5 a
 | 2, 3 | every n | Yes, already known |
 | p ≥ 5 | every n ≥ 2 | **Yes, Theorem 1** |
 | p ≡ 2 (mod 3) | n = 1 | Yes, same proof (already in [Single-Clifford-Orbit-3-Designs](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs)) |
-| p ≡ 1 (mod 3) | n = 1 | [Every prime through 3462](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 3463 |
+| p ≡ 1 (mod 3) | n = 1 | [Every prime through 5022](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs), open from 5023 |
 
 **Composite local dimension (new, 23 December 2026).** [Every-n.pdf](Every-n/Every-n.pdf) settles every composite local dimension up to 25 for every number of particles.
 
